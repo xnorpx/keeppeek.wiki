@@ -89,12 +89,13 @@ not preempted. An active profile's saved target that is no longer configured rem
 through startup, completion and live removal; re-adding the camera replaces that observation.
 Activating Base clears missing-target observations from the previously active profile.
 Events-only camera edits also remain in effect after a profile disables the camera and Base
-enables it again. Complete
-restart, conflict, camera identity, privacy leak, browser reconnect, and capacity qualification
+enables it again. Profile targets use the server-managed `profile_identity` described below.
+An Administrator can retry a pending or degraded selection with **Reapply active policy** in
+Settings. Complete privacy leak, asynchronous convergence, capacity and performance qualification
 remain open under #202.
 
-Sources: [configuration](https://github.com/xnorpx/keeppeek/blob/ce40a4bc3f785c52ff9e1576ab571326a7acea56/src/config.rs),
-[cameras](https://github.com/xnorpx/keeppeek/blob/ce40a4bc3f785c52ff9e1576ab571326a7acea56/src/cameras/mod.rs), and the subsystem sources
+Sources: [configuration](https://github.com/xnorpx/keeppeek/blob/dc76cecadb162502fcb3d598454eaf571253f64c/src/config.rs),
+[cameras](https://github.com/xnorpx/keeppeek/blob/dc76cecadb162502fcb3d598454eaf571253f64c/src/cameras/mod.rs), and the subsystem sources
 linked below. `Config.source` is an in-memory copy of the original TOML table, marked `serde(skip)`;
 there is no writable `source` field in the file.
 
@@ -304,8 +305,8 @@ still trigger lockout protection. Raw subjects, claims, and tokens are not store
 
 ## Camera defaults and camera entries
 
-Source: [camera types](https://github.com/xnorpx/keeppeek/blob/ce40a4bc3f785c52ff9e1576ab571326a7acea56/src/cameras/mod.rs) and
-the camera loader in [configuration](https://github.com/xnorpx/keeppeek/blob/ce40a4bc3f785c52ff9e1576ab571326a7acea56/src/config.rs).
+Source: [camera types](https://github.com/xnorpx/keeppeek/blob/dc76cecadb162502fcb3d598454eaf571253f64c/src/cameras/mod.rs) and
+the camera loader in [configuration](https://github.com/xnorpx/keeppeek/blob/dc76cecadb162502fcb3d598454eaf571253f64c/src/config.rs).
 
 Type: `CameraCredentialDefaults`, section `[camera_defaults]`.
 
@@ -326,6 +327,34 @@ empty, including when the field is omitted. The other shared defaults apply only
 per-camera field is absent. Ports and RTSP URLs are not fields of `CameraCredentialDefaults`.
 
 Type: `CameraConfig`, section `[<namespace>.<camera-key>]`, usually `[cameras.front_door]`.
+
+Each camera table also contains the server-managed `profile_identity` string. It is a unique,
+canonical, 36-character UUID v4 assigned at startup or when the camera is created. It has no
+operator-supplied default and does not accept secret references. The configuration owner preserves
+it across ordinary camera edits; changing the IP in the same saved entry keeps profile references.
+Deleting the camera and adding another at the same IP assigns a new identity. Saved profile targets
+for the deleted identity remain unavailable until an Administrator explicitly removes or retargets
+them. Other camera controls and media source IDs continue to use their existing IP identities.
+
+Camera `ip` supports references such as `{secret:CAMERA_IP}`; the resolved value must be an IP
+address. Identity migration, the profile identity map and camera definitions use the same loaded
+disk `secrets.toml` snapshot. The raw reference stays in `config.toml` after migration instead of
+being replaced by the resolved address. Editing the secrets file does not change an already loaded
+configuration snapshot; the next configuration load uses the updated address and preserves the
+camera's saved `profile_identity`.
+
+On upgrade, KeepPeek assigns identities and converts existing IP-based profile references in one
+atomic configuration write before media starts. A current, unambiguous target becomes its saved
+identity. An absent target becomes an unavailable `missing-ip:<address>` reference that cannot bind
+to a later device at that address. Changed profile and registry revisions advance once, so stale
+clients must reload. Invalid or duplicate UUIDs and ambiguous active targets fail validation without
+writing the configuration. Keep the identity metadata when exporting or restoring the full
+configuration; do not edit it manually.
+
+A migrated `[runtime_profiles]` section carries server-managed `identity_schema = 1`. Keep it
+with the profile definitions. Earlier KeepPeek binaries reject this section rather than starting
+with UUID targets that they cannot apply; restoring an older binary requires restoring a
+compatible pre-migration configuration as well. Unknown identity schema versions fail validation.
 
 | Field                               | Type                   | Default                           | Meaning                                                                                                                                         |
 | ----------------------------------- | ---------------------- | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -357,7 +386,7 @@ transport, or recording capability. Discovery results such as `CameraCapabilitie
 
 Type: `EventConfig`, section `[<namespace>.<camera-key>.events]`, for example
 `[cameras.front_door.events]`. Source:
-[camera event policy](https://github.com/xnorpx/keeppeek/blob/ce40a4bc3f785c52ff9e1576ab571326a7acea56/src/cameras/events.rs).
+[camera event policy](https://github.com/xnorpx/keeppeek/blob/dc76cecadb162502fcb3d598454eaf571253f64c/src/cameras/events.rs).
 These settings are not part of `CameraCredentialDefaults` and are not exposed by the fixed
 protobuf camera-settings form. Ordinary camera API edits preserve the saved event table.
 
@@ -393,7 +422,7 @@ Both recording directories default to `recordings/` under the default OS KeepPee
 directory, even when `--config` selects a configuration file elsewhere. An omitted catalog path
 becomes `recordings.db` under the effective long-term directory; the thumbnail directory defaults
 to `.event-thumbnails` under that same directory. See
-[StorageConfig::from_toml](https://github.com/xnorpx/keeppeek/blob/ce40a4bc3f785c52ff9e1576ab571326a7acea56/src/storage/engine.rs).
+[StorageConfig::from_toml](https://github.com/xnorpx/keeppeek/blob/dc76cecadb162502fcb3d598454eaf571253f64c/src/storage/engine.rs).
 
 | Field                            | Type              | Default                 | Meaning                                                                                                                                                       |
 | -------------------------------- | ----------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -603,7 +632,7 @@ override never falls through to a broader rule. Duplicate selectors for a role a
 Metadata placement requires one global candidate and forbids fallback. Selection is a pure proposal;
 it does not reserve capacity, authorize writes, or alter existing object locations.
 
-Source: [named-volume model](https://github.com/xnorpx/keeppeek/blob/ce40a4bc3f785c52ff9e1576ab571326a7acea56/src/storage/volumes.rs).
+Source: [named-volume model](https://github.com/xnorpx/keeppeek/blob/dc76cecadb162502fcb3d598454eaf571253f64c/src/storage/volumes.rs).
 Windows path validation follows the
 [Windows filename rules](https://learn.microsoft.com/windows/win32/fileio/naming-a-file).
 
@@ -637,7 +666,7 @@ valid saved filter takes precedence over `RUST_LOG`; the built-in fallback is
 `info,keeppeek=debug`. A bad saved or environment filter is reported and falls back to the next
 usable source. This diagnostic setting is outside the two-file configuration ZIP. Preserve it with
 the configuration directory if you need it during a recovery rehearsal. Source:
-[logging service](https://github.com/xnorpx/keeppeek/blob/ce40a4bc3f785c52ff9e1576ab571326a7acea56/src/logging.rs).
+[logging service](https://github.com/xnorpx/keeppeek/blob/dc76cecadb162502fcb3d598454eaf571253f64c/src/logging.rs).
 
 ## Operational events
 
@@ -693,7 +722,7 @@ Invalid privacy policy data fails validation before the server accepts camera me
 
 Types: `EventForwarderConfig` has one field, `mqtt: MqttForwarderConfig`. Section:
 `[event_forwarder.mqtt]`. Source:
-[MQTT configuration](https://github.com/xnorpx/keeppeek/blob/ce40a4bc3f785c52ff9e1576ab571326a7acea56/src/event_forwarder/config.rs).
+[MQTT configuration](https://github.com/xnorpx/keeppeek/blob/dc76cecadb162502fcb3d598454eaf571253f64c/src/event_forwarder/config.rs).
 
 | Field           | Type               | Default                   | Validation and meaning                                                                     |
 | --------------- | ------------------ | ------------------------- | ------------------------------------------------------------------------------------------ |
@@ -722,7 +751,7 @@ not replayed. See [Notifications and integrations](https://github.com/xnorpx/kee
 
 ## Credential records
 
-Source: [access persistence](https://github.com/xnorpx/keeppeek/blob/ce40a4bc3f785c52ff9e1576ab571326a7acea56/src/access.rs).
+Source: [access persistence](https://github.com/xnorpx/keeppeek/blob/dc76cecadb162502fcb3d598454eaf571253f64c/src/access.rs).
 Use the Administrator credential controls, not hand-written verifiers or revision changes.
 
 Type: `PersistedAccessCatalog`, section `[access_credentials]`.
@@ -787,7 +816,7 @@ clients still follow the Administrator policy described above.
 
 ## Peek layout registry
 
-Source: [layout persistence](https://github.com/xnorpx/keeppeek/blob/ce40a4bc3f785c52ff9e1576ab571326a7acea56/src/server/peek_layouts.rs).
+Source: [layout persistence](https://github.com/xnorpx/keeppeek/blob/dc76cecadb162502fcb3d598454eaf571253f64c/src/server/peek_layouts.rs).
 Layouts use the existing main configuration file and the `keeppeek.peek-layouts.v1` capability.
 Use the layout controls and revision-checked operations rather than manually constructing this
 server-managed section.
@@ -876,7 +905,7 @@ from the canonical layout. Unknown or no-longer-visible dashboard selections are
 
 ## Camera templates
 
-Source: [configuration templates](https://github.com/xnorpx/keeppeek/blob/ce40a4bc3f785c52ff9e1576ab571326a7acea56/src/server/configuration.rs).
+Source: [configuration templates](https://github.com/xnorpx/keeppeek/blob/dc76cecadb162502fcb3d598454eaf571253f64c/src/server/configuration.rs).
 Templates are versioned, server-managed configuration records, not another settings file.
 
 Type: `StoredTemplateDocument`, section `[configuration_templates]`.
@@ -920,9 +949,9 @@ as tokens in the stored template; applying a template must validate the resultin
 
 ## Notification rules
 
-Sources: [rule persistence](https://github.com/xnorpx/keeppeek/blob/ce40a4bc3f785c52ff9e1576ab571326a7acea56/src/notifications/store.rs),
-[rule model](https://github.com/xnorpx/keeppeek/blob/ce40a4bc3f785c52ff9e1576ab571326a7acea56/src/notifications/model.rs), and
-[cooldowns](https://github.com/xnorpx/keeppeek/blob/ce40a4bc3f785c52ff9e1576ab571326a7acea56/src/notifications.rs).
+Sources: [rule persistence](https://github.com/xnorpx/keeppeek/blob/dc76cecadb162502fcb3d598454eaf571253f64c/src/notifications/store.rs),
+[rule model](https://github.com/xnorpx/keeppeek/blob/dc76cecadb162502fcb3d598454eaf571253f64c/src/notifications/model.rs), and
+[cooldowns](https://github.com/xnorpx/keeppeek/blob/dc76cecadb162502fcb3d598454eaf571253f64c/src/notifications.rs).
 
 Type: `NotificationConfiguration`, section `[notifications]`.
 

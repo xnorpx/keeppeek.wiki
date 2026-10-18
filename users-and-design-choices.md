@@ -347,7 +347,7 @@ KeepPeek supports three independent modes:
 3. **Camera-native analytics:** Use events produced by the camera without another inference service.
 
 The repository includes a
-[Python object-detection service demo](https://github.com/xnorpx/keeppeek/tree/ce40a4bc3f785c52ff9e1576ab571326a7acea56/examples/object_detection_service)
+[Python object-detection service demo](https://github.com/xnorpx/keeppeek/tree/dc76cecadb162502fcb3d598454eaf571253f64c/examples/object_detection_service)
 for the external analytics path. It uses `aiortc` to subscribe to encoded KeepPeek video over
 WebRTC, decodes selected frames with the user-installed FFmpeg executable, runs inference, and
 publishes normalized events back to KeepPeek. It is a reference implementation and CI example,
