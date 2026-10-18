@@ -94,8 +94,8 @@ An Administrator can retry a pending or degraded selection with **Reapply active
 Settings. Complete privacy leak, asynchronous convergence, capacity and performance qualification
 remain open under #202.
 
-Sources: [configuration](https://github.com/xnorpx/keeppeek/blob/dc76cecadb162502fcb3d598454eaf571253f64c/src/config.rs),
-[cameras](https://github.com/xnorpx/keeppeek/blob/dc76cecadb162502fcb3d598454eaf571253f64c/src/cameras/mod.rs), and the subsystem sources
+Sources: [configuration](https://github.com/xnorpx/keeppeek/blob/7f9e3267d26a3d1fc5cc42b6cc3884ef71a9fe9f/src/config.rs),
+[cameras](https://github.com/xnorpx/keeppeek/blob/7f9e3267d26a3d1fc5cc42b6cc3884ef71a9fe9f/src/cameras/mod.rs), and the subsystem sources
 linked below. `Config.source` is an in-memory copy of the original TOML table, marked `serde(skip)`;
 there is no writable `source` field in the file.
 
@@ -305,8 +305,8 @@ still trigger lockout protection. Raw subjects, claims, and tokens are not store
 
 ## Camera defaults and camera entries
 
-Source: [camera types](https://github.com/xnorpx/keeppeek/blob/dc76cecadb162502fcb3d598454eaf571253f64c/src/cameras/mod.rs) and
-the camera loader in [configuration](https://github.com/xnorpx/keeppeek/blob/dc76cecadb162502fcb3d598454eaf571253f64c/src/config.rs).
+Source: [camera types](https://github.com/xnorpx/keeppeek/blob/7f9e3267d26a3d1fc5cc42b6cc3884ef71a9fe9f/src/cameras/mod.rs) and
+the camera loader in [configuration](https://github.com/xnorpx/keeppeek/blob/7f9e3267d26a3d1fc5cc42b6cc3884ef71a9fe9f/src/config.rs).
 
 Type: `CameraCredentialDefaults`, section `[camera_defaults]`.
 
@@ -386,7 +386,7 @@ transport, or recording capability. Discovery results such as `CameraCapabilitie
 
 Type: `EventConfig`, section `[<namespace>.<camera-key>.events]`, for example
 `[cameras.front_door.events]`. Source:
-[camera event policy](https://github.com/xnorpx/keeppeek/blob/dc76cecadb162502fcb3d598454eaf571253f64c/src/cameras/events.rs).
+[camera event policy](https://github.com/xnorpx/keeppeek/blob/7f9e3267d26a3d1fc5cc42b6cc3884ef71a9fe9f/src/cameras/events.rs).
 These settings are not part of `CameraCredentialDefaults` and are not exposed by the fixed
 protobuf camera-settings form. Ordinary camera API edits preserve the saved event table.
 
@@ -422,7 +422,7 @@ Both recording directories default to `recordings/` under the default OS KeepPee
 directory, even when `--config` selects a configuration file elsewhere. An omitted catalog path
 becomes `recordings.db` under the effective long-term directory; the thumbnail directory defaults
 to `.event-thumbnails` under that same directory. See
-[StorageConfig::from_toml](https://github.com/xnorpx/keeppeek/blob/dc76cecadb162502fcb3d598454eaf571253f64c/src/storage/engine.rs).
+[StorageConfig::from_toml](https://github.com/xnorpx/keeppeek/blob/7f9e3267d26a3d1fc5cc42b6cc3884ef71a9fe9f/src/storage/engine.rs).
 
 | Field                            | Type              | Default                 | Meaning                                                                                                                                                       |
 | -------------------------------- | ----------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -632,9 +632,70 @@ override never falls through to a broader rule. Duplicate selectors for a role a
 Metadata placement requires one global candidate and forbids fallback. Selection is a pure proposal;
 it does not reserve capacity, authorize writes, or alter existing object locations.
 
-Source: [named-volume model](https://github.com/xnorpx/keeppeek/blob/dc76cecadb162502fcb3d598454eaf571253f64c/src/storage/volumes.rs).
+Source: [named-volume model](https://github.com/xnorpx/keeppeek/blob/7f9e3267d26a3d1fc5cc42b6cc3884ef71a9fe9f/src/storage/volumes.rs).
 Windows path validation follows the
 [Windows filename rules](https://learn.microsoft.com/windows/win32/fileio/naming-a-file).
+
+### Fourth-tier local archive
+
+Optional `[storage.archive]` configures one verified local replica destination. Omitting it disables
+this tier. It is separate from named-volume `archive` placement, which relocates the authoritative
+recording. A verified fourth-tier copy retires its primary only through an enabled eviction policy
+or an Administrator's confirmed per-job action. Local recording, live viewing and the first three tiers do not wait for archive
+availability.
+
+```toml
+[storage.archive]
+target_id = "local-archive"
+root = "{secret:ARCHIVE_ROOT}"
+enabled = false
+automatic = false
+source_ids = []
+minimum_age_secs = 0
+evict_after_archive = false
+maximum_object_bytes = 4294967296
+maximum_pending_count = 256
+maximum_pending_bytes = 68719476736
+operation_timeout_secs = 120
+maximum_attempts = 3
+```
+
+| Field                    | Type          | Default          | Validation and meaning                                                                                                                                             |
+| ------------------------ | ------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `target_id`              | `String`      | Required         | Stable ID with 1–64 lowercase ASCII letters, digits, hyphens or underscores; `legacy-` is reserved.                                                                |
+| `root`                   | `PathBuf`     | Required         | Absolute local destination; at most 4,096 UTF-8 bytes and 64 path components. It must already exist when used. Named-volume path safety rules apply.               |
+| `enabled`                | `bool`        | `false`          | Enable archive work; configuration alone does not bind or create the destination.                                                                                  |
+| `automatic`              | `bool`        | `false`          | Admit eligible finalized recordings automatically when the archive worker is enabled.                                                                              |
+| `source_ids`             | `Vec<String>` | Empty            | Automatic-selection filter; empty selects all sources. At most 127 distinct, nonblank IDs, each at most 256 UTF-8 bytes without control or surrounding whitespace. |
+| `minimum_age_secs`       | `u64`         | `0`              | Minimum finalized recording age for automatic selection, at most 315,360,000 seconds (ten 365-day years).                                                          |
+| `evict_after_archive`    | `bool`        | `false`          | Explicitly permit policy-driven primary-copy eviction after verification; holds, leases and durable archive indexes still apply.                                   |
+| `maximum_object_bytes`   | `u64`         | `4,294,967,296`  | Per-object admission limit, from 1 byte through 64 GiB; cannot exceed the pending-byte limit.                                                                      |
+| `maximum_pending_count`  | `u32`         | `256`            | Retained pending jobs, from 1 through 4,096.                                                                                                                       |
+| `maximum_pending_bytes`  | `u64`         | `68,719,476,736` | Pending-byte admission ceiling, positive and at most `i64::MAX`.                                                                                                   |
+| `operation_timeout_secs` | `u64`         | `120`            | Finite archive operation deadline, from 1 through 3,600 seconds.                                                                                                   |
+| `maximum_attempts`       | `u32`         | `3`              | Maximum attempts for one durable job, from 1 through 10.                                                                                                           |
+
+Roots cannot overlap named-volume roots or legacy media, thumbnail and metadata directories.
+Lexical checks do not establish filesystem identity; the bounded owned-object write/read/delete
+probe and persisted catalog binding detect offline or replaced destinations without recreating
+their roots. Keep the stable target ID with its binding; changing a configured path must not adopt
+an old manifest under a different root identity.
+
+Destination availability requires a successful verified operation. Opening or binding the root
+alone does not establish availability; test the destination after startup and refresh its result.
+
+String settings support existing secret references. Validation uses resolved values; ordinary
+settings rewrites and configuration export/import preserve raw references and unrelated sections.
+Older runtime settings updates that omit archive settings preserve the accepted archive section.
+Unknown archive fields are rejected; cloud provider selectors and credentials are not supported by
+this local implementation. Job journals, manifests, root bindings and integrity metadata are
+operational catalog state, not extra settings files.
+
+Archive playback reuses the timeline and normal playback controls. Initial access and seeking may
+take longer than the first three tiers because target access and integrity checks can add work.
+Available local archive files can play directly without a full-file restore; unavailable or corrupt
+objects remain explicit errors. Restoring or removing a primary copy preserves the original media
+identity and archive timeline indexes.
 
 ## Battery wake
 
@@ -666,7 +727,7 @@ valid saved filter takes precedence over `RUST_LOG`; the built-in fallback is
 `info,keeppeek=debug`. A bad saved or environment filter is reported and falls back to the next
 usable source. This diagnostic setting is outside the two-file configuration ZIP. Preserve it with
 the configuration directory if you need it during a recovery rehearsal. Source:
-[logging service](https://github.com/xnorpx/keeppeek/blob/dc76cecadb162502fcb3d598454eaf571253f64c/src/logging.rs).
+[logging service](https://github.com/xnorpx/keeppeek/blob/7f9e3267d26a3d1fc5cc42b6cc3884ef71a9fe9f/src/logging.rs).
 
 ## Operational events
 
@@ -722,7 +783,7 @@ Invalid privacy policy data fails validation before the server accepts camera me
 
 Types: `EventForwarderConfig` has one field, `mqtt: MqttForwarderConfig`. Section:
 `[event_forwarder.mqtt]`. Source:
-[MQTT configuration](https://github.com/xnorpx/keeppeek/blob/dc76cecadb162502fcb3d598454eaf571253f64c/src/event_forwarder/config.rs).
+[MQTT configuration](https://github.com/xnorpx/keeppeek/blob/7f9e3267d26a3d1fc5cc42b6cc3884ef71a9fe9f/src/event_forwarder/config.rs).
 
 | Field           | Type               | Default                   | Validation and meaning                                                                     |
 | --------------- | ------------------ | ------------------------- | ------------------------------------------------------------------------------------------ |
@@ -751,7 +812,7 @@ not replayed. See [Notifications and integrations](https://github.com/xnorpx/kee
 
 ## Credential records
 
-Source: [access persistence](https://github.com/xnorpx/keeppeek/blob/dc76cecadb162502fcb3d598454eaf571253f64c/src/access.rs).
+Source: [access persistence](https://github.com/xnorpx/keeppeek/blob/7f9e3267d26a3d1fc5cc42b6cc3884ef71a9fe9f/src/access.rs).
 Use the Administrator credential controls, not hand-written verifiers or revision changes.
 
 Type: `PersistedAccessCatalog`, section `[access_credentials]`.
@@ -816,7 +877,7 @@ clients still follow the Administrator policy described above.
 
 ## Peek layout registry
 
-Source: [layout persistence](https://github.com/xnorpx/keeppeek/blob/dc76cecadb162502fcb3d598454eaf571253f64c/src/server/peek_layouts.rs).
+Source: [layout persistence](https://github.com/xnorpx/keeppeek/blob/7f9e3267d26a3d1fc5cc42b6cc3884ef71a9fe9f/src/server/peek_layouts.rs).
 Layouts use the existing main configuration file and the `keeppeek.peek-layouts.v1` capability.
 Use the layout controls and revision-checked operations rather than manually constructing this
 server-managed section.
@@ -905,7 +966,7 @@ from the canonical layout. Unknown or no-longer-visible dashboard selections are
 
 ## Camera templates
 
-Source: [configuration templates](https://github.com/xnorpx/keeppeek/blob/dc76cecadb162502fcb3d598454eaf571253f64c/src/server/configuration.rs).
+Source: [configuration templates](https://github.com/xnorpx/keeppeek/blob/7f9e3267d26a3d1fc5cc42b6cc3884ef71a9fe9f/src/server/configuration.rs).
 Templates are versioned, server-managed configuration records, not another settings file.
 
 Type: `StoredTemplateDocument`, section `[configuration_templates]`.
@@ -949,9 +1010,9 @@ as tokens in the stored template; applying a template must validate the resultin
 
 ## Notification rules
 
-Sources: [rule persistence](https://github.com/xnorpx/keeppeek/blob/dc76cecadb162502fcb3d598454eaf571253f64c/src/notifications/store.rs),
-[rule model](https://github.com/xnorpx/keeppeek/blob/dc76cecadb162502fcb3d598454eaf571253f64c/src/notifications/model.rs), and
-[cooldowns](https://github.com/xnorpx/keeppeek/blob/dc76cecadb162502fcb3d598454eaf571253f64c/src/notifications.rs).
+Sources: [rule persistence](https://github.com/xnorpx/keeppeek/blob/7f9e3267d26a3d1fc5cc42b6cc3884ef71a9fe9f/src/notifications/store.rs),
+[rule model](https://github.com/xnorpx/keeppeek/blob/7f9e3267d26a3d1fc5cc42b6cc3884ef71a9fe9f/src/notifications/model.rs), and
+[cooldowns](https://github.com/xnorpx/keeppeek/blob/7f9e3267d26a3d1fc5cc42b6cc3884ef71a9fe9f/src/notifications.rs).
 
 Type: `NotificationConfiguration`, section `[notifications]`.
 
