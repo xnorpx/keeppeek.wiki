@@ -50,28 +50,29 @@ Root fields must appear before a table header or they belong to that table.
 
 ## Section index
 
-| TOML section                                       | Owning type                                         | Ownership                                        |
-| -------------------------------------------------- | --------------------------------------------------- | ------------------------------------------------ |
-| Root fields                                        | `Config`                                            | Operator settings                                |
-| `[access]`                                         | `AccessConfig`                                      | Administrator security policy                    |
-| `[direct_card]`                                    | `DirectCardConfig`                                  | Exact browser-origin allowlist                   |
-| `[storage]`                                        | `StorageToml`                                       | Recording paths, retention, and safety           |
-| `[battery_wake]`                                   | `BatteryWakeConfig`                                 | Reolink battery-camera wake service              |
-| `[logging]`                                        | `LoggingConfig`                                     | Service log destination                          |
-| `[operational_events]`                             | `OperationalEventsConfig`                           | Health-event timing                              |
-| `[operational_events.cameras."<camera-id-or-ip>"]` | `OperationalEventOverride`                          | Per-camera timing overrides                      |
-| `[privacy.default]`                                | `PrivacySchedule`                                   | Inherited server-enforced recurring privacy      |
-| `[privacy.cameras."<camera-id-or-ip>"]`            | `PrivacySchedule`                                   | Per-camera server-enforced recurring privacy     |
-| `[event_forwarder.mqtt]`                           | `MqttForwarderConfig` inside `EventForwarderConfig` | MQTT configuration; server-owned revision        |
-| `[camera_defaults]`                                | `CameraCredentialDefaults`                          | Shared camera defaults                           |
-| `[<namespace>.<camera-key>]`                       | `CameraConfig`                                      | Camera settings                                  |
-| `[<namespace>.<camera-key>.events]`                | `EventConfig`                                       | Native camera event selection and filters        |
-| `[access_credentials]`                             | `PersistedAccessCatalog`                            | Server-managed credential records                |
-| `[peek_layouts]`                                   | `StoredRegistry`                                    | Server-managed layouts and per-user selection    |
-| `[configuration_templates]`                        | `StoredTemplateDocument`                            | Server-managed camera templates                  |
-| `[notifications]`                                  | `NotificationConfiguration`                         | Server-managed rule drafts and active rules      |
-| `[runtime_profiles]`                               | `ProfileRegistry`                                   | Server-managed profile definitions and selection |
-| `[storage_migration]`                              | `StorageMigration`                                  | Server-managed pending storage move              |
+| TOML section                                       | Owning type                                         | Ownership                                             |
+| -------------------------------------------------- | --------------------------------------------------- | ----------------------------------------------------- |
+| Root fields                                        | `Config`                                            | Operator settings                                     |
+| `[sharing]`                                        | `sharing::SharingConfig`                            | Guest review deployment policy; server-owned revision |
+| `[access]`                                         | `AccessConfig`                                      | Administrator security policy                         |
+| `[direct_card]`                                    | `DirectCardConfig`                                  | Exact browser-origin allowlist                        |
+| `[storage]`                                        | `StorageToml`                                       | Recording paths, retention, and safety                |
+| `[battery_wake]`                                   | `BatteryWakeConfig`                                 | Reolink battery-camera wake service                   |
+| `[logging]`                                        | `LoggingConfig`                                     | Service log destination                               |
+| `[operational_events]`                             | `OperationalEventsConfig`                           | Health-event timing                                   |
+| `[operational_events.cameras."<camera-id-or-ip>"]` | `OperationalEventOverride`                          | Per-camera timing overrides                           |
+| `[privacy.default]`                                | `PrivacySchedule`                                   | Inherited server-enforced recurring privacy           |
+| `[privacy.cameras."<camera-id-or-ip>"]`            | `PrivacySchedule`                                   | Per-camera server-enforced recurring privacy          |
+| `[event_forwarder.mqtt]`                           | `MqttForwarderConfig` inside `EventForwarderConfig` | MQTT configuration; server-owned revision             |
+| `[camera_defaults]`                                | `CameraCredentialDefaults`                          | Shared camera defaults                                |
+| `[<namespace>.<camera-key>]`                       | `CameraConfig`                                      | Camera settings                                       |
+| `[<namespace>.<camera-key>.events]`                | `EventConfig`                                       | Native camera event selection and filters             |
+| `[access_credentials]`                             | `PersistedAccessCatalog`                            | Server-managed credential records                     |
+| `[peek_layouts]`                                   | `StoredRegistry`                                    | Server-managed layouts and per-user selection         |
+| `[configuration_templates]`                        | `StoredTemplateDocument`                            | Server-managed camera templates                       |
+| `[notifications]`                                  | `NotificationConfiguration`                         | Server-managed rule drafts and active rules           |
+| `[runtime_profiles]`                               | `ProfileRegistry`                                   | Server-managed profile definitions and selection      |
+| `[storage_migration]`                              | `StorageMigration`                                  | Server-managed pending storage move                   |
 
 `homekit` is a reserved root section, not an implemented HomeKit configuration schema. Do not use
 it as a camera namespace. Every other non-reserved root table is interpreted as a camera namespace;
@@ -94,8 +95,8 @@ An Administrator can retry a pending or degraded selection with **Reapply active
 Settings. Complete privacy leak, asynchronous convergence, capacity and performance qualification
 remain open under #202.
 
-Sources: [configuration](https://github.com/xnorpx/keeppeek/blob/79c88f3a7a67d0c6466ab5f7e1a124a3b6676601/src/config.rs),
-[cameras](https://github.com/xnorpx/keeppeek/blob/79c88f3a7a67d0c6466ab5f7e1a124a3b6676601/src/cameras/mod.rs), and the subsystem sources
+Sources: [configuration](https://github.com/xnorpx/keeppeek/blob/6889310b6aa84a55e04db04ea523bed58e9b9f9f/src/config.rs),
+[cameras](https://github.com/xnorpx/keeppeek/blob/6889310b6aa84a55e04db04ea523bed58e9b9f9f/src/cameras/mod.rs), and the subsystem sources
 linked below. `Config.source` is an in-memory copy of the original TOML table, marked `serde(skip)`;
 there is no writable `source` field in the file.
 
@@ -216,6 +217,44 @@ Type: `DirectCardConfig`, section `[direct_card]`.
 | ----------------- | ------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | `allowed_origins` | `Vec<String>` | `[]`    | Unique canonical exact HTTP(S) origins, such as `"https://ha.example"`. No credentials, path, query, fragment, wildcard, or trailing slash. |
 
+## Guest review deployment policy
+
+Type: `sharing::SharingConfig`, section `[sharing]`. Guest sharing is disabled by default.
+These settings use the existing `config.toml`; they do not configure a tunnel, relay, DNS,
+TLS certificate or network exposure. An operator must provide the reachable HTTPS origin.
+
+| Field           | Type              | Default | Validation and meaning                                                                                                                                                                |
+| --------------- | ----------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `enabled`       | `bool`            | `false` | Enables guest handoff only when the remaining origin, evidence, private metadata and transport checks succeed.                                                                        |
+| `public_origin` | optional `String` | Absent  | Canonical HTTPS origin, 1 to 512 UTF-8 bytes. No credentials, path, query, fragment or trailing slash; for example `"https://review.example"`. An enabled policy requires this value. |
+| `revision`      | `u64`             | `1`     | Server-owned optimistic-write revision. Must be positive and fit a TOML signed integer. Successful Administrator policy writes increment it; stale revisions are rejected.            |
+
+Unknown fields in `[sharing]` are rejected by the real configuration loader. A
+`public_origin` may use the existing `{secret:KEY}` resolver. Saving an unchanged effective
+origin preserves its original secret reference in `config.toml`; it does not rewrite the
+resolved value or modify `secrets.toml`. The effective origin is visible to Administrators
+because it is the public address used in guest links.
+
+A policy save invalidates guest sessions and stops active guest delivery. Delivered view
+and download counters remain durable. If an atomic settings write returns an error after
+its commit point, guest access stops until an Administrator saves the policy successfully.
+Reloading a camera configuration cannot silently enable that suspended policy. Manual file
+edits take effect on restart; live policy changes use the Administrator control command.
+
+Grants, hashed token verifiers and audit counters are operational data under the private,
+identity-pinned metadata owner, in `guest-review/grants.db`; they are not a second settings
+file. The store requires private local filesystem ownership and rejects unsafe or unavailable
+roots. Guest sessions and active transfers do not survive restart. The dedicated guest cookie
+never becomes a normal KeepPeek principal, role or control-channel credential.
+
+The fixed grant limits are 256 active grants, 32 per creator, at most 24 hours and no later
+than the immutable export's expiry. Evidence is limited to two minutes and 512 MiB. Display
+names are limited to 128 UTF-8 bytes and notes to 512. There are at most eight media sessions
+globally and two per grant. Retention may remove evidence before a grant expires; sharing
+creates no evidence hold. Expired or revoked metadata disappears from management lists after
+30 days, with bounded physical cleanup scheduled at most once per minute. New grants are
+rejected when the retained audit store reaches its fixed capacity.
+
 ## External authentication configuration
 
 Type: `access::external::Config`, optional section `[external_auth]`. Configured
@@ -305,8 +344,8 @@ still trigger lockout protection. Raw subjects, claims, and tokens are not store
 
 ## Camera defaults and camera entries
 
-Source: [camera types](https://github.com/xnorpx/keeppeek/blob/79c88f3a7a67d0c6466ab5f7e1a124a3b6676601/src/cameras/mod.rs) and
-the camera loader in [configuration](https://github.com/xnorpx/keeppeek/blob/79c88f3a7a67d0c6466ab5f7e1a124a3b6676601/src/config.rs).
+Source: [camera types](https://github.com/xnorpx/keeppeek/blob/6889310b6aa84a55e04db04ea523bed58e9b9f9f/src/cameras/mod.rs) and
+the camera loader in [configuration](https://github.com/xnorpx/keeppeek/blob/6889310b6aa84a55e04db04ea523bed58e9b9f9f/src/config.rs).
 
 Type: `CameraCredentialDefaults`, section `[camera_defaults]`.
 
@@ -386,7 +425,7 @@ transport, or recording capability. Discovery results such as `CameraCapabilitie
 
 Type: `EventConfig`, section `[<namespace>.<camera-key>.events]`, for example
 `[cameras.front_door.events]`. Source:
-[camera event policy](https://github.com/xnorpx/keeppeek/blob/79c88f3a7a67d0c6466ab5f7e1a124a3b6676601/src/cameras/events.rs).
+[camera event policy](https://github.com/xnorpx/keeppeek/blob/6889310b6aa84a55e04db04ea523bed58e9b9f9f/src/cameras/events.rs).
 These settings are not part of `CameraCredentialDefaults` and are not exposed by the fixed
 protobuf camera-settings form. Ordinary camera API edits preserve the saved event table.
 
@@ -422,7 +461,7 @@ Both recording directories default to `recordings/` under the default OS KeepPee
 directory, even when `--config` selects a configuration file elsewhere. An omitted catalog path
 becomes `recordings.db` under the effective long-term directory; the thumbnail directory defaults
 to `.event-thumbnails` under that same directory. See
-[StorageConfig::from_toml](https://github.com/xnorpx/keeppeek/blob/79c88f3a7a67d0c6466ab5f7e1a124a3b6676601/src/storage/engine.rs).
+[StorageConfig::from_toml](https://github.com/xnorpx/keeppeek/blob/6889310b6aa84a55e04db04ea523bed58e9b9f9f/src/storage/engine.rs).
 
 | Field                            | Type              | Default                 | Meaning                                                                                                                                                       |
 | -------------------------------- | ----------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -632,7 +671,7 @@ override never falls through to a broader rule. Duplicate selectors for a role a
 Metadata placement requires one global candidate and forbids fallback. Selection is a pure proposal;
 it does not reserve capacity, authorize writes, or alter existing object locations.
 
-Source: [named-volume model](https://github.com/xnorpx/keeppeek/blob/79c88f3a7a67d0c6466ab5f7e1a124a3b6676601/src/storage/volumes.rs).
+Source: [named-volume model](https://github.com/xnorpx/keeppeek/blob/6889310b6aa84a55e04db04ea523bed58e9b9f9f/src/storage/volumes.rs).
 Windows path validation follows the
 [Windows filename rules](https://learn.microsoft.com/windows/win32/fileio/naming-a-file).
 
@@ -727,7 +766,7 @@ valid saved filter takes precedence over `RUST_LOG`; the built-in fallback is
 `info,keeppeek=debug`. A bad saved or environment filter is reported and falls back to the next
 usable source. This diagnostic setting is outside the two-file configuration ZIP. Preserve it with
 the configuration directory if you need it during a recovery rehearsal. Source:
-[logging service](https://github.com/xnorpx/keeppeek/blob/79c88f3a7a67d0c6466ab5f7e1a124a3b6676601/src/logging.rs).
+[logging service](https://github.com/xnorpx/keeppeek/blob/6889310b6aa84a55e04db04ea523bed58e9b9f9f/src/logging.rs).
 
 ## Operational events
 
@@ -783,7 +822,7 @@ Invalid privacy policy data fails validation before the server accepts camera me
 
 Types: `EventForwarderConfig` has one field, `mqtt: MqttForwarderConfig`. Section:
 `[event_forwarder.mqtt]`. Source:
-[MQTT configuration](https://github.com/xnorpx/keeppeek/blob/79c88f3a7a67d0c6466ab5f7e1a124a3b6676601/src/event_forwarder/config.rs).
+[MQTT configuration](https://github.com/xnorpx/keeppeek/blob/6889310b6aa84a55e04db04ea523bed58e9b9f9f/src/event_forwarder/config.rs).
 
 | Field           | Type               | Default                   | Validation and meaning                                                                     |
 | --------------- | ------------------ | ------------------------- | ------------------------------------------------------------------------------------------ |
@@ -812,7 +851,7 @@ not replayed. See [Notifications and integrations](https://github.com/xnorpx/kee
 
 ## Credential records
 
-Source: [access persistence](https://github.com/xnorpx/keeppeek/blob/79c88f3a7a67d0c6466ab5f7e1a124a3b6676601/src/access.rs).
+Source: [access persistence](https://github.com/xnorpx/keeppeek/blob/6889310b6aa84a55e04db04ea523bed58e9b9f9f/src/access.rs).
 Use the Administrator credential controls, not hand-written verifiers or revision changes.
 
 Type: `PersistedAccessCatalog`, section `[access_credentials]`.
@@ -877,7 +916,7 @@ clients still follow the Administrator policy described above.
 
 ## Peek layout registry
 
-Source: [layout persistence](https://github.com/xnorpx/keeppeek/blob/79c88f3a7a67d0c6466ab5f7e1a124a3b6676601/src/server/peek_layouts.rs).
+Source: [layout persistence](https://github.com/xnorpx/keeppeek/blob/6889310b6aa84a55e04db04ea523bed58e9b9f9f/src/server/peek_layouts.rs).
 Layouts use the existing main configuration file and the `keeppeek.peek-layouts.v1` capability.
 Use the layout controls and revision-checked operations rather than manually constructing this
 server-managed section.
@@ -966,7 +1005,7 @@ from the canonical layout. Unknown or no-longer-visible dashboard selections are
 
 ## Camera templates
 
-Source: [configuration templates](https://github.com/xnorpx/keeppeek/blob/79c88f3a7a67d0c6466ab5f7e1a124a3b6676601/src/server/configuration.rs).
+Source: [configuration templates](https://github.com/xnorpx/keeppeek/blob/6889310b6aa84a55e04db04ea523bed58e9b9f9f/src/server/configuration.rs).
 Templates are versioned, server-managed configuration records, not another settings file.
 
 Type: `StoredTemplateDocument`, section `[configuration_templates]`.
@@ -1010,9 +1049,9 @@ as tokens in the stored template; applying a template must validate the resultin
 
 ## Notification rules
 
-Sources: [rule persistence](https://github.com/xnorpx/keeppeek/blob/79c88f3a7a67d0c6466ab5f7e1a124a3b6676601/src/notifications/store.rs),
-[rule model](https://github.com/xnorpx/keeppeek/blob/79c88f3a7a67d0c6466ab5f7e1a124a3b6676601/src/notifications/model.rs), and
-[cooldowns](https://github.com/xnorpx/keeppeek/blob/79c88f3a7a67d0c6466ab5f7e1a124a3b6676601/src/notifications.rs).
+Sources: [rule persistence](https://github.com/xnorpx/keeppeek/blob/6889310b6aa84a55e04db04ea523bed58e9b9f9f/src/notifications/store.rs),
+[rule model](https://github.com/xnorpx/keeppeek/blob/6889310b6aa84a55e04db04ea523bed58e9b9f9f/src/notifications/model.rs), and
+[cooldowns](https://github.com/xnorpx/keeppeek/blob/6889310b6aa84a55e04db04ea523bed58e9b9f9f/src/notifications.rs).
 
 Type: `NotificationConfiguration`, section `[notifications]`.
 

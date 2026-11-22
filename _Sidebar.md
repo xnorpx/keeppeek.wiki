@@ -8,6 +8,7 @@
 - [Demo videos](https://github.com/xnorpx/keeppeek/wiki/demo-videos)
 - [Live wall and kiosk display](https://github.com/xnorpx/keeppeek/wiki/live-wall)
 - [Recording and evidence](https://github.com/xnorpx/keeppeek/wiki/recording-and-evidence)
+- [Guest review links](https://github.com/xnorpx/keeppeek/wiki/guest-review)
 - [Digital zoom and pan](https://github.com/xnorpx/keeppeek/wiki/digital-zoom)
 - [Camera and stream health](https://github.com/xnorpx/keeppeek/wiki/camera-health)
 - [Visual configuration management](https://github.com/xnorpx/keeppeek/wiki/configuration-management)

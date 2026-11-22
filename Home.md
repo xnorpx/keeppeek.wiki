@@ -1,6 +1,6 @@
 # KeepPeek documentation
 
-Edit the [repository Markdown](https://github.com/xnorpx/keeppeek/tree/79c88f3a7a67d0c6466ab5f7e1a124a3b6676601/book/src), not this generated Wiki.
+Edit the [repository Markdown](https://github.com/xnorpx/keeppeek/tree/6889310b6aa84a55e04db04ea523bed58e9b9f9f/book/src), not this generated Wiki.
 
 ## Documentation
 
@@ -12,6 +12,7 @@ Edit the [repository Markdown](https://github.com/xnorpx/keeppeek/tree/79c88f3a7
 - [Demo videos](https://github.com/xnorpx/keeppeek/wiki/demo-videos)
 - [Live wall and kiosk display](https://github.com/xnorpx/keeppeek/wiki/live-wall)
 - [Recording and evidence](https://github.com/xnorpx/keeppeek/wiki/recording-and-evidence)
+- [Guest review links](https://github.com/xnorpx/keeppeek/wiki/guest-review)
 - [Digital zoom and pan](https://github.com/xnorpx/keeppeek/wiki/digital-zoom)
 - [Camera and stream health](https://github.com/xnorpx/keeppeek/wiki/camera-health)
 - [Visual configuration management](https://github.com/xnorpx/keeppeek/wiki/configuration-management)
