@@ -95,8 +95,8 @@ An Administrator can retry a pending or degraded selection with **Reapply active
 Settings. Complete privacy leak, asynchronous convergence, capacity and performance qualification
 remain open under #202.
 
-Sources: [configuration](https://github.com/xnorpx/keeppeek/blob/6889310b6aa84a55e04db04ea523bed58e9b9f9f/src/config.rs),
-[cameras](https://github.com/xnorpx/keeppeek/blob/6889310b6aa84a55e04db04ea523bed58e9b9f9f/src/cameras/mod.rs), and the subsystem sources
+Sources: [configuration](https://github.com/xnorpx/keeppeek/blob/c2f2c1b032916e63210c7b68fa3356cb7b5d01b8/src/config.rs),
+[cameras](https://github.com/xnorpx/keeppeek/blob/c2f2c1b032916e63210c7b68fa3356cb7b5d01b8/src/cameras/mod.rs), and the subsystem sources
 linked below. `Config.source` is an in-memory copy of the original TOML table, marked `serde(skip)`;
 there is no writable `source` field in the file.
 
@@ -344,8 +344,8 @@ still trigger lockout protection. Raw subjects, claims, and tokens are not store
 
 ## Camera defaults and camera entries
 
-Source: [camera types](https://github.com/xnorpx/keeppeek/blob/6889310b6aa84a55e04db04ea523bed58e9b9f9f/src/cameras/mod.rs) and
-the camera loader in [configuration](https://github.com/xnorpx/keeppeek/blob/6889310b6aa84a55e04db04ea523bed58e9b9f9f/src/config.rs).
+Source: [camera types](https://github.com/xnorpx/keeppeek/blob/c2f2c1b032916e63210c7b68fa3356cb7b5d01b8/src/cameras/mod.rs) and
+the camera loader in [configuration](https://github.com/xnorpx/keeppeek/blob/c2f2c1b032916e63210c7b68fa3356cb7b5d01b8/src/config.rs).
 
 Type: `CameraCredentialDefaults`, section `[camera_defaults]`.
 
@@ -395,37 +395,91 @@ with the profile definitions. Earlier KeepPeek binaries reject this section rath
 with UUID targets that they cannot apply; restoring an older binary requires restoring a
 compatible pre-migration configuration as well. Unknown identity schema versions fail validation.
 
-| Field                               | Type                   | Default                           | Meaning                                                                                                                                         |
-| ----------------------------------- | ---------------------- | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ip`                                | `IpAddr`               | Required                          | Camera IP address, not a DNS hostname.                                                                                                          |
-| `name`                              | Optional `String`      | Camera table key                  | The loader replaces this value with the table key. Use `display_name` to change the UI label without changing storage identity.                 |
-| `display_name`                      | Optional `String`      | Falls back to `name`              | Human-readable camera label.                                                                                                                    |
-| `manufacturer`                      | Optional `String`      | No override                       | Nonempty trimmed value takes precedence over discovery.                                                                                         |
-| `username`                          | `String`               | Shared default or empty           | Camera username; literal or secret reference.                                                                                                   |
-| `password`                          | `String`               | Shared default or empty           | Camera password; literal or secret reference.                                                                                                   |
-| `onvif_port`                        | Optional `u16`         | `8000` when unset                 | ONVIF service port. Typed configuration operations require `1..65535`.                                                                          |
-| `http_port`                         | Optional `u16`         | `80` when unset                   | Direct camera HTTP control port; typed operations require `1..65535`.                                                                           |
-| `main_rtsp_url`                     | Optional `String`      | Discover stream                   | Explicit main-stream RTSP URL takes precedence over ONVIF discovery. Blank values are not explicit URLs.                                        |
-| `sub_rtsp_url`                      | Optional `String`      | Discover stream                   | Explicit sub-stream RTSP URL. Use URL-escaped references in credential components.                                                              |
-| `uid`                               | Optional `String`      | None                              | Reolink P2P UID for direct BCUDP discovery.                                                                                                     |
-| `backend`                           | `CameraBackend`        | Shared default or `"auto"`        | `"auto"`, `"retina"`, or `"reo-proto"`.                                                                                                         |
-| `transport`                         | `CameraTransport`      | Shared default or `"tcp"`         | `"tcp"` or `"udp"`.                                                                                                                             |
-| `record_generic_motion_events`      | `bool`                 | Shared default or `false`         | Opt in to supported generic motion events.                                                                                                      |
-| `recording_mode`                    | `CameraRecordingMode`  | Shared default or `"event-boost"` | `"off"`, `"sub"`, `"main"`, `"both"`, `"event-boost"`, or `"event-only"`.                                                                       |
-| `event_recording_duration_secs`     | `u64`                  | Shared default or `60`            | Event-triggered recording duration; typed operations and TOML loading for event-only or pre-roll-enabled event-boost require `1..3600` seconds. |
-| `event_pre_recording_duration_secs` | `u64`                  | Shared default or `0`             | Range `0..30` seconds; `0` disables pre-roll allocation.                                                                                        |
-| `event_recording_stream`            | `EventRecordingStream` | Shared default or `"main"`        | `"main"` or `"sub"`; selects the event-only recording stream. EventBoost always boosts to main.                                                 |
-| `events`                            | `EventConfig`          | Defaults below                    | Camera-native event policy, independent of video backend; configured through the file.                                                          |
+| Field                               | Type                    | Default                           | Meaning                                                                                                                                         |
+| ----------------------------------- | ----------------------- | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ip`                                | `IpAddr`                | Required                          | Camera IP address, not a DNS hostname.                                                                                                          |
+| `name`                              | Optional `String`       | Camera table key                  | The loader replaces this value with the table key. Use `display_name` to change the UI label without changing storage identity.                 |
+| `display_name`                      | Optional `String`       | Falls back to `name`              | Human-readable camera label.                                                                                                                    |
+| `manufacturer`                      | Optional `String`       | No override                       | Nonempty trimmed value takes precedence over discovery.                                                                                         |
+| `username`                          | `String`                | Shared default or empty           | Camera username; literal or secret reference.                                                                                                   |
+| `password`                          | `String`                | Shared default or empty           | Camera password; literal or secret reference.                                                                                                   |
+| `onvif_port`                        | Optional `u16`          | `8000` when unset                 | ONVIF service port. Typed configuration operations require `1..65535`.                                                                          |
+| `http_port`                         | Optional `u16`          | `80` when unset                   | Direct camera HTTP control port; typed operations require `1..65535`.                                                                           |
+| `main_rtsp_url`                     | Optional `String`       | Discover stream                   | Explicit main-stream RTSP URL takes precedence over ONVIF discovery. Blank values are not explicit URLs.                                        |
+| `sub_rtsp_url`                      | Optional `String`       | Discover stream                   | Explicit sub-stream RTSP URL. Use URL-escaped references in credential components.                                                              |
+| `uid`                               | Optional `String`       | None                              | Reolink P2P UID for direct BCUDP discovery.                                                                                                     |
+| `backend`                           | `CameraBackend`         | Shared default or `"auto"`        | `"auto"`, `"retina"`, or `"reo-proto"`.                                                                                                         |
+| `transport`                         | `CameraTransport`       | Shared default or `"tcp"`         | `"tcp"` or `"udp"`.                                                                                                                             |
+| `record_generic_motion_events`      | `bool`                  | Shared default or `false`         | Opt in to supported generic motion events.                                                                                                      |
+| `recording_mode`                    | `CameraRecordingMode`   | Shared default or `"event-boost"` | `"off"`, `"sub"`, `"main"`, `"both"`, `"event-boost"`, or `"event-only"`.                                                                       |
+| `event_recording_duration_secs`     | `u64`                   | Shared default or `60`            | Event-triggered recording duration; typed operations and TOML loading for event-only or pre-roll-enabled event-boost require `1..3600` seconds. |
+| `event_pre_recording_duration_secs` | `u64`                   | Shared default or `0`             | Range `0..30` seconds; `0` disables pre-roll allocation.                                                                                        |
+| `event_recording_stream`            | `EventRecordingStream`  | Shared default or `"main"`        | `"main"` or `"sub"`; selects the event-only recording stream. EventBoost always boosts to main.                                                 |
+| `events`                            | `EventConfig`           | Defaults below                    | Camera-native event policy, independent of video backend; configured through the file.                                                          |
+| `recorded_audio`                    | `RecordedAudioSettings` | All offsets inherit               | Recorded-media correction only; fields and bounds below.                                                                                        |
 
 These are stored configuration types, not promises that every camera supports every backend,
 transport, or recording capability. Discovery results such as `CameraCapabilities`, `CameraPorts`,
 `MediaProfile`, `VideoConfig`, and `AudioConfig` are not additional editable camera tables.
 
+### Recorded-audio timing
+
+Type: `RecordedAudioSettings`, section `[<namespace>.<camera-key>.recorded_audio]`, for example
+`[cameras.front_door.recorded_audio]`. Source:
+[recorded-audio settings](https://github.com/xnorpx/keeppeek/blob/c2f2c1b032916e63210c7b68fa3356cb7b5d01b8/src/cameras/recorded_audio.rs).
+These settings are independent of camera-native events and do not apply to live audio.
+
+| Field               | Type           | Default         | Meaning                                                                  |
+| ------------------- | -------------- | --------------- | ------------------------------------------------------------------------ |
+| `default_offset_ms` | Optional `i32` | Zero when unset | Camera default correction in milliseconds.                               |
+| `main_offset_ms`    | Optional `i32` | Camera default  | Main-stream override; explicit zero disables correction for this stream. |
+| `sub_offset_ms`     | Optional `i32` | Camera default  | Sub-stream override; explicit zero disables correction for this stream.  |
+
+Every provided offset must be an integer in the inclusive range `-5000..5000`. Positive values
+delay audio; negative values advance it. The editor warns when the magnitude exceeds 1000 ms.
+There is no `[camera_defaults]` audio offset. These numeric fields do not accept secret references.
+Unknown nested keys, fractional values, and out-of-range values fail validation before a save.
+
+```toml
+[cameras.front_door.recorded_audio]
+default_offset_ms = 125
+main_offset_ms = 0
+# The sub stream inherits the 125 ms camera default.
+```
+
+Saving only these settings does not restart camera ingress or recording writers. The typed camera
+update replaces the complete nested message: omission preserves it, and an empty message resets
+all overrides to inheritance. Ordinary camera edits and configuration plans preserve this table.
+Camera identity, secret references, profile state, source recordings, and catalog times remain
+unchanged.
+
+Recorded playback and newly created exports apply the resolved setting without re-encoding.
+Resolution follows the stream actually stored; EventBoost main-stream review uses the Sub
+recording and its offset. An export retry rejects a changed recording stream before retiring
+the previous attempt; create a new export for that source change.
+Negative corrections can clip complete leading audio samples; partial encoded-sample trimming is
+unsupported. Calibration previews belong to one playback cursor and do not change saved settings
+or export defaults. Export retries retain their original timing snapshot. Timing diagnostics refer
+to normalized container timestamps and do not prove camera/RTP clock accuracy or lip sync.
+Nonzero correction supports AAC with zero audio composition offset; other AAC composition
+offsets fail explicitly. Signed video composition offsets are supported. Corrected exports fetch
+neighboring audio and select complete packets by their corrected presentation start inside the
+selected video intervals. They do not partially trim a packet at the end. Export edge lookup is
+limited to 32 extra periods and 64 MiB of indexed edge ranges, with 512 total source periods.
+Nonzero corrected exports reject overlapping indexed source periods and conflicting metadata
+instead of merging overlapping recording files.
+
+To calibrate, open a recording in **Keep** and use **Recorded audio preview** to compare offsets
+while watching the same action. Reset the preview to compare against the captured saved value.
+An Administrator saves a permanent default or Main/Sub override in **Camera / Audio**. Reopen
+the recording after saving to use the updated setting. New exports capture the saved
+setting when created; a temporary preview does not affect them.
+
 ### Native camera events
 
 Type: `EventConfig`, section `[<namespace>.<camera-key>.events]`, for example
 `[cameras.front_door.events]`. Source:
-[camera event policy](https://github.com/xnorpx/keeppeek/blob/6889310b6aa84a55e04db04ea523bed58e9b9f9f/src/cameras/events.rs).
+[camera event policy](https://github.com/xnorpx/keeppeek/blob/c2f2c1b032916e63210c7b68fa3356cb7b5d01b8/src/cameras/events.rs).
 These settings are not part of `CameraCredentialDefaults` and are not exposed by the fixed
 protobuf camera-settings form. Ordinary camera API edits preserve the saved event table.
 
@@ -461,7 +515,7 @@ Both recording directories default to `recordings/` under the default OS KeepPee
 directory, even when `--config` selects a configuration file elsewhere. An omitted catalog path
 becomes `recordings.db` under the effective long-term directory; the thumbnail directory defaults
 to `.event-thumbnails` under that same directory. See
-[StorageConfig::from_toml](https://github.com/xnorpx/keeppeek/blob/6889310b6aa84a55e04db04ea523bed58e9b9f9f/src/storage/engine.rs).
+[StorageConfig::from_toml](https://github.com/xnorpx/keeppeek/blob/c2f2c1b032916e63210c7b68fa3356cb7b5d01b8/src/storage/engine.rs).
 
 | Field                            | Type              | Default                 | Meaning                                                                                                                                                       |
 | -------------------------------- | ----------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -671,7 +725,7 @@ override never falls through to a broader rule. Duplicate selectors for a role a
 Metadata placement requires one global candidate and forbids fallback. Selection is a pure proposal;
 it does not reserve capacity, authorize writes, or alter existing object locations.
 
-Source: [named-volume model](https://github.com/xnorpx/keeppeek/blob/6889310b6aa84a55e04db04ea523bed58e9b9f9f/src/storage/volumes.rs).
+Source: [named-volume model](https://github.com/xnorpx/keeppeek/blob/c2f2c1b032916e63210c7b68fa3356cb7b5d01b8/src/storage/volumes.rs).
 Windows path validation follows the
 [Windows filename rules](https://learn.microsoft.com/windows/win32/fileio/naming-a-file).
 
@@ -766,7 +820,7 @@ valid saved filter takes precedence over `RUST_LOG`; the built-in fallback is
 `info,keeppeek=debug`. A bad saved or environment filter is reported and falls back to the next
 usable source. This diagnostic setting is outside the two-file configuration ZIP. Preserve it with
 the configuration directory if you need it during a recovery rehearsal. Source:
-[logging service](https://github.com/xnorpx/keeppeek/blob/6889310b6aa84a55e04db04ea523bed58e9b9f9f/src/logging.rs).
+[logging service](https://github.com/xnorpx/keeppeek/blob/c2f2c1b032916e63210c7b68fa3356cb7b5d01b8/src/logging.rs).
 
 ## Operational events
 
@@ -822,7 +876,7 @@ Invalid privacy policy data fails validation before the server accepts camera me
 
 Types: `EventForwarderConfig` has one field, `mqtt: MqttForwarderConfig`. Section:
 `[event_forwarder.mqtt]`. Source:
-[MQTT configuration](https://github.com/xnorpx/keeppeek/blob/6889310b6aa84a55e04db04ea523bed58e9b9f9f/src/event_forwarder/config.rs).
+[MQTT configuration](https://github.com/xnorpx/keeppeek/blob/c2f2c1b032916e63210c7b68fa3356cb7b5d01b8/src/event_forwarder/config.rs).
 
 | Field           | Type               | Default                   | Validation and meaning                                                                     |
 | --------------- | ------------------ | ------------------------- | ------------------------------------------------------------------------------------------ |
@@ -851,7 +905,7 @@ not replayed. See [Notifications and integrations](https://github.com/xnorpx/kee
 
 ## Credential records
 
-Source: [access persistence](https://github.com/xnorpx/keeppeek/blob/6889310b6aa84a55e04db04ea523bed58e9b9f9f/src/access.rs).
+Source: [access persistence](https://github.com/xnorpx/keeppeek/blob/c2f2c1b032916e63210c7b68fa3356cb7b5d01b8/src/access.rs).
 Use the Administrator credential controls, not hand-written verifiers or revision changes.
 
 Type: `PersistedAccessCatalog`, section `[access_credentials]`.
@@ -916,7 +970,7 @@ clients still follow the Administrator policy described above.
 
 ## Peek layout registry
 
-Source: [layout persistence](https://github.com/xnorpx/keeppeek/blob/6889310b6aa84a55e04db04ea523bed58e9b9f9f/src/server/peek_layouts.rs).
+Source: [layout persistence](https://github.com/xnorpx/keeppeek/blob/c2f2c1b032916e63210c7b68fa3356cb7b5d01b8/src/server/peek_layouts.rs).
 Layouts use the existing main configuration file and the `keeppeek.peek-layouts.v1` capability.
 Use the layout controls and revision-checked operations rather than manually constructing this
 server-managed section.
@@ -1005,7 +1059,7 @@ from the canonical layout. Unknown or no-longer-visible dashboard selections are
 
 ## Camera templates
 
-Source: [configuration templates](https://github.com/xnorpx/keeppeek/blob/6889310b6aa84a55e04db04ea523bed58e9b9f9f/src/server/configuration.rs).
+Source: [configuration templates](https://github.com/xnorpx/keeppeek/blob/c2f2c1b032916e63210c7b68fa3356cb7b5d01b8/src/server/configuration.rs).
 Templates are versioned, server-managed configuration records, not another settings file.
 
 Type: `StoredTemplateDocument`, section `[configuration_templates]`.
@@ -1049,9 +1103,9 @@ as tokens in the stored template; applying a template must validate the resultin
 
 ## Notification rules
 
-Sources: [rule persistence](https://github.com/xnorpx/keeppeek/blob/6889310b6aa84a55e04db04ea523bed58e9b9f9f/src/notifications/store.rs),
-[rule model](https://github.com/xnorpx/keeppeek/blob/6889310b6aa84a55e04db04ea523bed58e9b9f9f/src/notifications/model.rs), and
-[cooldowns](https://github.com/xnorpx/keeppeek/blob/6889310b6aa84a55e04db04ea523bed58e9b9f9f/src/notifications.rs).
+Sources: [rule persistence](https://github.com/xnorpx/keeppeek/blob/c2f2c1b032916e63210c7b68fa3356cb7b5d01b8/src/notifications/store.rs),
+[rule model](https://github.com/xnorpx/keeppeek/blob/c2f2c1b032916e63210c7b68fa3356cb7b5d01b8/src/notifications/model.rs), and
+[cooldowns](https://github.com/xnorpx/keeppeek/blob/c2f2c1b032916e63210c7b68fa3356cb7b5d01b8/src/notifications.rs).
 
 Type: `NotificationConfiguration`, section `[notifications]`.
 
