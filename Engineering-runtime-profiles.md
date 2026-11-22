@@ -223,7 +223,7 @@ authorization. Definitions and draft content are Administrator-only.
 The numbered implementation slices in #202 remain the task list. This document rebases
 slice 1 against current code; it does not mark any acceptance criterion complete.
 
-The synthetic [capacity fixture](https://github.com/xnorpx/keeppeek/blob/46c68991cf1f68149157ed0a0e938bb05e644247/tests/runtime_profiles_capacity.rs) executes the proposed
+The synthetic [capacity fixture](https://github.com/xnorpx/keeppeek/blob/79c88f3a7a67d0c6466ab5f7e1a124a3b6676601/tests/runtime_profiles_capacity.rs) executes the proposed
 shapes through the generated protobuf types. It measures 32 full profiles, 127 maximum-length
 camera IDs, current/previous parts, eight staged drafts, and ten narrow watch snapshots.
 It round-trips full Get/snapshot response envelopes, Put request envelopes, and watch-update
@@ -267,7 +267,7 @@ The new `secret_backed_camera_ip_uses_one_identity_and_camera_snapshot` regressi
 secret-backed IP migration, raw-reference preservation and consistent camera/identity resolution
 before and after a companion secrets-file change. Execution is pending; the previously completed
 test runs do not qualify this final compatibility change. Final canonical validation and PR
-publication remain pending in [the lifecycle task](https://github.com/xnorpx/keeppeek/blob/46c68991cf1f68149157ed0a0e938bb05e644247/tasks/runtime-profile-lifecycle.md).
+publication remain pending in [the lifecycle task](https://github.com/xnorpx/keeppeek/blob/79c88f3a7a67d0c6466ab5f7e1a124a3b6676601/tasks/runtime-profile-lifecycle.md).
 
 Remaining work:
 
