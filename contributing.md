@@ -94,7 +94,7 @@ protocol behavior, tests, or individual lines. If they cannot, the contribution 
 ## Pull request shape
 
 Use the repository's
-[pull request template](https://github.com/xnorpx/keeppeek/blob/c2f2c1b032916e63210c7b68fa3356cb7b5d01b8/.github/pull_request_template.md)
+[pull request template](https://github.com/xnorpx/keeppeek/blob/a6e82332f625245f6c5aff0ab021da57668464e1/.github/pull_request_template.md)
 as the canonical shape for every pull request. Complete its summary, linked Discussion, acceptance
 criteria verification, performance evidence, validation, and review evidence before requesting
 review. A bug-fix pull request may link its reproducible bug issue instead of a feature Discussion.
@@ -114,7 +114,7 @@ existing pull request is enough; do not open a second Discussion or duplicate pu
 
 ## Development environment
 
-Repository development uses stable Rust, Bun `1.4.0`, and Python `3.12`. The pinned Bun and Python
+Repository development uses stable Rust, Bun `1.4.4`, and Python `3.12`. The pinned Bun and Python
 versions live in `ui/.bun-version` and `examples/object_detection_service/.python-version`.
 
 Formatting and validation require the Python packages in
@@ -200,7 +200,7 @@ navigation and cross-links, and check diagrams and long tables at desktop and na
 These focused documentation checks complement the repository validation above.
 
 The first-party interface has versioned Paper references and scenario-based browser evidence under
-[`ui/design/paper`](https://github.com/xnorpx/keeppeek/tree/c2f2c1b032916e63210c7b68fa3356cb7b5d01b8/ui/design/paper). Use the active reference's
+[`ui/design/paper`](https://github.com/xnorpx/keeppeek/tree/a6e82332f625245f6c5aff0ab021da57668464e1/ui/design/paper). Use the active reference's
 README and manifests to identify its scope. The active NVR design is `keeppeek-nvr-alpha`;
 `keeppeek-nvr-v34` remains the historical input to the existing visual harness and Linux Loki
 baselines. A new Paper export does not approve a replacement baseline. A reference image records design intent; browser
