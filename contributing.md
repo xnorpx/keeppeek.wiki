@@ -94,7 +94,7 @@ protocol behavior, tests, or individual lines. If they cannot, the contribution 
 ## Pull request shape
 
 Use the repository's
-[pull request template](https://github.com/xnorpx/keeppeek/blob/0702e6372df675a8adeaea11c1c5326748d869e6/.github/pull_request_template.md)
+[pull request template](https://github.com/xnorpx/keeppeek/blob/4b11b59324b9a6eea761b21116592ad5adbe8bd6/.github/pull_request_template.md)
 as the canonical shape for every pull request. Complete its summary, linked Discussion, acceptance
 criteria verification, performance evidence, validation, and review evidence before requesting
 review. A bug-fix pull request may link its reproducible bug issue instead of a feature Discussion.
@@ -144,9 +144,11 @@ Run the same gate with opt-in slow Rust test bodies before submitting a pull req
 - Windows PowerShell: `$env:KEEPPEEK_RUN_SLOW_TESTS = '1'; .\check.bat`
 
 Pull-request CI keeps feedback fast by splitting static UI checks, unit tests, coverage, and Linux
-Playwright tests into non-overlapping jobs. The extended `Main` workflow runs after every merge and
-once per hour on `main`; it owns the opt-in slow Rust tests, ARM builds and tests, Windows installer
-lifecycles, Rust coverage and CodeQL, and full Playwright suites on macOS and Windows.
+Playwright tests into non-overlapping jobs. On pull requests targeting `main`, the `Main` workflow
+runs Rust CodeQL so reviewers can inspect security findings before merging. The `Security` workflow
+runs JavaScript/TypeScript CodeQL. After each merge and once per hour, `Main` also runs the opt-in
+slow Rust tests, ARM builds and tests, Windows installer lifecycles, Rust coverage, and full
+Playwright suites on macOS and Windows.
 
 Windows pull-request core tests run only the runtime-profile regressions and native volume-root
 validation. Windows pull-request durable-state tests retain ordinary regressions and defer
@@ -200,7 +202,7 @@ navigation and cross-links, and check diagrams and long tables at desktop and na
 These focused documentation checks complement the repository validation above.
 
 The first-party interface has versioned Paper references and scenario-based browser evidence under
-[`ui/design/paper`](https://github.com/xnorpx/keeppeek/tree/0702e6372df675a8adeaea11c1c5326748d869e6/ui/design/paper). Use the active reference's
+[`ui/design/paper`](https://github.com/xnorpx/keeppeek/tree/4b11b59324b9a6eea761b21116592ad5adbe8bd6/ui/design/paper). Use the active reference's
 README and manifests to identify its scope. The active NVR design is `keeppeek-nvr-alpha`;
 `keeppeek-nvr-v34` remains the historical input to the existing visual harness and Linux Loki
 baselines. A new Paper export does not approve a replacement baseline. A reference image records design intent; browser
