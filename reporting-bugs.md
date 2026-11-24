@@ -3,7 +3,7 @@
 GitHub Issues are for reproducible KeepPeek defects. The
 [bug report form](https://github.com/xnorpx/keeppeek/issues/new?template=bug.yml) is the canonical
 submission path, and
-[`.github/ISSUE_TEMPLATE/bug.yml`](https://github.com/xnorpx/keeppeek/blob/3ddb0842b5285d778647c6b2ffb16455b780f245/.github/ISSUE_TEMPLATE/bug.yml)
+[`.github/ISSUE_TEMPLATE/bug.yml`](https://github.com/xnorpx/keeppeek/blob/94c198a2ecbb81df86c7b8dd74adf72094984bde/.github/ISSUE_TEMPLATE/bug.yml)
 is the source of truth for its required fields.
 
 ## Choose the right channel
