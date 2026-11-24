@@ -267,7 +267,7 @@ receipt retrieval, and confirmation must use authenticated protobuf. The existin
 For a lockout-sensitive restore, the server must match the uploaded archive to its
 confirmed authorization before staging any changes. The protobuf flow uploads bounded chunks for inspection,
 reuses replacement-Administrator proof, and confirms the exact ZIP on the original
-control connection. See [the protocol contract](https://github.com/xnorpx/keeppeek/blob/c3a8baf66326e3d72db0e083c7fc542bd35852a3/api/webrtc.md#configuration-archive-verification).
+control connection. See [the protocol contract](https://github.com/xnorpx/keeppeek/blob/3ddb0842b5285d778647c6b2ffb16455b780f245/api/webrtc.md#configuration-archive-verification).
 Stale or missing proof
 rejects a lockout transition before persistence. No confirmation is required for
 ordinary changes that preserve a usable remote Administrator path.
