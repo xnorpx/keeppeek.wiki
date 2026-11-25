@@ -94,7 +94,7 @@ protocol behavior, tests, or individual lines. If they cannot, the contribution 
 ## Pull request shape
 
 Use the repository's
-[pull request template](https://github.com/xnorpx/keeppeek/blob/dbe0826f26ceecedf2f71da02f66f8b1e426752a/.github/pull_request_template.md)
+[pull request template](https://github.com/xnorpx/keeppeek/blob/91e835bd4c146984bb6956c665de9d619c7586a5/.github/pull_request_template.md)
 as the canonical shape for every pull request. Complete its summary, linked Discussion, acceptance
 criteria verification, performance evidence, validation, and review evidence before requesting
 review. A bug-fix pull request may link its reproducible bug issue instead of a feature Discussion.
@@ -202,7 +202,7 @@ navigation and cross-links, and check diagrams and long tables at desktop and na
 These focused documentation checks complement the repository validation above.
 
 The first-party interface has versioned Paper references and scenario-based browser evidence under
-[`ui/design/paper`](https://github.com/xnorpx/keeppeek/tree/dbe0826f26ceecedf2f71da02f66f8b1e426752a/ui/design/paper). Use the active reference's
+[`ui/design/paper`](https://github.com/xnorpx/keeppeek/tree/91e835bd4c146984bb6956c665de9d619c7586a5/ui/design/paper). Use the active reference's
 README and manifests to identify its scope. The active NVR design is `keeppeek-nvr-alpha`;
 `keeppeek-nvr-v34` remains the historical input to the existing visual harness and Linux Loki
 baselines. A new Paper export does not approve a replacement baseline. A reference image records design intent; browser
