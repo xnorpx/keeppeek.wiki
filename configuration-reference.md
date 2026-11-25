@@ -81,23 +81,13 @@ it as a camera namespace. Every other non-reserved root table is interpreted as 
 be interpreted as camera configuration. Some structs ignore unknown fields, so successful TOML
 parsing alone does not prove a field has an effect.
 
-`[runtime_profiles]` is server-managed internal data. Its registry is bounded to 32 profiles, and
-each profile can target at most 127 cameras with sparse runtime-safe overrides. Do not edit this
-section manually. The partial implementation supports Administrator management and activation
-through WebRTC StateStore, including bounded definition reads and staged bounded writes. Privacy,
-recording, notifications, and camera availability reach their current runtime owners. Delayed
-profile commands cannot replace newer pending runtime status; an already running camera stop is
-not preempted. An active profile's saved target that is no longer configured remains degraded
-through startup, completion and live removal; re-adding the camera replaces that observation.
-Activating Base clears missing-target observations from the previously active profile.
-Events-only camera edits also remain in effect after a profile disables the camera and Base
-enables it again. Profile targets use the server-managed `profile_identity` described below.
-An Administrator can retry a pending or degraded selection with **Reapply active policy** in
-Settings. Complete privacy leak, asynchronous convergence, capacity and performance qualification
-remain open under #202.
+`[runtime_profiles]` is server-managed configuration data. Its registry holds up to 32 named
+profiles, and each profile can target up to 127 cameras with sparse runtime-safe overrides. Do not
+edit this section manually. See [Runtime profiles](https://github.com/xnorpx/keeppeek/wiki/configuration-reference#runtime-profiles) for controls, permitted
+fields, failure handling, retry, and recovery behavior.
 
-Sources: [configuration](https://github.com/xnorpx/keeppeek/blob/91e835bd4c146984bb6956c665de9d619c7586a5/src/config.rs),
-[cameras](https://github.com/xnorpx/keeppeek/blob/91e835bd4c146984bb6956c665de9d619c7586a5/src/cameras/mod.rs), and the subsystem sources
+Sources: [configuration](https://github.com/xnorpx/keeppeek/blob/30df0238b4fd7094bc126fc3ba4a0e2eb8165177/src/config.rs),
+[cameras](https://github.com/xnorpx/keeppeek/blob/30df0238b4fd7094bc126fc3ba4a0e2eb8165177/src/cameras/mod.rs), and the subsystem sources
 linked below. `Config.source` is an in-memory copy of the original TOML table, marked `serde(skip)`;
 there is no writable `source` field in the file.
 
@@ -347,8 +337,8 @@ still trigger lockout protection. Raw subjects, claims, and tokens are not store
 
 ## Camera defaults and camera entries
 
-Source: [camera types](https://github.com/xnorpx/keeppeek/blob/91e835bd4c146984bb6956c665de9d619c7586a5/src/cameras/mod.rs) and
-the camera loader in [configuration](https://github.com/xnorpx/keeppeek/blob/91e835bd4c146984bb6956c665de9d619c7586a5/src/config.rs).
+Source: [camera types](https://github.com/xnorpx/keeppeek/blob/30df0238b4fd7094bc126fc3ba4a0e2eb8165177/src/cameras/mod.rs) and
+the camera loader in [configuration](https://github.com/xnorpx/keeppeek/blob/30df0238b4fd7094bc126fc3ba4a0e2eb8165177/src/config.rs).
 
 Type: `CameraCredentialDefaults`, section `[camera_defaults]`.
 
@@ -451,7 +441,7 @@ selected viewer and stream. Recorded correction uses its own table.
 
 Type: `RecordedAudioSettings`, section `[<namespace>.<camera-key>.recorded_audio]`, for example
 `[cameras.front_door.recorded_audio]`. Source:
-[recorded-audio settings](https://github.com/xnorpx/keeppeek/blob/91e835bd4c146984bb6956c665de9d619c7586a5/src/cameras/recorded_audio.rs).
+[recorded-audio settings](https://github.com/xnorpx/keeppeek/blob/30df0238b4fd7094bc126fc3ba4a0e2eb8165177/src/cameras/recorded_audio.rs).
 These settings are independent of camera-native events and do not apply to live audio.
 
 | Field               | Type           | Default         | Meaning                                                                  |
@@ -504,7 +494,7 @@ setting when created; a temporary preview does not affect them.
 
 Type: `EventConfig`, section `[<namespace>.<camera-key>.events]`, for example
 `[cameras.front_door.events]`. Source:
-[camera event policy](https://github.com/xnorpx/keeppeek/blob/91e835bd4c146984bb6956c665de9d619c7586a5/src/cameras/events.rs).
+[camera event policy](https://github.com/xnorpx/keeppeek/blob/30df0238b4fd7094bc126fc3ba4a0e2eb8165177/src/cameras/events.rs).
 These settings are not part of `CameraCredentialDefaults` and are not exposed by the fixed
 protobuf camera-settings form. Ordinary camera API edits preserve the saved event table.
 
@@ -540,7 +530,7 @@ Both recording directories default to `recordings/` under the default OS KeepPee
 directory, even when `--config` selects a configuration file elsewhere. An omitted catalog path
 becomes `recordings.db` under the effective long-term directory; the thumbnail directory defaults
 to `.event-thumbnails` under that same directory. See
-[StorageConfig::from_toml](https://github.com/xnorpx/keeppeek/blob/91e835bd4c146984bb6956c665de9d619c7586a5/src/storage/engine.rs).
+[StorageConfig::from_toml](https://github.com/xnorpx/keeppeek/blob/30df0238b4fd7094bc126fc3ba4a0e2eb8165177/src/storage/engine.rs).
 
 | Field                            | Type              | Default                 | Meaning                                                                                                                                                       |
 | -------------------------------- | ----------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -754,7 +744,7 @@ override never falls through to a broader rule. Duplicate selectors for a role a
 Metadata placement requires one global candidate and forbids fallback. Selection is a pure proposal;
 it does not reserve capacity, authorize writes, or alter existing object locations.
 
-Source: [named-volume model](https://github.com/xnorpx/keeppeek/blob/91e835bd4c146984bb6956c665de9d619c7586a5/src/storage/volumes.rs).
+Source: [named-volume model](https://github.com/xnorpx/keeppeek/blob/30df0238b4fd7094bc126fc3ba4a0e2eb8165177/src/storage/volumes.rs).
 Windows path validation follows the
 [Windows filename rules](https://learn.microsoft.com/windows/win32/fileio/naming-a-file).
 
@@ -855,7 +845,7 @@ valid saved filter takes precedence over `RUST_LOG`; the built-in fallback is
 `info,keeppeek=debug`. A bad saved or environment filter is reported and falls back to the next
 usable source. This diagnostic setting is outside the two-file configuration ZIP. Preserve it with
 the configuration directory if you need it during a recovery rehearsal. Source:
-[logging service](https://github.com/xnorpx/keeppeek/blob/91e835bd4c146984bb6956c665de9d619c7586a5/src/logging.rs).
+[logging service](https://github.com/xnorpx/keeppeek/blob/30df0238b4fd7094bc126fc3ba4a0e2eb8165177/src/logging.rs).
 
 ## Bug reporting service
 
@@ -926,7 +916,7 @@ Invalid privacy policy data fails validation before the server accepts camera me
 
 Types: `EventForwarderConfig` has one field, `mqtt: MqttForwarderConfig`. Section:
 `[event_forwarder.mqtt]`. Source:
-[MQTT configuration](https://github.com/xnorpx/keeppeek/blob/91e835bd4c146984bb6956c665de9d619c7586a5/src/event_forwarder/config.rs).
+[MQTT configuration](https://github.com/xnorpx/keeppeek/blob/30df0238b4fd7094bc126fc3ba4a0e2eb8165177/src/event_forwarder/config.rs).
 
 | Field           | Type               | Default                   | Validation and meaning                                                                     |
 | --------------- | ------------------ | ------------------------- | ------------------------------------------------------------------------------------------ |
@@ -955,7 +945,7 @@ not replayed. See [Notifications and integrations](https://github.com/xnorpx/kee
 
 ## Credential records
 
-Source: [access persistence](https://github.com/xnorpx/keeppeek/blob/91e835bd4c146984bb6956c665de9d619c7586a5/src/access.rs).
+Source: [access persistence](https://github.com/xnorpx/keeppeek/blob/30df0238b4fd7094bc126fc3ba4a0e2eb8165177/src/access.rs).
 Use the Administrator credential controls, not hand-written verifiers or revision changes.
 
 Type: `PersistedAccessCatalog`, section `[access_credentials]`.
@@ -1020,7 +1010,7 @@ clients still follow the Administrator policy described above.
 
 ## Peek layout registry
 
-Source: [layout persistence](https://github.com/xnorpx/keeppeek/blob/91e835bd4c146984bb6956c665de9d619c7586a5/src/server/peek_layouts.rs).
+Source: [layout persistence](https://github.com/xnorpx/keeppeek/blob/30df0238b4fd7094bc126fc3ba4a0e2eb8165177/src/server/peek_layouts.rs).
 Layouts use the existing main configuration file and the `keeppeek.peek-layouts.v1` capability.
 Use the layout controls and revision-checked operations rather than manually constructing this
 server-managed section.
@@ -1109,7 +1099,7 @@ from the canonical layout. Unknown or no-longer-visible dashboard selections are
 
 ## Camera templates
 
-Source: [configuration templates](https://github.com/xnorpx/keeppeek/blob/91e835bd4c146984bb6956c665de9d619c7586a5/src/server/configuration.rs).
+Source: [configuration templates](https://github.com/xnorpx/keeppeek/blob/30df0238b4fd7094bc126fc3ba4a0e2eb8165177/src/server/configuration.rs).
 Templates are versioned, server-managed configuration records, not another settings file.
 
 Type: `StoredTemplateDocument`, section `[configuration_templates]`.
@@ -1153,9 +1143,9 @@ as tokens in the stored template; applying a template must validate the resultin
 
 ## Notification rules
 
-Sources: [rule persistence](https://github.com/xnorpx/keeppeek/blob/91e835bd4c146984bb6956c665de9d619c7586a5/src/notifications/store.rs),
-[rule model](https://github.com/xnorpx/keeppeek/blob/91e835bd4c146984bb6956c665de9d619c7586a5/src/notifications/model.rs), and
-[cooldowns](https://github.com/xnorpx/keeppeek/blob/91e835bd4c146984bb6956c665de9d619c7586a5/src/notifications.rs).
+Sources: [rule persistence](https://github.com/xnorpx/keeppeek/blob/30df0238b4fd7094bc126fc3ba4a0e2eb8165177/src/notifications/store.rs),
+[rule model](https://github.com/xnorpx/keeppeek/blob/30df0238b4fd7094bc126fc3ba4a0e2eb8165177/src/notifications/model.rs), and
+[cooldowns](https://github.com/xnorpx/keeppeek/blob/30df0238b4fd7094bc126fc3ba4a0e2eb8165177/src/notifications.rs).
 
 Type: `NotificationConfiguration`, section `[notifications]`.
 
@@ -1278,6 +1268,53 @@ The legacy `notifications.db` is a rule-migration input. Delivery jobs, retry st
 history, and counters are runtime state, not extra `[notifications]` settings. See
 [notifications and integrations](https://github.com/xnorpx/keeppeek/wiki/notifications-and-integrations) for provider setup.
 
+## Runtime profiles
+
+Type: `ProfileRegistry`, section `[runtime_profiles]`. The server persists profile definitions,
+revisions, and the active selection in `config.toml` through the existing atomic configuration
+writer. Do not edit this section manually.
+
+| Field               | Type                               | Default | Validation and meaning                                                                                 |
+| ------------------- | ---------------------------------- | ------- | ------------------------------------------------------------------------------------------------------ |
+| `identity_schema`   | `i64` (server-managed marker)      | `1`     | Persistence-only rollback guard written on migration and preserved across writes, backup, and restore. |
+| `revision`          | `u64`                              | `0`     | Monotonic compare-and-set revision in `0..=i64::MAX`.                                                  |
+| `active_profile_id` | Optional `String`                  | Absent  | Active profile ID, or absent when Base applies. Active profiles cannot be deleted.                     |
+| `profiles`          | `BTreeMap<String, RuntimeProfile>` | Empty   | At most 32 profiles keyed by stable machine ID (1–128 ASCII `A-Z`, `a-z`, `0-9`, `._-`, not `.`/`..`). |
+
+Each `RuntimeProfile` stores `id`, `name` (non-whitespace, 1–80 UTF-8 bytes without control
+characters), positive `revision`, and `cameras` (at most 127 targets keyed by camera
+`profile_identity` UUID). Each target's `CameraProfileOverride` rejects unknown fields and permits
+only four runtime-safe fields:
+
+| Override field             | Type                           | Inheritance and enforcement                                                                                                                                                                                        |
+| -------------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `availability`             | Optional `bool`                | Omitting inherits Base. `false` stops runtime camera ingress without editing Base; cannot enable disabled Base.                                                                                                    |
+| `recording_mode`           | Optional `CameraRecordingMode` | Accepts `off`, `sub`, `main`, `both`, `event-boost`, or `event-only`. Cannot enable recording when Base is `off`; effective mode resolves to `off` when `availability` is `false` or `privacy_enforced` is `true`. |
+| `privacy_enforced`         | Optional `bool`                | Feeds the server `PrivacyRegistry` gate. `true` enforces privacy; `false` cannot weaken an active privacy schedule.                                                                                                |
+| `notifications_suppressed` | Optional `bool`                | Suppresses matching notification candidates and queued outbox delivery without altering saved rule definitions.                                                                                                    |
+
+Credentials, secret references, addresses, ports, stream URLs, codecs, transport, storage paths,
+retention settings, detectors, zones, masks, access control, PTZ settings, and notification rules
+are not valid profile fields.
+
+**Controls and activation surface:** Administrators manage and activate profiles only through
+**Settings → Runtime profiles** or an authorized WebRTC `StateStoreCommand` client on the
+`service/runtime-profiles/` namespace. No HTTP, REST, MQTT, Home Assistant, webhook, CLI,
+scheduler, presence, geofence, or location activation surface exists. Users can observe the active
+profile and camera-scoped application status but cannot read profile definitions or mutate state.
+
+**Failure, retry, and recovery:** Desired selection commits atomically before camera workers
+converge asynchronously. Each visible camera reports `pending`, `applied`, or `degraded` with
+effective-value provenance (`base` or `profile`) across eight bounded observed status documents. A
+failed or timed-out target stays `degraded` without silently falling back to Base, and restrictive
+privacy stays closed until convergence succeeds. Missing configured targets remain `degraded` with
+`configured camera is missing` until removed from the profile or Base is activated. After repairing
+storage or camera faults, select **Reapply active policy** in Settings (or re-put the active
+selection over WebRTC CAS). Unknown `identity_schema` versions fail closed without modifying
+`config.toml`. Full configuration backup and restore preserve `[runtime_profiles]`,
+`identity_schema = 1`, and camera `profile_identity` bindings; rolling back to a pre-migration
+binary requires restoring a verified pre-migration configuration backup.
+
 ## Pending storage migration
 
 Type: `StorageMigration`, section `[storage_migration]`. The server creates this journal for a
@@ -1302,9 +1339,8 @@ of borrowed paths, not another TOML section.
   would omit the separate credential, layout, template, and notification records.
 - The legacy access, layout, template, and notification files are migration inputs only. Do not
   create new instances of them for new settings.
-- There is no generic `[users]`, `[permissions]`, `[groups]`, or persistent runtime-profile schema
-  in this configuration. Do not invent those sections or assume a grid's audience restricts camera
-  access elsewhere.
+- There is no generic `[users]`, `[permissions]`, or `[groups]` schema in this configuration. Do not
+  invent those sections or assume a grid's audience restricts camera access elsewhere.
 - Future layout and permission settings must extend the existing application configuration and
   its validation, atomic writes, and recovery coverage. Secret values remain in the existing
   companion secret store.
