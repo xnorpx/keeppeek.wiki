@@ -179,7 +179,7 @@ and model provenance. This feature adds neither an inference model nor provision
 
 ## Verification and hardware
 
-See [the implementation tracker](https://github.com/xnorpx/keeppeek/blob/50205a5deac9d39f269346309c4c4ba4e1919845/tasks/onvif-events.md) and
+See [the implementation tracker](https://github.com/xnorpx/keeppeek/blob/4a29eb2c8812af996804d89f267e41a7d3cd0af4/tasks/onvif-events.md) and
 [recording performance measurements](https://github.com/xnorpx/keeppeek/wiki/Engineering-native-event-performance). Local fixtures
 cover leases/authentication, XML/gzip limits, channel filtering, lifecycle races,
 snapshots, durable delivery, live capability ordering, and actual dual-stream MP4s.
