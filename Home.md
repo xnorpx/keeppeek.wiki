@@ -1,12 +1,13 @@
 # KeepPeek documentation
 
-Edit the [repository Markdown](https://github.com/xnorpx/keeppeek/tree/81f61e616408c83037bab5071f6b98cc40325531/book/src), not this generated Wiki.
+Edit the [repository Markdown](https://github.com/xnorpx/keeppeek/tree/1bbbd772671b7aea05a00ba721cbf4de4d4d939d/book/src), not this generated Wiki.
 
 ## Documentation
 
 - [KeepPeek](https://github.com/xnorpx/keeppeek/wiki/introduction)
 - [Feature guide and navigation](https://github.com/xnorpx/keeppeek/wiki/feature-guide)
 - [Get started](https://github.com/xnorpx/keeppeek/wiki/get-started)
+- [Desktop application (Windows and macOS)](https://github.com/xnorpx/keeppeek/wiki/desktop-app)
 - [Authentication and access control](https://github.com/xnorpx/keeppeek/wiki/authentication)
 - [Camera controls](https://github.com/xnorpx/keeppeek/wiki/camera-controls)
 - [Demo videos](https://github.com/xnorpx/keeppeek/wiki/demo-videos)
@@ -39,6 +40,7 @@ Edit the [repository Markdown](https://github.com/xnorpx/keeppeek/tree/81f61e616
 - [Computer Vision Service Scenario](https://github.com/xnorpx/keeppeek/wiki/Engineering-computer-vision)
 - [Visual configuration management](https://github.com/xnorpx/keeppeek/wiki/Engineering-configuration-management)
 - [Demo Video Publishing](https://github.com/xnorpx/keeppeek/wiki/Engineering-demo-video-publishing)
+- [KeepPeek Desktop engineering and verification](https://github.com/xnorpx/keeppeek/wiki/Engineering-desktop-app)
 - [MQTT 5 Event Forwarder](https://github.com/xnorpx/keeppeek/wiki/Engineering-event-forwarder)
 - [Event-Loop Runtime](https://github.com/xnorpx/keeppeek/wiki/Engineering-event-loop-runtime)
 - [Event presentation metadata](https://github.com/xnorpx/keeppeek/wiki/Engineering-event-presentation)
