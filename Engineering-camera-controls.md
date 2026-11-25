@@ -175,8 +175,8 @@ preserve its existing PTZ behavior. These are synthetic integration tests, not
 physical-camera talkback or PTZ certification. No physical camera setting or
 speaker output was changed by this work.
 
-Source references: [ISAPI guide](https://github.com/xnorpx/keeppeek/blob/109949e4a6658b37985295d8b60ae7f4639b14de/docs/isapi.pdf), sections 8.3, 15.10.185-190,
-16.2.245 and 16.2.301-304; [ISAPI crate](https://github.com/xnorpx/keeppeek/blob/109949e4a6658b37985295d8b60ae7f4639b14de/crates/isapi/README.md);
-[Reolink alarm](https://github.com/xnorpx/keeppeek/blob/109949e4a6658b37985295d8b60ae7f4639b14de/crates/reo-proto/src/alarm.rs),
-[device](https://github.com/xnorpx/keeppeek/blob/109949e4a6658b37985295d8b60ae7f4639b14de/crates/reo-proto/src/device.rs), [PTZ](https://github.com/xnorpx/keeppeek/blob/109949e4a6658b37985295d8b60ae7f4639b14de/crates/reo-proto/src/ptz.rs)
-and [talk](https://github.com/xnorpx/keeppeek/blob/109949e4a6658b37985295d8b60ae7f4639b14de/crates/reo-proto/src/talk.rs) modules.
+Source references: [ISAPI guide](https://github.com/xnorpx/keeppeek/blob/dbe0826f26ceecedf2f71da02f66f8b1e426752a/docs/isapi.pdf), sections 8.3, 15.10.185-190,
+16.2.245 and 16.2.301-304; [ISAPI crate](https://github.com/xnorpx/keeppeek/blob/dbe0826f26ceecedf2f71da02f66f8b1e426752a/crates/isapi/README.md);
+[Reolink alarm](https://github.com/xnorpx/keeppeek/blob/dbe0826f26ceecedf2f71da02f66f8b1e426752a/crates/reo-proto/src/alarm.rs),
+[device](https://github.com/xnorpx/keeppeek/blob/dbe0826f26ceecedf2f71da02f66f8b1e426752a/crates/reo-proto/src/device.rs), [PTZ](https://github.com/xnorpx/keeppeek/blob/dbe0826f26ceecedf2f71da02f66f8b1e426752a/crates/reo-proto/src/ptz.rs)
+and [talk](https://github.com/xnorpx/keeppeek/blob/dbe0826f26ceecedf2f71da02f66f8b1e426752a/crates/reo-proto/src/talk.rs) modules.

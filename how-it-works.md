@@ -44,6 +44,7 @@ the recorder's own storage and network still needs operational attention.
 | Application configuration            | The existing `config.toml` holds supported settings, policies, layouts, and access configuration. | Use validated saves or configuration import and preserve the file across upgrades.                                |
 | Reusable private strings             | The companion `secrets.toml` supplies supported secret references.                                | Preserve references and protect configuration archives and private restore material.                              |
 | Encoded recordings                   | MP4 files in the configured storage paths.                                                        | Retention, recording policy, storage pressure, and file integrity determine what remains.                         |
+| Fourth-tier local archive            | Verified replica MP4s on an optional confined local destination.                                  | Extends retention independently of ingest; recover the catalog manifests and archive root together.               |
 | Recording and event catalog          | Indexed recording identity, coverage, events, and related durable investigation state.            | Recover it consistently with the media and the documented archive procedures.                                     |
 | Images and exports                   | Feature-owned data under configured paths and retention policies.                                 | A playable recording does not imply that an event thumbnail or export is retained.                                |
 | Notification and MQTT runtime state  | Bounded process memory for pending work and related runtime history or deduplication.             | A restart does not replay this work. Persisted rules and provider configuration are separate from delivery state. |
@@ -68,9 +69,9 @@ local trust, named credentials, roles, camera grants, reverse proxies, and revoc
 
 The server exposes configuration export/apply, backups, recording coverage, logs, and metrics on
 dedicated HTTP routes. Their methods and authentication requirements are defined by the
-[HTTP contract](https://github.com/xnorpx/keeppeek/blob/109949e4a6658b37985295d8b60ae7f4639b14de/api/openapi.yaml) and implementation;
+[HTTP contract](https://github.com/xnorpx/keeppeek/blob/dbe0826f26ceecedf2f71da02f66f8b1e426752a/api/openapi.yaml) and implementation;
 they are not a general REST replacement for the WebRTC control protocol. Custom clients should
-start with the [API overview](https://github.com/xnorpx/keeppeek/blob/109949e4a6658b37985295d8b60ae7f4639b14de/api/README.md) and verify
+start with the [API overview](https://github.com/xnorpx/keeppeek/blob/dbe0826f26ceecedf2f71da02f66f8b1e426752a/api/README.md) and verify
 runtime support for each command they need. The API is pre-1.0 and does not yet promise stable
 compatibility across versions.
 
@@ -101,8 +102,8 @@ currently have declarations and a UI explanation without a runtime handler. Cons
 availability statement before designing a deployment around it.
 
 Implementation entry points include
-[`src/app.rs`](https://github.com/xnorpx/keeppeek/blob/109949e4a6658b37985295d8b60ae7f4639b14de/src/app.rs) for startup,
-[`src/server.rs`](https://github.com/xnorpx/keeppeek/blob/109949e4a6658b37985295d8b60ae7f4639b14de/src/server.rs) for request handling,
-[`src/webrtc.rs`](https://github.com/xnorpx/keeppeek/blob/109949e4a6658b37985295d8b60ae7f4639b14de/src/webrtc.rs) for sessions and media,
-and [`src/storage`](https://github.com/xnorpx/keeppeek/tree/109949e4a6658b37985295d8b60ae7f4639b14de/src/storage) for recording and
+[`src/app.rs`](https://github.com/xnorpx/keeppeek/blob/dbe0826f26ceecedf2f71da02f66f8b1e426752a/src/app.rs) for startup,
+[`src/server.rs`](https://github.com/xnorpx/keeppeek/blob/dbe0826f26ceecedf2f71da02f66f8b1e426752a/src/server.rs) for request handling,
+[`src/webrtc.rs`](https://github.com/xnorpx/keeppeek/blob/dbe0826f26ceecedf2f71da02f66f8b1e426752a/src/webrtc.rs) for sessions and media,
+and [`src/storage`](https://github.com/xnorpx/keeppeek/tree/dbe0826f26ceecedf2f71da02f66f8b1e426752a/src/storage) for recording and
 catalog behavior. Development and verification instructions are in [Contributing](https://github.com/xnorpx/keeppeek/wiki/contributing).
