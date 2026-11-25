@@ -152,11 +152,20 @@ implied by choosing `backend = "reo-proto"` for media.
 
 ## Application and test coverage
 
-The protected WebRTC contract exposes a two-way-audio device flag but has no
-camera talk-session command or camera speaker destination. Browser Talk remains
-disabled for both brands. Microphone permission, browser codec conversion,
-publication-to-camera routing and application talk-session lifecycle are not
-implemented. No protected API schema was changed to hide this dependency.
+On a powered, direct Reolink camera using native TCP, KeepPeek checks the
+configured channel's CGI talk permission and requests its Baichuan speaker
+profile over a separate, read-only connection. A compatible mono ADPCM profile
+at 8 or 16 kHz makes **Talk** available in the focused live view. Firmware that
+requires an open speaker stream to answer the read-only query leaves **Talk**
+unavailable. The camera's reported quick replies and chimes appear independently
+in the sound menu.
+
+An administrator starts **Talk** explicitly and grants browser microphone
+permission. The camera connection then opens the selected talk channel,
+negotiates its profile again, and sends microphone audio to that speaker.
+Stopping talkback releases the microphone. The camera's incoming audio remains
+available to the listener. Physical duplex behavior requires verification on
+the specific camera model, firmware, and topology.
 
 The independent `test-hikvision` fixture verifies Digest, motion read-back,
 capability changes, PTZ ownership, original-target cleanup, audio busy/open/close,
@@ -166,8 +175,8 @@ preserve its existing PTZ behavior. These are synthetic integration tests, not
 physical-camera talkback or PTZ certification. No physical camera setting or
 speaker output was changed by this work.
 
-Source references: [ISAPI guide](https://github.com/xnorpx/keeppeek/blob/8870e5a7e8590d47001c0949a17a74762fb65fa6/docs/isapi.pdf), sections 8.3, 15.10.185-190,
-16.2.245 and 16.2.301-304; [ISAPI crate](https://github.com/xnorpx/keeppeek/blob/8870e5a7e8590d47001c0949a17a74762fb65fa6/crates/isapi/README.md);
-[Reolink alarm](https://github.com/xnorpx/keeppeek/blob/8870e5a7e8590d47001c0949a17a74762fb65fa6/crates/reo-proto/src/alarm.rs),
-[device](https://github.com/xnorpx/keeppeek/blob/8870e5a7e8590d47001c0949a17a74762fb65fa6/crates/reo-proto/src/device.rs), [PTZ](https://github.com/xnorpx/keeppeek/blob/8870e5a7e8590d47001c0949a17a74762fb65fa6/crates/reo-proto/src/ptz.rs)
-and [talk](https://github.com/xnorpx/keeppeek/blob/8870e5a7e8590d47001c0949a17a74762fb65fa6/crates/reo-proto/src/talk.rs) modules.
+Source references: [ISAPI guide](https://github.com/xnorpx/keeppeek/blob/69d6dfc99b3656149240f8557524a158f6779802/docs/isapi.pdf), sections 8.3, 15.10.185-190,
+16.2.245 and 16.2.301-304; [ISAPI crate](https://github.com/xnorpx/keeppeek/blob/69d6dfc99b3656149240f8557524a158f6779802/crates/isapi/README.md);
+[Reolink alarm](https://github.com/xnorpx/keeppeek/blob/69d6dfc99b3656149240f8557524a158f6779802/crates/reo-proto/src/alarm.rs),
+[device](https://github.com/xnorpx/keeppeek/blob/69d6dfc99b3656149240f8557524a158f6779802/crates/reo-proto/src/device.rs), [PTZ](https://github.com/xnorpx/keeppeek/blob/69d6dfc99b3656149240f8557524a158f6779802/crates/reo-proto/src/ptz.rs)
+and [talk](https://github.com/xnorpx/keeppeek/blob/69d6dfc99b3656149240f8557524a158f6779802/crates/reo-proto/src/talk.rs) modules.
