@@ -149,7 +149,7 @@ logical entries at one IP are not introduced by this implementation.
 The same working tree contains owned Rust ISAPI event parsing/transport, analytics,
 image correlation, callbacks, management, fake-device coverage, shared motion/PTZ
 controls, and protocol-level audio. Its prior full-gate evidence is recorded in
-the [control alignment tracker](https://github.com/xnorpx/keeppeek/blob/1bbbd772671b7aea05a00ba721cbf4de4d4d939d/tasks/camera-control-alignment.md); the passing
+the [control alignment tracker](https://github.com/xnorpx/keeppeek/blob/0c5c3ff077f68fccd25fd87d3f59ab78496b6b79/tasks/camera-control-alignment.md); the passing
 combined gate above supersedes that local checkpoint.
 
 Browser microphone routing remains unimplemented because the protected API has no
