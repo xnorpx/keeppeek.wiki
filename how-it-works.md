@@ -69,9 +69,9 @@ local trust, named credentials, roles, camera grants, reverse proxies, and revoc
 
 The server exposes configuration export/apply, backups, recording coverage, logs, and metrics on
 dedicated HTTP routes. Their methods and authentication requirements are defined by the
-[HTTP contract](https://github.com/xnorpx/keeppeek/blob/ce8a4f60db62f13fee41acf22d189bd9504144c4/api/openapi.yaml) and implementation;
+[HTTP contract](https://github.com/xnorpx/keeppeek/blob/cfea55bba47d355bac34f1ec151b95970f556aff/api/openapi.yaml) and implementation;
 they are not a general REST replacement for the WebRTC control protocol. Custom clients should
-start with the [API overview](https://github.com/xnorpx/keeppeek/blob/ce8a4f60db62f13fee41acf22d189bd9504144c4/api/README.md) and verify
+start with the [API overview](https://github.com/xnorpx/keeppeek/blob/cfea55bba47d355bac34f1ec151b95970f556aff/api/README.md) and verify
 runtime support for each command they need. The API is pre-1.0 and does not yet promise stable
 compatibility across versions.
 
@@ -102,8 +102,8 @@ currently have declarations and a UI explanation without a runtime handler. Cons
 availability statement before designing a deployment around it.
 
 Implementation entry points include
-[`src/app.rs`](https://github.com/xnorpx/keeppeek/blob/ce8a4f60db62f13fee41acf22d189bd9504144c4/src/app.rs) for startup,
-[`src/server.rs`](https://github.com/xnorpx/keeppeek/blob/ce8a4f60db62f13fee41acf22d189bd9504144c4/src/server.rs) for request handling,
-[`src/webrtc.rs`](https://github.com/xnorpx/keeppeek/blob/ce8a4f60db62f13fee41acf22d189bd9504144c4/src/webrtc.rs) for sessions and media,
-and [`src/storage`](https://github.com/xnorpx/keeppeek/tree/ce8a4f60db62f13fee41acf22d189bd9504144c4/src/storage) for recording and
+[`src/app.rs`](https://github.com/xnorpx/keeppeek/blob/cfea55bba47d355bac34f1ec151b95970f556aff/src/app.rs) for startup,
+[`src/server.rs`](https://github.com/xnorpx/keeppeek/blob/cfea55bba47d355bac34f1ec151b95970f556aff/src/server.rs) for request handling,
+[`src/webrtc.rs`](https://github.com/xnorpx/keeppeek/blob/cfea55bba47d355bac34f1ec151b95970f556aff/src/webrtc.rs) for sessions and media,
+and [`src/storage`](https://github.com/xnorpx/keeppeek/tree/cfea55bba47d355bac34f1ec151b95970f556aff/src/storage) for recording and
 catalog behavior. Development and verification instructions are in [Contributing](https://github.com/xnorpx/keeppeek/wiki/contributing).
