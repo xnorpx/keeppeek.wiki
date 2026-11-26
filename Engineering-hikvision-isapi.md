@@ -2,11 +2,11 @@
 
 ## Status and scope
 
-KeepPeek provides a [plain-Rust ISAPI crate](https://github.com/xnorpx/keeppeek/blob/cdfb77553cc7f96654d3542fe6eb1e18d3e47b89/crates/isapi/README.md), a
+KeepPeek provides a [plain-Rust ISAPI crate](https://github.com/xnorpx/keeppeek/blob/2db08d72ef0f0369994ae5e489f76cd2140d6536/crates/isapi/README.md), a
 continuous camera event worker, and a read-only Rust diagnostic. Request construction,
 Digest state, multipart framing, and XML/JSON event parsing are Sans-I/O; a `ureq` adapter performs
 HTTP requests. No Hikvision SDK binary, Python interpreter, or JavaScript runtime
-is required. See [source provenance and references](https://github.com/xnorpx/keeppeek/blob/cdfb77553cc7f96654d3542fe6eb1e18d3e47b89/crates/isapi/UPSTREAM.md).
+is required. See [source provenance and references](https://github.com/xnorpx/keeppeek/blob/2db08d72ef0f0369994ae5e489f76cd2140d6536/crates/isapi/UPSTREAM.md).
 
 The normal KeepPeek process stores supported ISAPI events and delivers committed
 revisions to live event subscribers, notifications, and MQTT. The standalone
@@ -198,7 +198,7 @@ and a connection loss does not prove motion stopped.
 The implemented decoder accepts `multipart/mixed`, `multipart/x-mixed-replace`
 and `multipart/form-data`, with or without per-part Content-Length. Feed and
 drain limits, header/body limits, and rejected framing are listed in the
-[crate documentation](https://github.com/xnorpx/keeppeek/blob/cdfb77553cc7f96654d3542fe6eb1e18d3e47b89/crates/isapi/README.md#bounds-and-semantics).
+[crate documentation](https://github.com/xnorpx/keeppeek/blob/2db08d72ef0f0369994ae5e489f76cd2140d6536/crates/isapi/README.md#bounds-and-semantics).
 Transport connect/send phases are bounded to five seconds; total ordinary
 requests are bounded to 15 seconds. Diagnostic streams have a selected total
 lifetime; `Client::subscribe` and the runtime worker do not impose a periodic
@@ -222,7 +222,7 @@ only explicit `active`/`inactive` states map to Boolean state. Unknown XML
 extensions remain in the validated event document as well as the original part.
 The KeepPeek consumer applies the runtime policy above. `videoloss/inactive` and
 `heartBeat/active` are recognized heartbeats, not timeline alarms. The supplied
-[ISAPI guide](https://github.com/xnorpx/keeppeek/blob/cdfb77553cc7f96654d3542fe6eb1e18d3e47b89/docs/isapi.pdf) specifies a ten-second heartbeat cadence on newer
+[ISAPI guide](https://github.com/xnorpx/keeppeek/blob/2db08d72ef0f0369994ae5e489f76cd2140d6536/docs/isapi.pdf) specifies a ten-second heartbeat cadence on newer
 firmware and a 30-second heartbeat timeout (PDF pages 626-628).
 
 Structured `camera.isapi.status` logs report connection state, channel, connection
@@ -478,7 +478,7 @@ camera is rebooted automatically when status 7 reports that a reboot is required
 ## Fake camera and verification
 
 All network-facing ISAPI tests share the independent
-[fake Hikvision device](https://github.com/xnorpx/keeppeek/blob/cdfb77553cc7f96654d3542fe6eb1e18d3e47b89/crates/test-hikvision/README.md). It verifies Digest,
+[fake Hikvision device](https://github.com/xnorpx/keeppeek/blob/2db08d72ef0f0369994ae5e489f76cd2140d6536/crates/test-hikvision/README.md). It verifies Digest,
 retains management writes, serves synthetic JPEGs, streams scripted XML/JSON,
 and sends callbacks only to loopback. It supports delayed, fragmented, truncated
 and failing responses for regression tests. Parser/lifecycle unit tests remain
@@ -510,7 +510,7 @@ action; see the [current application boundary](https://github.com/xnorpx/keeppee
 
 ## References
 
-- [Supplied ISAPI General Application Developer Guide](https://github.com/xnorpx/keeppeek/blob/cdfb77553cc7f96654d3542fe6eb1e18d3e47b89/docs/isapi.pdf): PDF pages
+- [Supplied ISAPI General Application Developer Guide](https://github.com/xnorpx/keeppeek/blob/2db08d72ef0f0369994ae5e489f76cd2140d6536/docs/isapi.pdf): PDF pages
   131-132 (arming stream), 192 (heartbeat recognition), and 626-628 (event fields
   and heartbeat timeout). This is protocol documentation, not an MIT code license.
 - [loozhengyuan/hikvision-sdk, Go](https://github.com/loozhengyuan/hikvision-sdk/tree/master/hikvision):

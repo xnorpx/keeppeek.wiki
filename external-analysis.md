@@ -31,7 +31,7 @@ the conceptual computer-vision scenario.
 
 ## Try the reference example
 
-The [object-detection example](https://github.com/xnorpx/keeppeek/tree/cdfb77553cc7f96654d3542fe6eb1e18d3e47b89/examples/object_detection_service)
+The [object-detection example](https://github.com/xnorpx/keeppeek/tree/2db08d72ef0f0369994ae5e489f76cd2140d6536/examples/object_detection_service)
 includes the complete platform-specific setup and commands. It requires Python 3.12 or newer,
 FFmpeg on `PATH`, an active H.264 or H.265 source and a compatible KeepPeek server. Install its
 requirements into the selected interpreter directly; the repository does not use Python virtual
@@ -78,7 +78,7 @@ replace its media subscription, while preserving the stable source ID used for e
 The reference example's checks demonstrate interoperability, not long-duration operation or
 certification of a third-party model deployment.
 
-Developers should start with the [public API](https://github.com/xnorpx/keeppeek/tree/cdfb77553cc7f96654d3542fe6eb1e18d3e47b89/api)
+Developers should start with the [public API](https://github.com/xnorpx/keeppeek/tree/2db08d72ef0f0369994ae5e489f76cd2140d6536/api)
 and the [computer-vision scenario](https://github.com/xnorpx/keeppeek/wiki/Engineering-computer-vision).
 The latter explains the wider service architecture; check advertised capabilities and current
 examples before treating a described workload as an installed KeepPeek feature.
