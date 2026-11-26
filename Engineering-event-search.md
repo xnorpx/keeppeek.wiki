@@ -10,7 +10,7 @@ prefetch, cancel, or cache media.
 
 `EventSearch::search_metadata` returns events newest-first using a bounded time range and opaque
 keyset continuation token. For versioned nested boolean AST expressions, hybrid semantic ranking,
-and owner-scoped saved searches, see [advanced boolean and semantic event search](https://github.com/xnorpx/keeppeek/blob/cfea55bba47d355bac34f1ec151b95970f556aff/docs/advanced-event-search.md). Ordinary filters compose with `AND` semantics:
+and owner-scoped saved searches, see [advanced boolean and semantic event search](https://github.com/xnorpx/keeppeek/blob/939153d1c663cabfbbd9111c64067b3f91c2092c/docs/advanced-event-search.md). Ordinary filters compose with `AND` semantics:
 
 - exact event and source IDs;
 - event type and origin;

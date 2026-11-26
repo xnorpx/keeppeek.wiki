@@ -119,7 +119,7 @@ time-compressed derivative (up to 1920x1080, 1–30 FPS, 512 MiB) rather than co
 evidence. Optional timestamp overlays render in the configured site timezone while the companion
 SHA-256-verified JSON provenance manifest records exact UTC source timestamps, source identities,
 sampling settings, and omitted intervals. Source recordings remain immutable. See
-[Bounded Timelapse Review and Export](https://github.com/xnorpx/keeppeek/blob/cfea55bba47d355bac34f1ec151b95970f556aff/docs/timelapse.md).
+[Bounded Timelapse Review and Export](https://github.com/xnorpx/keeppeek/blob/939153d1c663cabfbbd9111c64067b3f91c2092c/docs/timelapse.md).
 
 ### Keep the requested UTC time explicit
 
