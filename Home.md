@@ -1,6 +1,6 @@
 # KeepPeek documentation
 
-Edit the [repository Markdown](https://github.com/xnorpx/keeppeek/tree/549a89dc99ee0bd1efb4cb19175d8e8b6cfe94ff/book/src), not this generated Wiki.
+Edit the [repository Markdown](https://github.com/xnorpx/keeppeek/tree/e92be3b5b8e76ea0249445b47a73a25ea47850bd/book/src), not this generated Wiki.
 
 ## Documentation
 
