@@ -60,6 +60,7 @@ Root fields must appear before a table header or they belong to that table.
 | `[access]`                                         | `AccessConfig`                                      | Administrator security policy                         |
 | `[direct_card]`                                    | `DirectCardConfig`                                  | Exact browser-origin allowlist                        |
 | `[desktop]`                                        | `DesktopConfig`                                     | Optional default server URL for KeepPeek Desktop      |
+| `[mcp]`                                            | `McpConfig`                                         | Opt-in MCP server, write, and snapshot policy         |
 | `[storage]`                                        | `StorageToml`                                       | Recording paths, retention, and safety                |
 | `[battery_wake]`                                   | `BatteryWakeConfig`                                 | Reolink battery-camera wake service                   |
 | `[logging]`                                        | `LoggingConfig`                                     | Service log destination                               |
@@ -90,8 +91,8 @@ profiles, and each profile can target up to 127 cameras with sparse runtime-safe
 edit this section manually. See [Runtime profiles](https://github.com/xnorpx/keeppeek/wiki/configuration-reference#runtime-profiles) for controls, permitted
 fields, failure handling, retry, and recovery behavior.
 
-Sources: [configuration](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/src/config.rs),
-[cameras](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/src/cameras/mod.rs), and the subsystem sources
+Sources: [configuration](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/src/config.rs),
+[cameras](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/src/cameras/mod.rs), and the subsystem sources
 linked below. `Config.source` is an in-memory copy of the original TOML table, marked `serde(skip)`;
 there is no writable `source` field in the file.
 
@@ -349,8 +350,8 @@ still trigger lockout protection. Raw subjects, claims, and tokens are not store
 
 ## Camera defaults and camera entries
 
-Source: [camera types](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/src/cameras/mod.rs) and
-the camera loader in [configuration](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/src/config.rs).
+Source: [camera types](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/src/cameras/mod.rs) and
+the camera loader in [configuration](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/src/config.rs).
 
 Type: `CameraCredentialDefaults`, section `[camera_defaults]`.
 
@@ -453,7 +454,7 @@ selected viewer and stream. Recorded correction uses its own table.
 
 Type: `RecordedAudioSettings`, section `[<namespace>.<camera-key>.recorded_audio]`, for example
 `[cameras.front_door.recorded_audio]`. Source:
-[recorded-audio settings](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/src/cameras/recorded_audio.rs).
+[recorded-audio settings](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/src/cameras/recorded_audio.rs).
 These settings are independent of camera-native events and do not apply to live audio.
 
 | Field               | Type           | Default         | Meaning                                                                  |
@@ -506,7 +507,7 @@ setting when created; a temporary preview does not affect them.
 
 Type: `EventConfig`, section `[<namespace>.<camera-key>.events]`, for example
 `[cameras.front_door.events]`. Source:
-[camera event policy](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/src/cameras/events.rs).
+[camera event policy](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/src/cameras/events.rs).
 These settings are not part of `CameraCredentialDefaults` and are not exposed by the fixed
 protobuf camera-settings form. Ordinary camera API edits preserve the saved event table.
 
@@ -542,7 +543,7 @@ Both recording directories default to `recordings/` under the default OS KeepPee
 directory, even when `--config` selects a configuration file elsewhere. An omitted catalog path
 becomes `recordings.db` under the effective long-term directory; the thumbnail directory defaults
 to `.event-thumbnails` under that same directory. See
-[StorageConfig::from_toml](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/src/storage/engine.rs).
+[StorageConfig::from_toml](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/src/storage/engine.rs).
 
 | Field                            | Type              | Default                 | Meaning                                                                                                                                                       |
 | -------------------------------- | ----------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -756,7 +757,7 @@ override never falls through to a broader rule. Duplicate selectors for a role a
 Metadata placement requires one global candidate and forbids fallback. Selection is a pure proposal;
 it does not reserve capacity, authorize writes, or alter existing object locations.
 
-Source: [named-volume model](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/src/storage/volumes.rs).
+Source: [named-volume model](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/src/storage/volumes.rs).
 Windows path validation follows the
 [Windows filename rules](https://learn.microsoft.com/windows/win32/fileio/naming-a-file).
 
@@ -857,7 +858,7 @@ valid saved filter takes precedence over `RUST_LOG`; the built-in fallback is
 `info,keeppeek=debug`. A bad saved or environment filter is reported and falls back to the next
 usable source. This diagnostic setting is outside the two-file configuration ZIP. Preserve it with
 the configuration directory if you need it during a recovery rehearsal. Source:
-[logging service](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/src/logging.rs).
+[logging service](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/src/logging.rs).
 
 ## Bug reporting service
 
@@ -898,7 +899,7 @@ deletions (`<= 16` entries) are persisted separately in the private application-
 (`.keeppeek-usage-reporting-state.json` beside `config.toml`) only after explicit opt-in. They are
 excluded from `config.toml` backups and from general `StateStore` namespaces so restores do not
 clone one installation's proof token across machines. See
-[usage reporting](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/docs/usage-reporting.md).
+[usage reporting](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/docs/usage-reporting.md).
 
 ## Cloud notifications
 
@@ -980,7 +981,7 @@ Invalid privacy policy data fails validation before the server accepts camera me
 
 Types: `EventForwarderConfig` has one field, `mqtt: MqttForwarderConfig`. Section:
 `[event_forwarder.mqtt]`. Source:
-[MQTT configuration](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/src/event_forwarder/config.rs).
+[MQTT configuration](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/src/event_forwarder/config.rs).
 
 | Field           | Type               | Default                   | Validation and meaning                                                                     |
 | --------------- | ------------------ | ------------------------- | ------------------------------------------------------------------------------------------ |
@@ -1007,9 +1008,34 @@ deduplication state are in memory and reset on restart. `outbox_max_mb` is a run
 it does not enable persistence. The retired `mqtt-forwarder.db` is removed during startup and is
 not replayed. See [Notifications and integrations](https://github.com/xnorpx/keeppeek/wiki/notifications-and-integrations).
 
+## MCP server
+
+Type: `McpConfig`, optional section `[mcp]`. The embedded Streamable HTTP endpoint (`POST /mcp`),
+configuration writes, and single-frame camera snapshots are all disabled by default. When all
+fields remain at their default values, the canonical writer omits the section.
+
+| Field                           | Type    | Default  | Validation and meaning                                                                                                      |
+| ------------------------------- | ------- | -------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `enabled`                       | `bool`  | `false`  | Enable the embedded Streamable HTTP endpoint at `POST /mcp`; returns `404` when false.                                      |
+| `allow_writes`                  | `bool`  | `false`  | Enable opt-in Administrator configuration mutation tools when not overridden by a read-only client.                         |
+| `allow_snapshots`               | `bool`  | `false`  | Enable opt-in privacy-gated single-frame snapshots via `get_camera_snapshot` (camera hardware masks only).                  |
+| `max_concurrent_requests`       | `usize` | `4`      | Maximum concurrent in-flight MCP requests, from `1` through `32`.                                                           |
+| `max_response_bytes`            | `usize` | `65536`  | Maximum serialized JSON-RPC response payload in bytes (`4096..=262144`); `get_camera_snapshot` uses `max_snapshot_bytes`.   |
+| `request_timeout_seconds`       | `u64`   | `15`     | Maximum execution time per MCP request in seconds, from `1` through `60`.                                                   |
+| `max_snapshot_bytes`            | `usize` | `262144` | Maximum encoded JPEG snapshot size in bytes (`16384..=1048576`; response limit adds base64 and metadata envelope overhead). |
+| `max_snapshot_dimension`        | `u32`   | `1280`   | Maximum snapshot width or height in pixels, from `160` through `1920`.                                                      |
+| `snapshot_min_interval_seconds` | `u64`   | `5`      | Minimum interval between snapshots per camera in seconds, from `1` through `300`.                                           |
+
+Out-of-range values fail configuration validation during startup and configuration planning.
+`POST /mcp` enforces the existing `[access]` policy, Bearer header authentication, `localhost`/IP
+`Host` checks for unauthenticated local requests, `[direct_card].allowed_origins` allowlisting plus
+mandatory Bearer auth for browser `Origin` headers, serialization-layer secret redaction, and fail-closed camera privacy
+schedules for snapshots. Restart KeepPeek after manually editing `[mcp]`. See
+[MCP server and LLM configuration](https://github.com/xnorpx/keeppeek/wiki/mcp).
+
 ## Credential records
 
-Source: [access persistence](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/src/access.rs).
+Source: [access persistence](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/src/access.rs).
 Use the Administrator credential controls, not hand-written verifiers or revision changes.
 
 Type: `PersistedAccessCatalog`, section `[access_credentials]`.
@@ -1074,7 +1100,7 @@ clients still follow the Administrator policy described above.
 
 ## Saved event searches
 
-Source: [saved event searches](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/src/server/saved_searches.rs).
+Source: [saved event searches](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/src/server/saved_searches.rs).
 Saved event searches live in `config.toml` under `[saved_event_searches]` and use the
 `keeppeek.event-search.advanced.v1` capability. Manage them through `EventSearchCommand`
 compare-and-swap operations rather than editing the section manually.
@@ -1102,7 +1128,7 @@ catalog database or stored embedding vectors.
 
 ## Peek layout registry
 
-Source: [layout persistence](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/src/server/peek_layouts.rs).
+Source: [layout persistence](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/src/server/peek_layouts.rs).
 Layouts use the existing main configuration file and the `keeppeek.peek-layouts.v1` capability.
 Use the layout controls and revision-checked operations rather than manually constructing this
 server-managed section.
@@ -1191,7 +1217,7 @@ from the canonical layout. Unknown or no-longer-visible dashboard selections are
 
 ## Camera templates
 
-Source: [configuration templates](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/src/server/configuration.rs).
+Source: [configuration templates](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/src/server/configuration.rs).
 Templates are versioned, server-managed configuration records, not another settings file.
 
 Type: `StoredTemplateDocument`, section `[configuration_templates]`.
@@ -1235,9 +1261,9 @@ as tokens in the stored template; applying a template must validate the resultin
 
 ## Notification rules
 
-Sources: [rule persistence](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/src/notifications/store.rs),
-[rule model](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/src/notifications/model.rs), and
-[cooldowns](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/src/notifications.rs).
+Sources: [rule persistence](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/src/notifications/store.rs),
+[rule model](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/src/notifications/model.rs), and
+[cooldowns](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/src/notifications.rs).
 
 Type: `NotificationConfiguration`, section `[notifications]`.
 

@@ -415,13 +415,13 @@ the exact committed floor and policy disablement passed. All 35 enabled ingest
 samples retained 240 frames and sixteen files. Enabled p95 was **15.114 seconds**,
 which fails the approved 800-ms limit. Disabled sample 25 failed the sixteen-record
 assertion. No complete disabled distribution or successful combined report exists.
-The [failure manifest](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/docs/verification/recording-retention/runtime-archive-failure-before.json)
-and [completed enabled samples](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/docs/verification/recording-retention/runtime-archive-ingest-enabled-before.json)
+The [failure manifest](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/docs/verification/recording-retention/runtime-archive-failure-before.json)
+and [completed enabled samples](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/docs/verification/recording-retention/runtime-archive-ingest-enabled-before.json)
 preserve this result. The original harness wrote metadata timings only at the end;
 the failed run therefore lost those distributions. The revised harness checkpoints
 each completed phase and every ingest sample and captures warning/error diagnostics.
 
-A [native query probe](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/docs/verification/recording-retention/legacy-byte-query-before.json)
+A [native query probe](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/docs/verification/recording-retention/legacy-byte-query-before.json)
 localized repeated work in legacy byte accounting. The original ownership-filtered
 sum measured 438–1,686 ms in five localization runs. It runs on segment finalization.
 A covering-index sum still took 80–103 ms per call, repeated across sixteen files;
@@ -448,11 +448,11 @@ available accounting total and verifies its growth against actual MP4 bytes.
 The repaired accounting query measured p95 3.283 ms over thirty samples. Archive
 ingest still failed the 800-ms limit: p95 807.423 ms with the probe index and
 1,136.639 ms after its removal. Both distributions are retained in
-[the first repaired run](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/docs/verification/recording-retention/runtime-archive-ingest-disabled-after.json)
-and [the production-index run](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/docs/verification/recording-retention/runtime-archive-ingest-disabled-production-index.json).
+[the first repaired run](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/docs/verification/recording-retention/runtime-archive-ingest-disabled-after.json)
+and [the production-index run](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/docs/verification/recording-retention/runtime-archive-ingest-disabled-production-index.json).
 All samples preserved sixteen files, 240 frames and exact accounting growth.
 
-A [bounded diagnostic trace](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/docs/verification/recording-retention/runtime-archive-stage-before.json)
+A [bounded diagnostic trace](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/docs/verification/recording-retention/runtime-archive-stage-before.json)
 then observed 128 path-update calls during one sixteen-file ingest window.
 Startup maintenance repeated public updates for already-complete finalized rows,
 after synchronous size/identity refresh. The repair skips these actor transactions
@@ -461,12 +461,12 @@ interrupted rename recovery, missing/offline-file handling and keyframe backfill
 A regression reproduced the redundant call before the fix and passed afterward,
 including restored timestamps, identity, bytes and coverage. All 22 startup/recovery
 tests and strict workspace/all-target/all-feature Clippy pass. The
-[repaired diagnostic trace](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/docs/verification/recording-retention/runtime-archive-stage-after.json)
+[repaired diagnostic trace](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/docs/verification/recording-retention/runtime-archive-stage-after.json)
 observes 32 path updates for sixteen files, including each writer finalization and
 the existing same-root publication update. Diagnostic traces are single samples,
 not acceptance distributions.
 
-The [uninstrumented archive rerun](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/docs/verification/recording-retention/runtime-archive-ingest-disabled-startup-fixed.json)
+The [uninstrumented archive rerun](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/docs/verification/recording-retention/runtime-archive-ingest-disabled-startup-fixed.json)
 passes the 800-ms ingest limit: thirty measured samples after five warm-ups give
 median 414.719 ms, p95 471.039 ms and maximum 476.927 ms. Every sample retains
 sixteen files, 240 frames and 458,320 bytes, with exact accounting growth and no
@@ -474,8 +474,8 @@ historical-row loss. The earlier missing-media failure did not recur; its origin
 cause remains unproven.
 
 Fresh-catalog remeasurement remains unresolved against the older 269.055-ms
-baseline: [disabled p95 417.791 ms](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/docs/verification/recording-retention/runtime-ingest-disabled-accounting-fixed.json)
-is +55.28%, and [enabled p95 487.167 ms](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/docs/verification/recording-retention/runtime-ingest-enabled-accounting-fixed.json)
+baseline: [disabled p95 417.791 ms](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/docs/verification/recording-retention/runtime-ingest-disabled-accounting-fixed.json)
+is +55.28%, and [enabled p95 487.167 ms](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/docs/verification/recording-retention/runtime-ingest-enabled-accounting-fixed.json)
 is +81.07%. Both pass 800 ms but fail the separate 30% regression limit in that
 comparison. Other-agent Cargo work was observed on this shared host just after
 these runs; its contribution is not established. The first matching controls
@@ -489,19 +489,19 @@ safety-limit enforcement are unchanged. The new regression observed two updates
 before the fix and one afterward, for both direct and buffered writes; relocation
 retains two updates with exact metadata and coverage. Pinned-evidence finalization
 and retention fencing also pass, alongside strict Clippy. The
-[new trace](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/docs/verification/recording-retention/runtime-archive-stage-same-root.json)
+[new trace](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/docs/verification/recording-retention/runtime-archive-stage-same-root.json)
 observes sixteen path updates for sixteen files.
 
 At equivalent source `6435559`, matching baseline controls on both sides of the
-current runs give p95 [344.063 ms](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/docs/verification/recording-retention/runtime-same-root-baseline-before.json)
-and [395.775 ms](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/docs/verification/recording-retention/runtime-same-root-baseline-after.json).
-Against the lower control, [disabled p95 327.423 ms](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/docs/verification/recording-retention/runtime-same-root-disabled.json)
-is -4.84%, and [enabled p95 327.167 ms](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/docs/verification/recording-retention/runtime-same-root-enabled.json)
+current runs give p95 [344.063 ms](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/docs/verification/recording-retention/runtime-same-root-baseline-before.json)
+and [395.775 ms](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/docs/verification/recording-retention/runtime-same-root-baseline-after.json).
+Against the lower control, [disabled p95 327.423 ms](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/docs/verification/recording-retention/runtime-same-root-disabled.json)
+is -4.84%, and [enabled p95 327.167 ms](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/docs/verification/recording-retention/runtime-same-root-enabled.json)
 is -4.91%. Both pass 800 ms and the 30% regression limit; they also pass relative
 to the original 269.055-ms baseline. All four blocks use five warm-ups and thirty
 measured samples, preserving identical file/frame counts and byte totals.
 
-The [same-root archive rerun](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/docs/verification/recording-retention/runtime-archive-ingest-same-root.json)
+The [same-root archive rerun](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/docs/verification/recording-retention/runtime-archive-ingest-same-root.json)
 reports median 372.479 ms, p95 765.439 ms and maximum 845.823 ms; p95 passes 800 ms.
 The new full gate began just before this process exited, so possible end-of-run
 overlap is recorded rather than claiming complete isolation. A fresh full archive
@@ -516,7 +516,7 @@ skips, three slow; 612.673 seconds), the same 409/259/57 UI unit counts, 284
 Playwright tests with two capability skips, and the required static checks. Its
 prebuilt authentication fixture SHA-256 is
 `27bcc5f1ca3b36bb84f36444f64601573dd8b7e77a1e0595df28e6002e8f50db`.
-The fresh [full-scale report](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/docs/verification/recording-retention/runtime-full-report.json)
+The fresh [full-scale report](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/docs/verification/recording-retention/runtime-full-report.json)
 completed on equivalent source `6435559`: 127 cameras, main/sub streams,
 365,760 historical recordings and 91,440 hourly canonical events over 30 days.
 Initial eight-item reconciliation p95 is 78.207 ms (46,430 measured calls),
@@ -536,7 +536,7 @@ only enablement overhead. Disabled samples follow enabled samples and begin
 with 560 additional recording rows. The fresh-catalog `b877` controls above
 establish fresh-catalog regression only.
 
-The separate [pre-feature archive control](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/docs/verification/recording-retention/runtime-archive-baseline.json)
+The separate [pre-feature archive control](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/docs/verification/recording-retention/runtime-archive-baseline.json)
 at `b877bdd674c32dc1f84e92356f9c35d67197ea14` uses the same 365,760 main/sub
 historical rows, 91,440 hourly events and 35 late events, real H.264 GOP,
 240 frames, sixteen files and 458,320 bytes. Five warm-ups and thirty measured
@@ -547,15 +547,15 @@ Schema differences belong to the feature; the disabled current run follows the
 additional 560 recordings from enabled ingest. Startup and verification remain
 outside the timer in both implementations. No whole-host isolation is claimed.
 
-The [control provenance](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/docs/verification/recording-retention/runtime-archive-baseline-environment.json)
+The [control provenance](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/docs/verification/recording-retention/runtime-archive-baseline-environment.json)
 records its binary, lockfile, source hashes and the wrapper-status discrepancy:
 PowerShell returned 1 although the executable produced the final report and all
 35 verified states, with no benchmark error. Completion is established by these
 artifacts; no explicit native exit-code claim is made. Earlier control attempts
 were interrupted to match the late-event population or stopped before samples
 by a corrected verification-only column-name error; their timings are unused.
-The exact [harness](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/docs/verification/recording-retention/runtime-archive-baseline-harness.rs)
-and [support](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/docs/verification/recording-retention/runtime-archive-baseline-support.rs)
+The exact [harness](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/docs/verification/recording-retention/runtime-archive-baseline-harness.rs)
+and [support](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/docs/verification/recording-retention/runtime-archive-baseline-support.rs)
 are retained. To reproduce, copy them into a `b877` checkout's `examples/` as
 `recording_retention_archive_baseline.rs` and `recording_retention_archive_support.rs`,
 then build/run `recording_retention_archive_baseline` in release with Rust 1.99.0
@@ -584,7 +584,7 @@ startup reconciliation contract. Explicit maintenance remedies are unchanged.
 starts from the pinned pre-runtime definitions in
 `tests/fixtures/recording_retention_b877.sql`, including an existing decision.
 It does not simulate a cold upgrade by dropping an index from current tables.
-The [full cold archive report](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/docs/verification/recording-retention/runtime-cold-archive.json)
+The [full cold archive report](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/docs/verification/recording-retention/runtime-cold-archive.json)
 upgrades an actual generated `b877` catalog: 365,760 historical rows plus 560
 real H.264 recordings, 91,475 canonical events and a known non-NULL 31-day floor.
 All legacy recording fields (including identity/finalization), fragments,
@@ -614,15 +614,15 @@ at instruction zero, including trigger/internal programs. It reads no SQL text,
 instructions or parameter values. Calibration observes six caller statements
 plus Turso's internal schema read, verifies one compilation/three executions of
 a reused statement, and excludes work outside the measurement scope.
-[Before](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/docs/verification/recording-retention/runtime-sql-before.json) and
-[after](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/docs/verification/recording-retention/runtime-sql-after.json) use the same
+[Before](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/docs/verification/recording-retention/runtime-sql-before.json) and
+[after](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/docs/verification/recording-retention/runtime-sql-after.json) use the same
 archive and commitment: five warm-ups and thirty samples each. Native
 compilations are 11 in both; program starts are 140 before and 141 after.
 Canonical index preparation occurs outside the measured calls. Counts include
 all native work within the stated operation, rather than equating the 130 indexed
 candidate seeks with total SQL work.
 
-The [runtime call profile](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/docs/verification/recording-retention/runtime-sql-batches.json)
+The [runtime call profile](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/docs/verification/recording-retention/runtime-sql-batches.json)
 measures thirty complete eight-record calls after five warm-ups over that
 archive. Each evaluates eight records with zero quarantines, compiles 209
 statements and starts 1,265 native programs, including traversal, transactions,
@@ -633,10 +633,10 @@ not replace the release latency/ingest measurements above. The event-candidate
 bound remains 130 indexed seeks and 257 candidates per file, with separately
 approved latency/RSS/ingest limits unchanged.
 
-The [build manifest](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/docs/verification/recording-retention/runtime-cold-sql-environment.json)
+The [build manifest](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/docs/verification/recording-retention/runtime-cold-sql-environment.json)
 records exact source/binary/report hashes and exit codes. The
-[direct harness](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/docs/verification/recording-retention/runtime-sql-direct-harness.rs)
-and [counter](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/docs/verification/recording-retention/runtime-sql-counter.rs) used for
+[direct harness](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/docs/verification/recording-retention/runtime-sql-direct-harness.rs)
+and [counter](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/docs/verification/recording-retention/runtime-sql-counter.rs) used for
 the paired data are retained. Reproduce with Rust 1.99.0, incremental compilation
 disabled, release `recording_retention_sql <closed generated catalog>` on `b877`
 then current source; run `recording_retention_cold <catalog>` between them.
@@ -727,9 +727,9 @@ also cover a pending canonical change, bounded migration with restart and a writ
 rolls back the canonical event revision along with its derived index.
 This harness does not establish RSS, live ingest cost or the 127-source/30-day AC-7 budgets.
 
-The archived [baseline harness](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/docs/verification/recording-retention/baseline.rs) excludes only
-the indexed implementation's untimed reconciliation step. [Baseline measurements](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/docs/verification/recording-retention/baseline.json)
-and [indexed measurements](https://github.com/xnorpx/keeppeek/blob/aaf02ce34f3576ba62872dea800f4ddd5402fb12/docs/verification/recording-retention/indexed.json) record the environment
+The archived [baseline harness](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/docs/verification/recording-retention/baseline.rs) excludes only
+the indexed implementation's untimed reconciliation step. [Baseline measurements](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/docs/verification/recording-retention/baseline.json)
+and [indexed measurements](https://github.com/xnorpx/keeppeek/blob/09aaca0a77885c19e4e7a8083b69eace48354d6e/docs/verification/recording-retention/indexed.json) record the environment
 and histogram results. To reproduce the baseline on Windows from this branch, keep the same
 Rust and incremental-compilation settings and use a fresh worktree:
 
