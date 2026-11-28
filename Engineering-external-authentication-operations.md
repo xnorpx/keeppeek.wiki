@@ -227,4 +227,4 @@ hint; local revocation completes even if that provider is unavailable.
 
 See the [complete field reference](https://github.com/xnorpx/keeppeek/wiki/configuration-reference#external-authentication-configuration),
 [security design](https://github.com/xnorpx/keeppeek/wiki/Engineering-external-authentication), and
-[protobuf restore workflow](https://github.com/xnorpx/keeppeek/blob/f6ddb1485fb83c67cf0d313866db69e6b4259fda/api/webrtc.md#configuration-archive-verification).
+[protobuf restore workflow](https://github.com/xnorpx/keeppeek/blob/7361afa38de7d7678b5d109f6c71fd811c5d19b0/api/webrtc.md#configuration-archive-verification).

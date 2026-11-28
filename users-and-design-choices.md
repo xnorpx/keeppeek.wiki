@@ -107,7 +107,7 @@ KeepPeek accepts H.264 and H.265 video plus AAC, G.711 A-law, G.711 mu-law, and 
 
 ### Keep inference outside the server
 
-KeepPeek does not bundle object detection, face recognition, license-plate recognition, or model management. Installations choose independently among three modes: **recording only** (no analytics), **camera-native analytics** (device alarms stored alongside media), or **external analytics** (separate service subscribing over WebRTC and publishing normalized events). The repository's [Python object-detection example](https://github.com/xnorpx/keeppeek/tree/f6ddb1485fb83c67cf0d313866db69e6b4259fda/examples/object_detection_service) demonstrates the external path using `aiortc` and a user-installed FFmpeg binary as a CI reference, not a supported detector product.
+KeepPeek does not bundle object detection, face recognition, license-plate recognition, or model management. Installations choose independently among three modes: **recording only** (no analytics), **camera-native analytics** (device alarms stored alongside media), or **external analytics** (separate service subscribing over WebRTC and publishing normalized events). The repository's [Python object-detection example](https://github.com/xnorpx/keeppeek/tree/7361afa38de7d7678b5d109f6c71fd811c5d19b0/examples/object_detection_service) demonstrates the external path using `aiortc` and a user-installed FFmpeg binary as a CI reference, not a supported detector product.
 
 KeepPeek forwards **encoded streams rather than per-frame inference JPEGs**:
 
@@ -165,11 +165,11 @@ KeepPeek is codec-aware (parsing H.264/H.265 framing, configuration, and keyfram
 
 KeepPeek maintains identical core behavior across platforms while packaging natively for each OS:
 
-| Platform    | First-class distribution                                                                                                                                                                                                |
-| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Linux**   | Multi-arch GHCR Docker image (`linux/amd64`, `linux/arm64`) with a persistent configuration volume (primary Linux path), plus native `linux-x86_64` and `linux-aarch64` archives.                                       |
-| **macOS**   | Signed and notarized Apple Silicon (`aarch64`) `KeepPeek.app` DMG with a per-user `launchd` service, plus optional `KeepPeek Desktop.app` DMG (Tauri v2 client connecting to an existing server).                       |
-| **Windows** | Authenticode-signed, RFC 3161 timestamped `x86_64` and `aarch64` binaries (`keeppeek.exe`, `keeppeek-service.exe`, `keeppeek-desktop.exe`) and a unified signed NSIS installer registering/upgrading `KeepPeekService`. |
+| Platform    | First-class distribution                                                                                                                                                                                                                           |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Linux**   | Multi-arch GHCR Docker image (`linux/amd64`, `linux/arm64`) with a persistent configuration volume (primary Linux path), plus native `linux-x86_64` and `linux-aarch64` archives.                                                                  |
+| **macOS**   | Signed and notarized Apple Silicon (`aarch64`) `KeepPeek.app` DMG with a per-user `launchd` service, plus optional `KeepPeek Desktop.app` DMG (Tauri v2 client connecting to an existing server).                                                  |
+| **Windows** | Authenticode-signed, RFC 3161 timestamped `x86_64` and `aarch64` binaries (`keeppeek.exe`, `keeppeek-service.exe`, `keeppeek-supervisor.exe`, `keeppeek-desktop.exe`) and a unified signed NSIS installer registering/upgrading `KeepPeekService`. |
 
 ## Connecting users to choices
 

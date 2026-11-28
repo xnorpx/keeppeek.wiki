@@ -4,7 +4,7 @@ KeepPeek exports indexed recording fragments into a new MP4 without modifying so
 The browser submits an evidence clip range of at most two minutes and can leave the page while the
 server finishes the job. Silent timelapse exports share the durable export lifecycle and history
 with independent explicit limits (up to 31 days, 3,600 samples, 1920x1080, 1–30 FPS, 512 MiB, and
-a paired SHA-256-verified JSON provenance manifest); see [Bounded Timelapse Review and Export](https://github.com/xnorpx/keeppeek/blob/f6ddb1485fb83c67cf0d313866db69e6b4259fda/docs/timelapse.md).
+a paired SHA-256-verified JSON provenance manifest); see [Bounded Timelapse Review and Export](https://github.com/xnorpx/keeppeek/blob/7361afa38de7d7678b5d109f6c71fd811c5d19b0/docs/timelapse.md).
 Evidence exports always preserve their two-minute limit unchanged.
 
 ## Durable history
