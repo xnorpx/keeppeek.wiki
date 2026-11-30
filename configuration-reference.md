@@ -53,7 +53,7 @@ Use [visual configuration](https://github.com/xnorpx/keeppeek/wiki/configuration
 - Every top-level table **not** listed among the 29 reserved keys above (`access`, `sharing`, `reporting`, `usage_reporting`, `cloud_notifications`, `external_auth`, `external_identities`, `access_credentials`, `storage`, `battery_wake`, `direct_card`, `desktop`, `updates`, `mcp`, `homekit`, `logging`, `operational_events`, `analytics`, `event_forwarder`, `notifications`, `peek_layouts`, `saved_event_searches`, `configuration_templates`, `runtime_profiles`, `isapi_callbacks`, `camera_defaults`, `privacy`, `state_store`, `storage_migration`) is parsed as a **camera namespace** (`cameras` is conventional, not required). Do not use `homekit` as a camera namespace. A typo in a reserved section name is therefore parsed as a camera namespace.
 - Some structs ignore unknown fields while strict sections (`#[serde(deny_unknown_fields)]`, noted per section) reject them. Successful TOML parsing alone does not prove an unrecognized key has an effect.
 - `Config.source` and `Config.secrets_snapshot` are in-memory `#[serde(skip)]` fields; neither is a writable file key.
-- Sources: [src/config.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/config.rs), [src/cameras/mod.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/cameras/mod.rs), and the subsystem sources linked in each section.
+- Sources: [src/config.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/config.rs), [src/cameras/mod.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/cameras/mod.rs), and the subsystem sources linked in each section.
 
 ## Location and editing
 
@@ -131,7 +131,7 @@ First-run startup generates `KEEPPEEK_ACCESS_KEY` in `secrets.toml` and referenc
 
 ## Root settings
 
-**Type:** `Config` | **Section:** root (before any `[table]` header) | **Ownership:** Operator | **Apply:** Restart | **Source:** [src/config.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/config.rs)
+**Type:** `Config` | **Section:** root (before any `[table]` header) | **Ownership:** Operator | **Apply:** Restart | **Source:** [src/config.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/config.rs)
 
 | Field        | Type        | Default                     | Limits and notes                                                                                                                                                                  |
 | ------------ | ----------- | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -141,7 +141,7 @@ First-run startup generates `KEEPPEEK_ACCESS_KEY` in `secrets.toml` and referenc
 
 ## Access policy
 
-**Type:** `AccessConfig` | **Section:** `[access]` | **Ownership:** Operator | **Apply:** Restart | **Source:** [src/config.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/config.rs)
+**Type:** `AccessConfig` | **Section:** `[access]` | **Ownership:** Operator | **Apply:** Restart | **Source:** [src/config.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/config.rs)
 
 | Field                               | Type         | Default                          | Limits and notes                                                                                                                                  |
 | ----------------------------------- | ------------ | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -177,7 +177,7 @@ Default `local_networks`: `127.0.0.0/8`, `10.0.0.0/8`, `172.16.0.0/12`, `192.168
 
 ### Supervisor update policy
 
-**Type:** `UpdatesConfig` (`deny_unknown_fields`) | **Section:** `[updates]` | **Ownership:** Host operator (never overwritten by child settings saves or `POST /config/apply` restores) | **Apply:** Supervisor launch / update commands | **Source:** [src/config.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/config.rs)
+**Type:** `UpdatesConfig` (`deny_unknown_fields`) | **Section:** `[updates]` | **Ownership:** Host operator (never overwritten by child settings saves or `POST /config/apply` restores) | **Apply:** Supervisor launch / update commands | **Source:** [src/config.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/config.rs)
 
 | Field     | Type                      | Default    | Limits and notes                                                                                                                                                                                                                          |
 | --------- | ------------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -186,7 +186,7 @@ Default `local_networks`: `127.0.0.0/8`, `10.0.0.0/8`, `172.16.0.0/12`, `192.168
 
 ## Guest review deployment policy
 
-**Type:** `sharing::SharingConfig` (`deny_unknown_fields`) | **Section:** `[sharing]` | **Ownership:** Operator (server-owned `revision`) | **Apply:** Live (Admin control command) / Restart (manual file edit) | **Source:** [src/config/sharing.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/config/sharing.rs)
+**Type:** `sharing::SharingConfig` (`deny_unknown_fields`) | **Section:** `[sharing]` | **Ownership:** Operator (server-owned `revision`) | **Apply:** Live (Admin control command) / Restart (manual file edit) | **Source:** [src/config/sharing.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/config/sharing.rs)
 
 Guest sharing is disabled by default. These fields do not configure a tunnel, relay, DNS, TLS certificate, or network exposure—the operator must provide a reachable HTTPS origin.
 
@@ -204,7 +204,7 @@ Guest sharing is disabled by default. These fields do not configure a tunnel, re
 
 ## External authentication configuration
 
-**Type:** `access::external::Config` (`deny_unknown_fields`) | **Section:** `[external_auth]` (optional) | **Ownership:** Operator | **Apply:** Live (plan/apply) / Restart (file) | **Source:** [src/access/external.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/access/external.rs)
+**Type:** `access::external::Config` (`deny_unknown_fields`) | **Section:** `[external_auth]` (optional) | **Ownership:** Operator | **Apply:** Live (plan/apply) / Restart (file) | **Source:** [src/access/external.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/access/external.rs)
 
 Omitting `[external_auth]` preserves default local and bearer-key behavior. OIDC providers use browser authorization code + PKCE; identity proxies assert identities from immediate trusted transport peers. Both issue revocable browser sessions and enforce server-side camera grants. All structs in this section reject unknown fields.
 
@@ -261,7 +261,7 @@ All proxy header names must be distinct (case-insensitive), `<= 64` ASCII `[A-Za
 
 ### Durable external identities
 
-**Type:** `access::identities::Directory` (`deny_unknown_fields`) | **Section:** `[external_identities]` | **Ownership:** Server-managed | **Apply:** Live (runtime) | **Source:** [src/access/identities.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/access/identities.rs)
+**Type:** `access::identities::Directory` (`deny_unknown_fields`) | **Section:** `[external_identities]` | **Ownership:** Server-managed | **Apply:** Live (runtime) | **Source:** [src/access/identities.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/access/identities.rs)
 
 Top-level fields: `version: u32` (must be `1`) and `records: Vec<Identity>` (`[[external_identities.records]]`, max `1,024` records).
 
@@ -280,7 +280,7 @@ Top-level fields: `version: u32` (must be `1`) and `records: Vec<Identity>` (`[[
 
 ## Camera defaults and camera entries
 
-**Sources:** [src/cameras/mod.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/cameras/mod.rs) and [src/config.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/config.rs).
+**Sources:** [src/cameras/mod.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/cameras/mod.rs) and [src/config.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/config.rs).
 
 ### Shared camera defaults
 
@@ -336,7 +336,7 @@ Ports, RTSP URLs, audio offsets, and `.events` are **not** fields of `[camera_de
 
 ### Live audio timing
 
-**Type:** `LiveAudioSettings` (`deny_unknown_fields`) | **Section:** `[<namespace>.<camera-key>.live_audio]` | **Apply:** Live (current listeners; no ingest or recording restart) | **Source:** [src/cameras/recorded_audio.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/cameras/recorded_audio.rs)
+**Type:** `LiveAudioSettings` (`deny_unknown_fields`) | **Section:** `[<namespace>.<camera-key>.live_audio]` | **Apply:** Live (current listeners; no ingest or recording restart) | **Source:** [src/cameras/recorded_audio.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/cameras/recorded_audio.rs)
 
 | Field               | Type           | Default                      | Limits and notes                                         |
 | ------------------- | -------------- | ---------------------------- | -------------------------------------------------------- |
@@ -354,7 +354,7 @@ sub_offset_ms = 0
 
 ### Recorded-audio timing
 
-**Type:** `RecordedAudioSettings` (`deny_unknown_fields`) | **Section:** `[<namespace>.<camera-key>.recorded_audio]` | **Apply:** Live (new playback opens & new exports; no ingest or recording restart) | **Source:** [src/cameras/recorded_audio.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/cameras/recorded_audio.rs)
+**Type:** `RecordedAudioSettings` (`deny_unknown_fields`) | **Section:** `[<namespace>.<camera-key>.recorded_audio]` | **Apply:** Live (new playback opens & new exports; no ingest or recording restart) | **Source:** [src/cameras/recorded_audio.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/cameras/recorded_audio.rs)
 
 Independent of native events and live audio. No `[camera_defaults]` equivalent; no secret refs; rejects unknown keys, floats, and out-of-range values.
 
@@ -377,7 +377,7 @@ main_offset_ms = 0
 
 ### Native camera events
 
-**Type:** `EventConfig` | **Section:** `[<namespace>.<camera-key>.events]` | **Ownership:** Operator (file-only; not exposed by fixed protobuf camera form; preserved by API edits) | **Apply:** Restart | **Source:** [src/cameras/events.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/cameras/events.rs)
+**Type:** `EventConfig` | **Section:** `[<namespace>.<camera-key>.events]` | **Ownership:** Operator (file-only; not exposed by fixed protobuf camera form; preserved by API edits) | **Apply:** Restart | **Source:** [src/cameras/events.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/cameras/events.rs)
 
 | Field               | Type              | Default           | Limits and notes                                                                                                                                                                                                |
 | ------------------- | ----------------- | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -399,7 +399,7 @@ Unstable XML prefixes such as `tns1:VideoSource/MotionAlarm` are rejected; filte
 
 ## ISAPI event callbacks
 
-**Type:** `isapi::callbacks::Config` & `Source` (`deny_unknown_fields`) | **Section:** `[isapi_callbacks]` (optional) | **Ownership:** Operator | **Apply:** Restart | **Source:** [src/isapi/callbacks.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/isapi/callbacks.rs)
+**Type:** `isapi::callbacks::Config` & `Source` (`deny_unknown_fields`) | **Section:** `[isapi_callbacks]` (optional) | **Ownership:** Operator | **Apply:** Restart | **Source:** [src/isapi/callbacks.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/isapi/callbacks.rs)
 
 Starts a dedicated HTTP listener accepting Hikvision ISAPI alert `POST` requests at `/ISAPI/Event/notification/callback/<camera-ip>` authenticated via MD5 Digest (`qop="auth"`, realm `keeppeek-isapi`).
 
@@ -422,7 +422,7 @@ Removing a camera through configuration APIs automatically removes matching `isa
 
 ## Recording storage
 
-**Type:** `StorageToml` | **Section:** `[storage]` | **Ownership:** Operator (except server-managed `.metadata` / `.metadata_pending`) | **Apply:** Restart for paths and memory budgets; live/plan for eligible policies | **Sources:** [src/config.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/config.rs), [src/storage/engine.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/storage/engine.rs)
+**Type:** `StorageToml` | **Section:** `[storage]` | **Ownership:** Operator (except server-managed `.metadata` / `.metadata_pending`) | **Apply:** Restart for paths and memory budgets; live/plan for eligible policies | **Sources:** [src/config.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/config.rs), [src/storage/engine.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/storage/engine.rs)
 
 When optional paths are omitted, `medium_term_path` and `long_term_path` default to `recordings/` under the default OS KeepPeek config directory (even when `--config` points elsewhere), `recording_catalog_path` defaults to `<long_term_path>/recordings.db`, and `event_thumbnail_path` defaults to `<long_term_path>/.event-thumbnails`. When `[storage.named_volumes]` and `[storage.metadata]` are active, effective media/thumbnail roots come from named volume defaults and catalog/history paths come from the metadata binding (shown read-only in the general storage editor).
 
@@ -454,7 +454,7 @@ When optional paths are omitted, `medium_term_path` and `long_term_path` default
 
 ### Recording retention rules
 
-**Type:** `storage::retention::settings::Settings` (`deny_unknown_fields`) | **Section:** `[storage.retention]` (optional) | **Ownership:** Operator | **Apply:** Restart / activation sweep | **Source:** [src/storage/retention/settings.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/storage/retention/settings.rs)
+**Type:** `storage::retention::settings::Settings` (`deny_unknown_fields`) | **Section:** `[storage.retention]` (optional) | **Ownership:** Operator | **Apply:** Restart / activation sweep | **Source:** [src/storage/retention/settings.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/storage/retention/settings.rs)
 
 Omitting `[storage.retention]` keeps capacity-based cleanup only. When present, at least `default` or one camera override is required, and every effective policy must contain at least one rule. Numeric durations do not accept secret references.
 
@@ -483,7 +483,7 @@ continuous_days = 0.0
 
 ### Named storage volumes
 
-**Type:** `storage::volumes::VolumeConfiguration` (`deny_unknown_fields`) | **Section:** `[storage.named_volumes]` | **Ownership:** Operator (server-managed `[storage.metadata]` & `[storage.metadata_pending]`) | **Apply:** Restart | **Sources:** [src/storage/volumes.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/storage/volumes.rs), [src/storage/volumes/validation.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/storage/volumes/validation.rs), [src/config/metadata.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/config/metadata.rs)
+**Type:** `storage::volumes::VolumeConfiguration` (`deny_unknown_fields`) | **Section:** `[storage.named_volumes]` | **Ownership:** Operator (server-managed `[storage.metadata]` & `[storage.metadata_pending]`) | **Apply:** Restart | **Sources:** [src/storage/volumes.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/storage/volumes.rs), [src/storage/volumes/validation.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/storage/volumes/validation.rs), [src/config/metadata.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/config/metadata.rs)
 
 Fresh installs bootstrap four private roots under `storage/` beside `config.toml`: `media` (active/archive recordings, initial cap from `long_term_max_gb`), `exports`, `images` (thumbnails, initial cap from `event_thumbnail_max_mb`), and `metadata` (catalog + export history). Edit per-volume byte caps directly afterward. Saved volume/placement changes take effect after restart for future placement; existing objects keep their catalog owner. Missing bound roots remain unavailable and are never auto-recreated.
 
@@ -528,7 +528,7 @@ Precedence is `source` > `group` > role default; failed overrides never fall thr
 
 ### Fourth-tier local archive
 
-**Type:** `storage::archive::settings::Settings` (`deny_unknown_fields`) | **Section:** `[storage.archive]` (optional) | **Ownership:** Operator | **Apply:** Restart / worker probe | **Source:** [src/storage/archive/settings.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/storage/archive/settings.rs)
+**Type:** `storage::archive::settings::Settings` (`deny_unknown_fields`) | **Section:** `[storage.archive]` (optional) | **Ownership:** Operator | **Apply:** Restart / worker probe | **Source:** [src/storage/archive/settings.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/storage/archive/settings.rs)
 
 Configures one verified local replica target (distinct from named-volume `archive` placement, which relocates the authoritative copy). Local recording and live viewing never block on archive availability. Cloud provider fields are unsupported and rejected.
 
@@ -568,7 +568,7 @@ String settings support secret references (preserved on rewrites/imports); older
 
 ## Battery wake
 
-**Type:** `BatteryWakeConfig` | **Section:** `[battery_wake]` | **Ownership:** Operator | **Apply:** Restart | **Source:** [src/config.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/config.rs)
+**Type:** `BatteryWakeConfig` | **Section:** `[battery_wake]` | **Ownership:** Operator | **Apply:** Restart | **Source:** [src/config.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/config.rs)
 
 Reolink battery-camera wake middleman service (not Wake-on-LAN or privacy scheduling).
 
@@ -583,7 +583,7 @@ Reolink battery-camera wake middleman service (not Wake-on-LAN or privacy schedu
 
 ## Logging
 
-**Type:** `LoggingConfig` | **Section:** `[logging]` | **Ownership:** Operator | **Apply:** Restart | **Sources:** [src/config.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/config.rs), [src/logging.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/logging.rs)
+**Type:** `LoggingConfig` | **Section:** `[logging]` | **Ownership:** Operator | **Apply:** Restart | **Sources:** [src/config.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/config.rs), [src/logging.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/logging.rs)
 
 | Field     | Type                    | Default  | Limits and notes                                                        |
 | --------- | ----------------------- | -------- | ----------------------------------------------------------------------- |
@@ -593,7 +593,7 @@ Reolink battery-camera wake middleman service (not Wake-on-LAN or privacy schedu
 
 ## Bug reporting service
 
-**Type:** `reporting::Settings` (`deny_unknown_fields`) | **Section:** `[reporting]` (optional) | **Ownership:** Operator | **Apply:** Restart | **Source:** [src/config/reporting.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/config/reporting.rs)
+**Type:** `reporting::Settings` (`deny_unknown_fields`) | **Section:** `[reporting]` (optional) | **Ownership:** Operator | **Apply:** Restart | **Source:** [src/config/reporting.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/config/reporting.rs)
 
 Omit `[reporting]` to keep bug reports local-only. When configured, enables Admin-only endpoints `GET /reporting/status`, `POST /reporting/grants`, and `POST /reporting/audit` (subject to secure remote-access classification).
 
@@ -605,7 +605,7 @@ Omit `[reporting]` to keep bug reports local-only. When configured, enables Admi
 
 ## Usage reporting
 
-**Type:** `usage_reporting::UsageReportingConfig` (`deny_unknown_fields`) | **Section:** `[usage_reporting]` (optional) | **Ownership:** Operator | **Apply:** Live (UI/API) / Restart (file) | **Sources:** [src/config/usage_reporting.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/config/usage_reporting.rs), [docs/usage-reporting.md](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/docs/usage-reporting.md)
+**Type:** `usage_reporting::UsageReportingConfig` (`deny_unknown_fields`) | **Section:** `[usage_reporting]` (optional) | **Ownership:** Operator | **Apply:** Live (UI/API) / Restart (file) | **Sources:** [src/config/usage_reporting.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/config/usage_reporting.rs), [docs/usage-reporting.md](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/docs/usage-reporting.md)
 
 All categories default to `false`; fresh installs and upgrades create no telemetry ID, run no worker, and make zero network requests until an Administrator opts in.
 
@@ -621,7 +621,7 @@ Telemetry installation UUIDs, proof tokens, send schedules, and pending deletion
 
 ## Cloud notifications
 
-**Type:** `cloud_notifications::Settings` (`deny_unknown_fields`) | **Section:** `[cloud_notifications]` (optional) | **Ownership:** Operator (server-incremented `revision`) | **Apply:** Live (UI/API) / Restart (file) | **Source:** [src/config/cloud_notifications.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/config/cloud_notifications.rs)
+**Type:** `cloud_notifications::Settings` (`deny_unknown_fields`) | **Section:** `[cloud_notifications]` (optional) | **Ownership:** Operator (server-incremented `revision`) | **Apply:** Live (UI/API) / Restart (file) | **Source:** [src/config/cloud_notifications.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/config/cloud_notifications.rs)
 
 Configures bounded Keeppeek Service mobile push signaling behind capability `keeppeek.cloud-notifications.v1`.
 
@@ -639,7 +639,7 @@ The four pairing fields (`service_origin`, `nvr_id`, `signing_key_version`, `sig
 
 ## Operational events
 
-**Type:** `OperationalEventsConfig` & `OperationalEventOverride` | **Sections:** `[operational_events]` & `[operational_events.cameras."<camera-id-or-ip>"]` | **Ownership:** Operator | **Apply:** Restart | **Source:** [src/config.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/config.rs)
+**Type:** `OperationalEventsConfig` & `OperationalEventOverride` | **Sections:** `[operational_events]` & `[operational_events.cameras."<camera-id-or-ip>"]` | **Ownership:** Operator | **Apply:** Restart | **Source:** [src/config.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/config.rs)
 
 | Field                    | Type                                         | Default | Limits and notes                                                                                                                                                                                                                                                                                             |
 | ------------------------ | -------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -651,7 +651,7 @@ The four pairing fields (`service_origin`, `nvr_id`, `signing_key_version`, `sig
 
 ## Privacy schedules
 
-**Type:** `PrivacyConfig`, `PrivacySchedule`, `PrivacyWindow`, `PrivacyOverride` | **Sections:** `[privacy.default]` & `[privacy.cameras."<camera-id-or-ip>"]` | **Ownership:** Operator | **Apply:** Live (plan/apply) / Restart (file) | **Sources:** [src/config.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/config.rs), [src/privacy.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/privacy.rs)
+**Type:** `PrivacyConfig`, `PrivacySchedule`, `PrivacyWindow`, `PrivacyOverride` | **Sections:** `[privacy.default]` & `[privacy.cameras."<camera-id-or-ip>"]` | **Ownership:** Operator | **Apply:** Live (plan/apply) / Restart (file) | **Sources:** [src/config.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/config.rs), [src/privacy.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/privacy.rs)
 
 `[privacy.default]` applies to cameras without a per-camera entry. `[privacy.cameras]` supports at most `127` entries (keys `1..=256` nonblank bytes; stable camera ID preferred, IP accepted for migration). Invalid schedules fail validation before media starts.
 
@@ -665,7 +665,7 @@ The four pairing fields (`service_origin`, `nvr_id`, `signing_key_version`, `sig
 
 ## Activity analytics
 
-**Type:** `AnalyticsConfig` | **Section:** `[analytics]` | **Ownership:** Operator | **Apply:** Restart | **Sources:** [src/config.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/config.rs), [src/storage/analytics/mod.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/storage/analytics/mod.rs)
+**Type:** `AnalyticsConfig` | **Section:** `[analytics]` | **Ownership:** Operator | **Apply:** Restart | **Sources:** [src/config.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/config.rs), [src/storage/analytics/mod.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/storage/analytics/mod.rs)
 
 Controls site defaults and derived rollup bounds for bounded event activity summaries. Derived rollup tables live in the recording catalog DB and can be rebuilt from canonical events without affecting recordings.
 
@@ -678,7 +678,7 @@ Controls site defaults and derived rollup bounds for bounded event activity summ
 
 ## MQTT event forwarding
 
-**Type:** `EventForwarderConfig` (`mqtt: MqttForwarderConfig`) | **Section:** `[event_forwarder.mqtt]` | **Ownership:** Operator (server-owned `revision`) | **Apply:** Live (UI/API) / Restart (file) | **Source:** [src/event_forwarder/config.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/event_forwarder/config.rs)
+**Type:** `EventForwarderConfig` (`mqtt: MqttForwarderConfig`) | **Section:** `[event_forwarder.mqtt]` | **Ownership:** Operator (server-owned `revision`) | **Apply:** Live (UI/API) / Restart (file) | **Source:** [src/event_forwarder/config.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/event_forwarder/config.rs)
 
 | Field           | Type               | Default                   | Limits and notes                                                                                             |
 | --------------- | ------------------ | ------------------------- | ------------------------------------------------------------------------------------------------------------ |
@@ -703,7 +703,7 @@ Outbox and deduplication state live in memory and reset on restart; the retired 
 
 ## MCP server
 
-**Type:** `McpConfig` | **Section:** `[mcp]` | **Ownership:** Operator (server-stamped `enabled_at_unix_secs`) | **Apply:** Live (`enabled` & `long_enabled_warning_silenced` via Web UI / WebRTC `keeppeek.mcp-access.v1` or MCP `disable_mcp_access`) / Restart (file edits and policy limits) | **Sources:** [src/config/mcp.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/config/mcp.rs), [src/server/mcp.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/server/mcp.rs), [src/server/mcp_access.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/server/mcp_access.rs)
+**Type:** `McpConfig` | **Section:** `[mcp]` | **Ownership:** Operator (server-stamped `enabled_at_unix_secs`) | **Apply:** Live (`enabled` & `long_enabled_warning_silenced` via Web UI / WebRTC `keeppeek.mcp-access.v1` or MCP `disable_mcp_access`) / Restart (file edits and policy limits) | **Sources:** [src/config/mcp.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/config/mcp.rs), [src/server/mcp.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/server/mcp.rs), [src/server/mcp_access.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/server/mcp_access.rs)
 
 The embedded Streamable HTTP endpoint (`POST /mcp`), configuration writes, on-camera hardware writes, single-frame camera snapshots, and live camera protocol debugging default to disabled. The canonical writer omits `[mcp]` when all fields stay at defaults.
 
@@ -732,7 +732,7 @@ Out-of-range values fail startup and configuration-planning validation. Enabling
 
 ## Credential records
 
-**Type:** `PersistedAccessCatalog` | **Section:** `[access_credentials]` | **Ownership:** Server-managed (use Admin credential controls) | **Apply:** Live (UI/API) | **Source:** [src/access.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/access.rs)
+**Type:** `PersistedAccessCatalog` | **Section:** `[access_credentials]` | **Ownership:** Server-managed (use Admin credential controls) | **Apply:** Live (UI/API) | **Source:** [src/access.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/access.rs)
 
 Top-level fields: `version: u32` (must be `1`) and `credentials: Vec<StoredCredential>` (`[[access_credentials.credentials]]`, max `128` records with unique IDs).
 
@@ -769,7 +769,7 @@ Top-level fields: `version: u32` (must be `1`) and `credentials: Vec<StoredCrede
 
 ## Saved event searches
 
-**Type:** `StoredRegistry` & `StoredSearch` (`deny_unknown_fields`) | **Section:** `[saved_event_searches]` | **Ownership:** Server-managed (`keeppeek.event-search.advanced.v1` CAS commands) | **Apply:** Live (UI/API) | **Source:** [src/server/saved_searches.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/server/saved_searches.rs)
+**Type:** `StoredRegistry` & `StoredSearch` (`deny_unknown_fields`) | **Section:** `[saved_event_searches]` | **Ownership:** Server-managed (`keeppeek.event-search.advanced.v1` CAS commands) | **Apply:** Live (UI/API) | **Source:** [src/server/saved_searches.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/server/saved_searches.rs)
 
 Top-level fields: `schema_version: u32` (must be `1`) and `owners: BTreeMap<String, Vec<StoredSearch>>` (keyed by principal or local workspace ID; max `64` per owner, `1,024` total).
 
@@ -788,7 +788,7 @@ Config-only backups validate and include `[saved_event_searches]` without copyin
 
 ## Peek layout registry
 
-**Type:** `StoredRegistry` (`deny_unknown_fields`) | **Section:** `[peek_layouts]` | **Ownership:** Server-managed (`keeppeek.peek-layouts.v1` CAS commands) | **Apply:** Live (UI/API) | **Sources:** [src/server/peek_layouts.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/server/peek_layouts.rs), [src/server/peek_layouts/display.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/server/peek_layouts/display.rs)
+**Type:** `StoredRegistry` (`deny_unknown_fields`) | **Section:** `[peek_layouts]` | **Ownership:** Server-managed (`keeppeek.peek-layouts.v1` CAS commands) | **Apply:** Live (UI/API) | **Sources:** [src/server/peek_layouts.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/server/peek_layouts.rs), [src/server/peek_layouts/display.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/server/peek_layouts/display.rs)
 
 Stores saved [live-wall](https://github.com/xnorpx/keeppeek/wiki/live-wall) dashboards, per-dashboard display settings, and per-user active selection. Browser permissions and active media/wake-lock handles remain runtime state. All structs below reject unknown fields; no field resolves secret references.
 
@@ -829,7 +829,7 @@ Stores saved [live-wall](https://github.com/xnorpx/keeppeek/wiki/live-wall) dash
 
 ## Camera templates
 
-**Type:** `StoredTemplateDocument` (`deny_unknown_fields`) | **Section:** `[configuration_templates]` | **Ownership:** Server-managed | **Apply:** Live (UI/API) | **Source:** [src/server/configuration.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/server/configuration.rs)
+**Type:** `StoredTemplateDocument` (`deny_unknown_fields`) | **Section:** `[configuration_templates]` | **Ownership:** Server-managed | **Apply:** Live (UI/API) | **Source:** [src/server/configuration.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/server/configuration.rs)
 
 Top-level fields: `document_version: u32` (must be `1`) and `templates: Vec<StoredTemplate>` (`[[configuration_templates.templates]]`, max `64`; `16 KiB` serialized document limit; absent section = empty). Legacy `configuration-templates.json` is imported on startup and removed.
 
@@ -852,7 +852,7 @@ Each `StoredTemplate` (`deny_unknown_fields`): `template_id` (unique `1..=64` AS
 
 ## Notification rules
 
-**Type:** `NotificationConfiguration` (`deny_unknown_fields`) | **Section:** `[notifications]` | **Ownership:** Server-managed | **Apply:** Live (UI/API) | **Sources:** [src/notifications/store.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/notifications/store.rs), [src/notifications/model.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/notifications/model.rs), [src/notifications.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/notifications.rs)
+**Type:** `NotificationConfiguration` (`deny_unknown_fields`) | **Section:** `[notifications]` | **Ownership:** Server-managed | **Apply:** Live (UI/API) | **Sources:** [src/notifications/store.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/notifications/store.rs), [src/notifications/model.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/notifications/model.rs), [src/notifications.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/notifications.rs)
 
 Top-level field: `rules: Vec<PersistedRuleRecord>` (`[[notifications.rules]]`, default `[]`, max `128` rules with unique IDs). Each `PersistedRuleRecord` (`deny_unknown_fields`) stores `id`, `owner_id`, `active: Option<Rule>` (absent before first activation), `active_revision: u64`, `draft: Rule` (max `64 KiB` JSON), `draft_revision: u64`, `created_at_ms: i64`, and `updated_at_ms: i64`. Rule IDs, owners, and revisions must match their containing record; runtime `last_match_at_ms` and `last_delivery_at_ms` are not persisted.
 
@@ -926,7 +926,7 @@ Non-browser destinations saved through the rule store are stored in `secrets.tom
 
 ## Runtime profiles
 
-**Type:** `ProfileRegistry` (`deny_unknown_fields`) | **Section:** `[runtime_profiles]` | **Ownership:** Server-managed (do not edit manually) | **Apply:** Live (asynchronous camera convergence) | **Sources:** [src/profiles.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/profiles.rs), [src/config.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/config.rs)
+**Type:** `ProfileRegistry` (`deny_unknown_fields`) | **Section:** `[runtime_profiles]` | **Ownership:** Server-managed (do not edit manually) | **Apply:** Live (asynchronous camera convergence) | **Sources:** [src/profiles.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/profiles.rs), [src/config.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/config.rs)
 
 | Field               | Type                               | Default              | Limits and notes                                                                                                                                           |
 | ------------------- | ---------------------------------- | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -951,7 +951,7 @@ Credentials, secret refs, addresses, ports, stream URLs, codecs, transport, stor
 
 ## Settings-backed state store
 
-**Type:** `server::state_store_settings` | **Section:** `[state_store]` | **Ownership:** Server-managed (do not edit manually) | **Apply:** Live (WebRTC `StateStoreCommand` CAS) | **Sources:** [src/server/state_store_settings.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/server/state_store_settings.rs), [docs/state-store.md](https://github.com/xnorpx/keeppeek/wiki/Engineering-state-store)
+**Type:** `server::state_store_settings` | **Section:** `[state_store]` | **Ownership:** Server-managed (do not edit manually) | **Apply:** Live (WebRTC `StateStoreCommand` CAS) | **Sources:** [src/server/state_store_settings.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/server/state_store_settings.rs), [docs/state-store.md](https://github.com/xnorpx/keeppeek/wiki/Engineering-state-store)
 
 Stores settings-backed `StateStore` adapter namespaces directly in `config.toml` under the shared `config_update` lock so they travel with configuration ZIP backups. Generic runtime/lease `StateStore` namespaces are stored separately in `state-store.db` under `storage.long_term_path`, not here.
 
@@ -962,7 +962,7 @@ Stores settings-backed `StateStore` adapter namespaces directly in `config.toml`
 
 ## Pending storage migration
 
-**Type:** `StorageMigration` | **Section:** `[storage_migration]` | **Ownership:** Server-managed (do not edit manually) | **Apply:** Startup migration (consumed and removed on completion) | **Source:** [src/config.rs](https://github.com/xnorpx/keeppeek/blob/ae3f2fd7b1b5ea5b11dd7b6fa76ad9fd6136f011/src/config.rs)
+**Type:** `StorageMigration` | **Section:** `[storage_migration]` | **Ownership:** Server-managed (do not edit manually) | **Apply:** Startup migration (consumed and removed on completion) | **Source:** [src/config.rs](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/src/config.rs)
 
 | Field                          | Type                            | Default | Limits and notes                                                                   |
 | ------------------------------ | ------------------------------- | ------- | ---------------------------------------------------------------------------------- |
