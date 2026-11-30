@@ -2,11 +2,11 @@
 
 ## Status and scope
 
-KeepPeek provides a [plain-Rust ISAPI crate](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/crates/isapi/README.md), a
+KeepPeek provides a [plain-Rust ISAPI crate](https://github.com/xnorpx/keeppeek/blob/2cb84291b240b88ab794b267f8a7e5e8f77392de/crates/isapi/README.md), a
 continuous camera event worker, and a read-only Rust diagnostic. Request construction,
 Digest state, multipart framing, and XML/JSON event parsing are Sans-I/O; a `ureq` adapter performs
 HTTP requests. No Hikvision SDK binary, Python interpreter, or JavaScript runtime
-is required. See [source provenance and references](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/crates/isapi/UPSTREAM.md).
+is required. See [source provenance and references](https://github.com/xnorpx/keeppeek/blob/2cb84291b240b88ab794b267f8a7e5e8f77392de/crates/isapi/UPSTREAM.md).
 
 The normal KeepPeek process stores supported ISAPI events and delivers committed
 revisions to live event subscribers, notifications, and MQTT. The standalone
@@ -19,16 +19,15 @@ backend. Camera media still uses SADP discovery, ONVIF, and RTSP; see
 The seven topics below distinguish implemented behavior, tested firmware, and
 unverified vendor capabilities. Update them alongside further ISAPI work.
 
-Shared detector on/off, read-only device capability discovery, PTZ control and
-the bounded two-way-audio transport are described in
-[camera controls and vendor alignment](https://github.com/xnorpx/keeppeek/wiki/Engineering-camera-controls). This includes the
-exact differences from Reolink and `reo-proto`. Browser Talk is not connected:
-protocol-level audio support is not an end-to-end microphone workflow.
+Shared detector on/off, read-only device capability discovery, PTZ control, discovered
+`TwoWayAudio` channel selection, and browser Talk speaker routing (merged in PRs
+#259 and #363) are described in [camera controls and vendor alignment](https://github.com/xnorpx/keeppeek/wiki/Engineering-camera-controls).
+This includes the exact differences from Reolink and `reo-proto`.
 
 ## Runtime selection and event policy
 
 KeepPeek starts one ISAPI event worker with each eligible non-Reolink camera.
-Selection uses Hikvision, Annke, or HiWatch manufacturer information, or a
+Selection uses Hikvision, Annke, HiWatch, or LTS manufacturer information, or a
 recognized `/Streaming/Channels/<id>` or `/ISAPI/Streaming/channels/<id>` RTSP
 path. The configured camera IP and HTTP port are used for authentication, never
 an address supplied by an event. Main and sub URLs must agree on the channel.
@@ -160,7 +159,10 @@ Use a maintained Digest implementation. Document supported challenge algorithms,
 nonce refresh, and authentication failure handling. Repeated `401` responses need
 diagnosis, not repeated credential guesses or an automatic security downgrade.
 Digest does not encrypt event payloads; use verified HTTPS when available or an
-appropriately isolated camera network.
+appropriately isolated camera network. Devices that report `ResponseStatus`
+`subStatusCode = notActivated` are surfaced distinctly via `Error::is_not_activated`,
+stopping alert-stream retries immediately with an actionable activation-required warning
+rather than a generic login failure.
 
 Resolve credentials inside the process from the private KeepPeek configuration
 and [secret store](https://github.com/xnorpx/keeppeek/wiki/Engineering-secrets). Diagnostic tools must use file-based credential
@@ -198,7 +200,7 @@ and a connection loss does not prove motion stopped.
 The implemented decoder accepts `multipart/mixed`, `multipart/x-mixed-replace`
 and `multipart/form-data`, with or without per-part Content-Length. Feed and
 drain limits, header/body limits, and rejected framing are listed in the
-[crate documentation](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/crates/isapi/README.md#bounds-and-semantics).
+[crate documentation](https://github.com/xnorpx/keeppeek/blob/2cb84291b240b88ab794b267f8a7e5e8f77392de/crates/isapi/README.md#bounds-and-semantics).
 Transport connect/send phases are bounded to five seconds; total ordinary
 requests are bounded to 15 seconds. Diagnostic streams have a selected total
 lifetime; `Client::subscribe` and the runtime worker do not impose a periodic
@@ -222,7 +224,7 @@ only explicit `active`/`inactive` states map to Boolean state. Unknown XML
 extensions remain in the validated event document as well as the original part.
 The KeepPeek consumer applies the runtime policy above. `videoloss/inactive` and
 `heartBeat/active` are recognized heartbeats, not timeline alarms. The supplied
-[ISAPI guide](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/docs/isapi.pdf) specifies a ten-second heartbeat cadence on newer
+[ISAPI guide](https://github.com/xnorpx/keeppeek/blob/2cb84291b240b88ab794b267f8a7e5e8f77392de/docs/isapi.pdf) specifies a ten-second heartbeat cadence on newer
 firmware and a 30-second heartbeat timeout (PDF pages 626-628).
 
 Structured `camera.isapi.status` logs report connection state, channel, connection
@@ -370,28 +372,21 @@ identity fields, enabled rules, tested endpoints, response formats, event fields
 and unsupported or inconclusive operations. Repeat the checks after a firmware
 upgrade; identical model names do not guarantee identical protocol behavior.
 
-Diagnostic observations on an Annke I91ET reporting firmware `V5.8.10`:
+### Hardware Validation Ledger
 
-- The Rust `ureq` diagnostic authenticated, parsed two 549-byte XML heartbeat
-  notifications, and exited normally after 15 seconds in a read-only test.
-  No new motion or classified events occurred in that run. Earlier walking-test
-  findings below came from the separate diagnostic investigation, not a new
-  Rust motion validation.
-- Digest authentication and the ISAPI alert stream succeeded.
-- Motion was enabled with sensitivity `60` and target filter `human`. A temporary
-  full-frame grid produced alarms where the original restricted grid did not.
-  The original grid was restored and verified after testing.
-- ISAPI delivered repeated `VMD` active alarms. The parallel ONVIF subscription
-  delivered explicit motion start and clear states on two overlapping topics.
-  Neither notification counts nor repeated active messages count distinct objects.
-- Motion capability XML advertised `targetType` options `human,vehicle`. This is
-  configuration capability, not evidence of per-event classification output.
-- The filtered event reports did not establish explicit human/vehicle labels.
-  They also did not preserve every raw field, so absence from a report is not
-  proof that a richer payload is unavailable.
-- Reads of `/ISAPI/Smart/LineDetection/1` and
-  `/ISAPI/Smart/FieldDetection/1` returned `403`. Without validated error details,
-  this does not distinguish permissions, unsupported features, or device mode.
+Physical devices verified against current `main` (credentials, LAN IPs, serial
+numbers, and MAC addresses omitted):
+
+| Device & firmware                                   | Transport & auth                                                              | Encoder & snapshots                                                                                                                                                                  | Motion, events & linkage                                                                                                                                                                                                                              | Audio & PTZ                                                            |
+| --------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Annke `I91ET` (`V5.8.10`, unit 1)                   | Digest MD5 (`HTTP` `80` and self-signed `HTTPS` `443`)                        | `101` `4096x1860` H.265 20fps `GovLength=20` (`[1, 400]`), `102` `1200x536` H.265 15fps `GovLength=15` (`[1, 400]`); ISAPI JPEG snapshot `1200x536` (`134,019` bytes)                | Motion 2.0 (`sensitivity=60`, `targetType=["human","vehicle"]`, full 22x15 grid, `notify_surveillance_center=true`); `/ISAPI/Event/notification/alertStream` streamed `videoloss/inactive` (`549` bytes) and `person` timeline events (`events=true`) | Ingress RTSP G.711u (`audio=true`), `two_way_audio=false`, `ptz=false` |
+| Annke `I91ET` (`V5.8.10`, unit 2)                   | Digest MD5 (`HTTP` `80` and self-signed `HTTPS` `443`)                        | `101` `4096x1860` H.265 20fps `GovLength=20` (`[1, 400]`), `102` `1200x536` H.265 20fps `GovLength=20` (`[1, 400]`); ISAPI JPEG snapshot `1200x536` (`199,354` bytes)                | Motion 2.0 (`sensitivity=60`, `targetType=["human","vehicle"]`, full 22x15 grid, `notify_surveillance_center=true`); stored `person`, `vehicle`, and `motion` events with JPEG attachments (`events=true`, `analytics=true`)                          | Ingress RTSP AAC (`audio=true`), `two_way_audio=false`, `ptz=false`    |
+| LTS `CMIP3042W-28` (`V5.4.5`, legacy Hikvision OEM) | Digest MD5 (`HTTP` `80`; no HTTPS on `443`, probe falls back cleanly to HTTP) | `101` `1920x1080` H.264 30fps `GovLength=30` (`[1, 250]`), `102` `640x360` H.264 15fps `GovLength=15` (`[1, 250]`); ISAPI JPEG snapshot `1280x720` (`103,407` bytes, `source=isapi`) | Legacy VMD (`sensitivity=60`, `targetTypes=null`, full 22x15 grid); `/ISAPI/Event/notification/alertStream` delivered 17 unclassified `VMD/active` XML events in `5.014s` (`events=true`), filtered cleanly when `record_generic_motion_events=false` | `audio=false`, `two_way_audio=false`, `ptz=false`                      |
+
+Unowned physical hardware scenarios (physical Hikvision PTZ, multi-channel NVR
+with channels `> 1`, physical `TwoWayAudio` speaker duplex, and optional Phase 5
+doorbell/intercom hardware) are covered deterministically through
+`test-hikvision` and Playwright fixtures rather than physical device claims.
 
 Keep raw captures, credential-bearing XML, configuration backups, and images in
 the private KeepPeek configuration directory, never the source checkout. Share
@@ -478,7 +473,7 @@ camera is rebooted automatically when status 7 reports that a reboot is required
 ## Fake camera and verification
 
 All network-facing ISAPI tests share the independent
-[fake Hikvision device](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/crates/test-hikvision/README.md). It verifies Digest,
+[fake Hikvision device](https://github.com/xnorpx/keeppeek/blob/2cb84291b240b88ab794b267f8a7e5e8f77392de/crates/test-hikvision/README.md). It verifies Digest,
 retains management writes, serves synthetic JPEGs, streams scripted XML/JSON,
 and sends callbacks only to loopback. It supports delayed, fragmented, truncated
 and failing responses for regression tests. Parser/lifecycle unit tests remain
@@ -493,24 +488,20 @@ and cancellation; run `cargo test --locked --lib isapi` for routing, reconnectio
 retention, lifecycle, backpressure, storage ordering, and live delivery. The
 core-only gate is `cargo test --locked -p isapi --no-default-features`.
 
-The I91ET has passed the read-only Rust heartbeat probe with its original camera
-settings. Synthetic tests cover motion and explicit classifications through the
-stored/live pipeline. A new real-camera person/vehicle classification test has
-not been completed. The fake-backed matrix covers callbacks, legacy encodings,
-multi-image ANPR association, region/object lifecycles and the typed management
-families above. This is protocol/integration evidence, not a firmware certification
-or proof that a physical camera enables those features. No physical camera
-settings were changed during the capability-completion tests.
-No comparative CPU/memory benchmark has established an ISAPI efficiency advantage.
-
-Motion/PTZ controls and two-way audio have fake-backed coverage, including gated
-full-duplex progress and failure cleanup. They have not been exercised against a
-physical camera. A reported speaker capability does not enable the browser Talk
-action; see the [current application boundary](https://github.com/xnorpx/keeppeek/wiki/Engineering-camera-controls#application-and-test-coverage).
+Physical hardware validation currently covers two Annke `I91ET` (`V5.8.10`)
+cameras and one LTS `CMIP3042W-28` (`V5.4.5`) camera for Digest auth, streams,
+`GovLength` configuration, JPEG snapshots, heartbeats, Motion 2.0 `human`/`vehicle`
+events with JPEG attachments, and legacy `VMD` filtering. The fake-backed matrix
+covers `notActivated` error handling, callbacks, legacy encodings, multi-image
+ANPR association, region/object lifecycles, PTZ ownership/stop safety, discovered
+`TwoWayAudio` channel association, Administrator RBAC/busy isolation, full Talk
+upload closure, and Chromium browser microphone talkback
+([camera controls](https://github.com/xnorpx/keeppeek/wiki/Engineering-camera-controls#application-and-test-coverage)). No comparative
+CPU/memory benchmark has established an ISAPI efficiency advantage over ONVIF.
 
 ## References
 
-- [Supplied ISAPI General Application Developer Guide](https://github.com/xnorpx/keeppeek/blob/0e8295853b610a3b058831e93a215e270dfd5af6/docs/isapi.pdf): PDF pages
+- [Supplied ISAPI General Application Developer Guide](https://github.com/xnorpx/keeppeek/blob/2cb84291b240b88ab794b267f8a7e5e8f77392de/docs/isapi.pdf): PDF pages
   131-132 (arming stream), 192 (heartbeat recognition), and 626-628 (event fields
   and heartbeat timeout). This is protocol documentation, not an MIT code license.
 - [loozhengyuan/hikvision-sdk, Go](https://github.com/loozhengyuan/hikvision-sdk/tree/master/hikvision):
