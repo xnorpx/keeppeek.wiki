@@ -107,7 +107,7 @@ KeepPeek accepts H.264 and H.265 video plus AAC, G.711 A-law, G.711 mu-law, and 
 
 ### Keep inference outside the server
 
-KeepPeek does not bundle object detection, face recognition, license-plate recognition, or model management. Installations choose independently among three modes: **recording only** (no analytics), **camera-native analytics** (device alarms stored alongside media), or **external analytics** (separate service subscribing over WebRTC and publishing normalized events). The repository's [Python object-detection example](https://github.com/xnorpx/keeppeek/tree/2cb84291b240b88ab794b267f8a7e5e8f77392de/examples/object_detection_service) demonstrates the external path using `aiortc` and a user-installed FFmpeg binary as a CI reference, not a supported detector product.
+KeepPeek does not bundle object detection, face recognition, license-plate recognition, or model management. Installations choose independently among three modes: **recording only** (no analytics), **camera-native analytics** (device alarms stored alongside media), or **external analytics** (separate service subscribing over WebRTC and publishing normalized events). The repository's [Python object-detection example](https://github.com/xnorpx/keeppeek/tree/0f82225fad7ff5cc09b18b06fefbe26a8479d25d/examples/object_detection_service) demonstrates the external path using `aiortc` and a user-installed FFmpeg binary as a CI reference, not a supported detector product.
 
 KeepPeek forwards **encoded streams rather than per-frame inference JPEGs**:
 

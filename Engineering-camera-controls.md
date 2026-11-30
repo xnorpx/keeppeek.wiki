@@ -139,8 +139,11 @@ The existing `reo-proto` library already exposes these related controls:
 - `OpenTalkback` / `CloseTalkback`, talk-ability query, configuration, ADPCM block
   send and reset. `TalkAudioProfile` carries sample rate, precision, samples per
   encoder block and channel layout. `select_adpcm` selects a reported complete
-  profile and prefers full-duplex speaker mode; `ImaAdpcmEncoder` supplies its
-  block encoder. This is not interchangeable with Hikvision's raw G.711 stream.
+  profile and prefers full-duplex speaker mode (`FDX` or `fullDuplex`); `ImaAdpcmEncoder`
+  supplies its block encoder. Quick-reply and chime playback are mutually exclusive with
+  active talkback on the server. This is not interchangeable with Hikvision's raw G.711
+  stream. See [Reolink doorbells and talkback](https://github.com/xnorpx/keeppeek/blob/0f82225fad7ff5cc09b18b06fefbe26a8479d25d/docs/reolink-doorbells.md) for capability,
+  event, timeout recovery, and hardware validation details.
 
 Alignment belongs at the shared meaning level: detector enabled, normalized
 movement, device preset ID, speaker/microphone availability and negotiated audio
@@ -175,8 +178,4 @@ progress, `notActivated` error handling, cancellation, expiry, and malformed res
 Reolink tests distinguish idle activity from enabled configuration and preserve existing
 PTZ behavior.
 
-Source references: [ISAPI guide](https://github.com/xnorpx/keeppeek/blob/2cb84291b240b88ab794b267f8a7e5e8f77392de/docs/isapi.pdf), sections 8.3, 15.10.185-190,
-16.2.245 and 16.2.301-304; [ISAPI crate](https://github.com/xnorpx/keeppeek/blob/2cb84291b240b88ab794b267f8a7e5e8f77392de/crates/isapi/README.md);
-[Reolink alarm](https://github.com/xnorpx/keeppeek/blob/2cb84291b240b88ab794b267f8a7e5e8f77392de/crates/reo-proto/src/alarm.rs),
-[device](https://github.com/xnorpx/keeppeek/blob/2cb84291b240b88ab794b267f8a7e5e8f77392de/crates/reo-proto/src/device.rs), [PTZ](https://github.com/xnorpx/keeppeek/blob/2cb84291b240b88ab794b267f8a7e5e8f77392de/crates/reo-proto/src/ptz.rs)
-and [talk](https://github.com/xnorpx/keeppeek/blob/2cb84291b240b88ab794b267f8a7e5e8f77392de/crates/reo-proto/src/talk.rs) modules.
+Source references: [Reolink doorbells and talkback](https://github.com/xnorpx/keeppeek/blob/0f82225fad7ff5cc09b18b06fefbe26a8479d25d/docs/reolink-doorbells.md), [ISAPI guide](https://github.com/xnorpx/keeppeek/blob/0f82225fad7ff5cc09b18b06fefbe26a8479d25d/docs/isapi.pdf), sections 8.3, 15.10.185-190, 16.2.245 and 16.2.301-304; [ISAPI crate](https://github.com/xnorpx/keeppeek/blob/0f82225fad7ff5cc09b18b06fefbe26a8479d25d/crates/isapi/README.md); [Reolink alarm](https://github.com/xnorpx/keeppeek/blob/0f82225fad7ff5cc09b18b06fefbe26a8479d25d/crates/reo-proto/src/alarm.rs), [device](https://github.com/xnorpx/keeppeek/blob/0f82225fad7ff5cc09b18b06fefbe26a8479d25d/crates/reo-proto/src/device.rs), [PTZ](https://github.com/xnorpx/keeppeek/blob/0f82225fad7ff5cc09b18b06fefbe26a8479d25d/crates/reo-proto/src/ptz.rs) and [talk](https://github.com/xnorpx/keeppeek/blob/0f82225fad7ff5cc09b18b06fefbe26a8479d25d/crates/reo-proto/src/talk.rs) modules.
