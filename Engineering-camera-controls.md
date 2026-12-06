@@ -154,7 +154,7 @@ with `Transfer-Encoding: chunked` and `Content-Type: Audio/G.711Mu` or
 rates (`8000`, `16000`, `32000`, `44100`, or `48000` Hz), enforces sample-clock
 pacing and single-owner routing, and sends `0\r\n\r\n` plus closes the socket on
 `Speaker::close()`, write failure, or drop. See
-[Dahua HTTP CGI notes](https://github.com/xnorpx/keeppeek/blob/1a7ffcd2ef414f643d6358ffcac61265353613d9/docs/dahua-cgi.md) for bounds and hardware validation status.
+[Dahua HTTP CGI notes](https://github.com/xnorpx/keeppeek/blob/974efb18bfe0b0df47753ecd1b6e7e1f3d6ae528/docs/dahua-cgi.md) for bounds and hardware validation status.
 
 ## Reolink options
 
@@ -171,7 +171,7 @@ The existing `reo-proto` library already exposes these related controls:
   profile and prefers full-duplex speaker mode (`FDX` or `fullDuplex`); `ImaAdpcmEncoder`
   supplies its block encoder. Quick-reply and chime playback are mutually exclusive with
   active talkback on the server. This is not interchangeable with Hikvision's raw G.711
-  stream. See [Reolink doorbells and talkback](https://github.com/xnorpx/keeppeek/blob/1a7ffcd2ef414f643d6358ffcac61265353613d9/docs/reolink-doorbells.md) for capability,
+  stream. See [Reolink doorbells and talkback](https://github.com/xnorpx/keeppeek/blob/974efb18bfe0b0df47753ecd1b6e7e1f3d6ae528/docs/reolink-doorbells.md) for capability,
   event, timeout recovery, and hardware validation details.
 
 Alignment belongs at the shared meaning level: detector enabled, normalized
@@ -216,4 +216,4 @@ G.711 talkback upload closure (`audio_upload_closed_count`), multipart event
 quirks, and MCP snapshot/device-settings read-back. Reolink tests distinguish
 idle activity from enabled configuration and preserve existing PTZ behavior.
 
-Source references: [Dahua HTTP CGI notes](https://github.com/xnorpx/keeppeek/blob/1a7ffcd2ef414f643d6358ffcac61265353613d9/docs/dahua-cgi.md), [Reolink doorbells and talkback](https://github.com/xnorpx/keeppeek/blob/1a7ffcd2ef414f643d6358ffcac61265353613d9/docs/reolink-doorbells.md), [ISAPI guide](https://github.com/xnorpx/keeppeek/blob/1a7ffcd2ef414f643d6358ffcac61265353613d9/docs/isapi.pdf), sections 8.3, 15.10.185-190, 16.2.245 and 16.2.301-304; [ISAPI crate](https://github.com/xnorpx/keeppeek/blob/1a7ffcd2ef414f643d6358ffcac61265353613d9/crates/isapi/README.md); [Dahua crate](https://github.com/xnorpx/keeppeek/blob/1a7ffcd2ef414f643d6358ffcac61265353613d9/crates/dahua/README.md); [Reolink alarm](https://github.com/xnorpx/keeppeek/blob/1a7ffcd2ef414f643d6358ffcac61265353613d9/crates/reo-proto/src/alarm.rs), [device](https://github.com/xnorpx/keeppeek/blob/1a7ffcd2ef414f643d6358ffcac61265353613d9/crates/reo-proto/src/device.rs), [PTZ](https://github.com/xnorpx/keeppeek/blob/1a7ffcd2ef414f643d6358ffcac61265353613d9/crates/reo-proto/src/ptz.rs) and [talk](https://github.com/xnorpx/keeppeek/blob/1a7ffcd2ef414f643d6358ffcac61265353613d9/crates/reo-proto/src/talk.rs) modules.
+Source references: [Dahua HTTP CGI notes](https://github.com/xnorpx/keeppeek/blob/974efb18bfe0b0df47753ecd1b6e7e1f3d6ae528/docs/dahua-cgi.md), [Reolink doorbells and talkback](https://github.com/xnorpx/keeppeek/blob/974efb18bfe0b0df47753ecd1b6e7e1f3d6ae528/docs/reolink-doorbells.md), [ISAPI guide](https://github.com/xnorpx/keeppeek/blob/974efb18bfe0b0df47753ecd1b6e7e1f3d6ae528/docs/isapi.pdf), sections 8.3, 15.10.185-190, 16.2.245 and 16.2.301-304; [ISAPI crate](https://github.com/xnorpx/keeppeek/blob/974efb18bfe0b0df47753ecd1b6e7e1f3d6ae528/crates/isapi/README.md); [Dahua crate](https://github.com/xnorpx/keeppeek/blob/974efb18bfe0b0df47753ecd1b6e7e1f3d6ae528/crates/dahua/README.md); [Reolink alarm](https://github.com/xnorpx/keeppeek/blob/974efb18bfe0b0df47753ecd1b6e7e1f3d6ae528/crates/reo-proto/src/alarm.rs), [device](https://github.com/xnorpx/keeppeek/blob/974efb18bfe0b0df47753ecd1b6e7e1f3d6ae528/crates/reo-proto/src/device.rs), [PTZ](https://github.com/xnorpx/keeppeek/blob/974efb18bfe0b0df47753ecd1b6e7e1f3d6ae528/crates/reo-proto/src/ptz.rs) and [talk](https://github.com/xnorpx/keeppeek/blob/974efb18bfe0b0df47753ecd1b6e7e1f3d6ae528/crates/reo-proto/src/talk.rs) modules.

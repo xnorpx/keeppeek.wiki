@@ -20,6 +20,7 @@
 - [Recording maintenance](https://github.com/xnorpx/keeppeek/wiki/recording-maintenance)
 - [Recording archive recovery](https://github.com/xnorpx/keeppeek/wiki/recording-archive-recovery)
 - [Native camera events](https://github.com/xnorpx/keeppeek/wiki/native-camera-events)
+- [Battery cameras and push ingest](https://github.com/xnorpx/keeppeek/wiki/battery-cameras-and-push-ingest)
 - [External analysis](https://github.com/xnorpx/keeppeek/wiki/external-analysis)
 - [Notifications and integrations](https://github.com/xnorpx/keeppeek/wiki/notifications-and-integrations)
 - [Home Assistant card](https://github.com/xnorpx/keeppeek/wiki/home-assistant)

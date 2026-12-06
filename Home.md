@@ -1,6 +1,6 @@
 # KeepPeek documentation
 
-Edit the [repository Markdown](https://github.com/xnorpx/keeppeek/tree/1a7ffcd2ef414f643d6358ffcac61265353613d9/book/src), not this generated Wiki.
+Edit the [repository Markdown](https://github.com/xnorpx/keeppeek/tree/974efb18bfe0b0df47753ecd1b6e7e1f3d6ae528/book/src), not this generated Wiki.
 
 ## Documentation
 
@@ -24,6 +24,7 @@ Edit the [repository Markdown](https://github.com/xnorpx/keeppeek/tree/1a7ffcd2e
 - [Recording maintenance](https://github.com/xnorpx/keeppeek/wiki/recording-maintenance)
 - [Recording archive recovery](https://github.com/xnorpx/keeppeek/wiki/recording-archive-recovery)
 - [Native camera events](https://github.com/xnorpx/keeppeek/wiki/native-camera-events)
+- [Battery cameras and push ingest](https://github.com/xnorpx/keeppeek/wiki/battery-cameras-and-push-ingest)
 - [External analysis](https://github.com/xnorpx/keeppeek/wiki/external-analysis)
 - [Notifications and integrations](https://github.com/xnorpx/keeppeek/wiki/notifications-and-integrations)
 - [Home Assistant card](https://github.com/xnorpx/keeppeek/wiki/home-assistant)
