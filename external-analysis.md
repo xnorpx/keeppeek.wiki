@@ -35,7 +35,7 @@ External services must publish strictly through the public API—never write Kee
 
 ## Reference Python example
 
-[`examples/object_detection_service/`](https://github.com/xnorpx/keeppeek/tree/ab77cb025ab149bd884d43e4ac364403778b26ae/examples/object_detection_service) is a minimal Python reference service built for interoperability demonstration and CI. It is **not** a production detector product.
+[`examples/object_detection_service/`](https://github.com/xnorpx/keeppeek/tree/2eede57b24b296c3c1727b0c8f32f9637286d3a9/examples/object_detection_service) is a minimal Python reference service built for interoperability demonstration and CI. It is **not** a production detector product.
 
 - **Prerequisites**: Python `3.12+` (installed directly into the interpreter—do not use virtual environments), `ffmpeg` on `PATH`, an active H.264 or H.265 source, and a KeepPeek server advertising `keeppeek.event-publication.v1`.
 - **Bindings**: Run `generate_protos.py` to generate MIT-licensed bindings directly from `api/webrtc.proto`. Never copy wire types by hand.
@@ -63,4 +63,4 @@ Review state and shared bookmarks behave identically for external and native eve
 | Recording continues while detections stop | Inspect the external process and WebRTC session; inference failure never interrupts camera ingest or recording.                         |
 | Reconnect produces duplicates             | Preserve logical `event_id`, increment `revision` strictly, and retry with the original `publication_id` on ambiguous commits.          |
 
-Start client development with the MIT-licensed [public API](https://github.com/xnorpx/keeppeek/tree/ab77cb025ab149bd884d43e4ac364403778b26ae/api) and the [computer-vision scenario](https://github.com/xnorpx/keeppeek/wiki/Engineering-computer-vision) (verify live `ServerCapabilities` before assuming a scenario workload is enabled on a given build).
+Start client development with the MIT-licensed [public API](https://github.com/xnorpx/keeppeek/tree/2eede57b24b296c3c1727b0c8f32f9637286d3a9/api) and the [computer-vision scenario](https://github.com/xnorpx/keeppeek/wiki/Engineering-computer-vision) (verify live `ServerCapabilities` before assuming a scenario workload is enabled on a given build).
