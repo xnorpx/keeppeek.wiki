@@ -1,6 +1,6 @@
 # KeepPeek documentation
 
-Edit the [repository Markdown](https://github.com/xnorpx/keeppeek/tree/66117dcbf34a7ec1f33264613fc32197772ab941/book/src), not this generated Wiki.
+Edit the [repository Markdown](https://github.com/xnorpx/keeppeek/tree/ab77cb025ab149bd884d43e4ac364403778b26ae/book/src), not this generated Wiki.
 
 ## Documentation
 
@@ -24,6 +24,7 @@ Edit the [repository Markdown](https://github.com/xnorpx/keeppeek/tree/66117dcbf
 - [Recording maintenance](https://github.com/xnorpx/keeppeek/wiki/recording-maintenance)
 - [Recording archive recovery](https://github.com/xnorpx/keeppeek/wiki/recording-archive-recovery)
 - [Native camera events](https://github.com/xnorpx/keeppeek/wiki/native-camera-events)
+- [TP-Link Tapo cameras](https://github.com/xnorpx/keeppeek/wiki/tapo)
 - [Battery cameras and push ingest](https://github.com/xnorpx/keeppeek/wiki/battery-cameras-and-push-ingest)
 - [External analysis](https://github.com/xnorpx/keeppeek/wiki/external-analysis)
 - [Notifications and integrations](https://github.com/xnorpx/keeppeek/wiki/notifications-and-integrations)
