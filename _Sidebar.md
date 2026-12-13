@@ -42,6 +42,7 @@
 - [Backup and restore](https://github.com/xnorpx/keeppeek/wiki/backup-and-restore)
 - [Export and import configuration](https://github.com/xnorpx/keeppeek/wiki/configuration-export-import)
 - [Upgrades and migrations](https://github.com/xnorpx/keeppeek/wiki/upgrades-and-migrations)
+- [Storage, buffering, and disk tradeoffs](https://github.com/xnorpx/keeppeek/wiki/storage)
 - [Recording maintenance](https://github.com/xnorpx/keeppeek/wiki/recording-maintenance)
 - [Recording archive recovery](https://github.com/xnorpx/keeppeek/wiki/recording-archive-recovery)
 

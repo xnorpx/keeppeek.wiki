@@ -1,6 +1,6 @@
 # KeepPeek documentation
 
-Edit the [repository Markdown](https://github.com/xnorpx/keeppeek/tree/e07ac37ac1adb194bc4e3dfd827bc1ea1f3cb51c/book/src), not this generated Wiki.
+Edit the [repository Markdown](https://github.com/xnorpx/keeppeek/tree/1bd42b8cd34d5892c2821de043b1f6959a70a156/book/src), not this generated Wiki.
 
 - [KeepPeek](https://github.com/xnorpx/keeppeek/wiki/introduction)
 - [Feature guide and navigation](https://github.com/xnorpx/keeppeek/wiki/feature-guide)
@@ -44,6 +44,7 @@ Edit the [repository Markdown](https://github.com/xnorpx/keeppeek/tree/e07ac37ac
 - [Backup and restore](https://github.com/xnorpx/keeppeek/wiki/backup-and-restore)
 - [Export and import configuration](https://github.com/xnorpx/keeppeek/wiki/configuration-export-import)
 - [Upgrades and migrations](https://github.com/xnorpx/keeppeek/wiki/upgrades-and-migrations)
+- [Storage, buffering, and disk tradeoffs](https://github.com/xnorpx/keeppeek/wiki/storage)
 - [Recording maintenance](https://github.com/xnorpx/keeppeek/wiki/recording-maintenance)
 - [Recording archive recovery](https://github.com/xnorpx/keeppeek/wiki/recording-archive-recovery)
 

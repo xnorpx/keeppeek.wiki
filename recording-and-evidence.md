@@ -2,7 +2,7 @@
 
 Review recorded footage on exact UTC timelines, step through incidents frame by frame, compare up to four synchronized cameras, and export SHA-256 verified MP4 evidence clips directly from **Keep** (`/keep`). KeepPeek treats footage as evidence only when media is finalized, keyframe-indexed, and playable—a connected camera or MP4 filename alone never proves an interval can be reviewed later.
 
-For event search, boolean/semantic queries, triage, bookmarks, and `/activity` analytics, see [Events and activity analytics](https://github.com/xnorpx/keeppeek/wiki/events-and-activity). For manual deletion, catalog reconciliation, and archive retention removal, see [Recording maintenance](https://github.com/xnorpx/keeppeek/wiki/recording-maintenance); for live stream diagnostics, see [Camera and stream health](https://github.com/xnorpx/keeppeek/wiki/camera-health).
+For event search, boolean/semantic queries, triage, bookmarks, and `/activity` analytics, see [Events and activity analytics](https://github.com/xnorpx/keeppeek/wiki/events-and-activity). For storage buffering profiles and RAM vs. disk-write tradeoffs, see [Storage, buffering, and disk tradeoffs](https://github.com/xnorpx/keeppeek/wiki/storage). For manual deletion, catalog reconciliation, and archive retention removal, see [Recording maintenance](https://github.com/xnorpx/keeppeek/wiki/recording-maintenance); for live stream diagnostics, see [Camera and stream health](https://github.com/xnorpx/keeppeek/wiki/camera-health).
 
 ## Four-tier storage and archive pipeline
 
