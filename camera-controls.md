@@ -120,7 +120,7 @@ KeepPeek's camera control stack is verified with synthetic integration and brows
 - **TP-Link Tapo (`test-tapo`):** Covers Legacy HTTPS `encrypt_type=3` and old hashed login, strict monotonic `seq` ordering, `-40404` lockout/suspension, KLAP v1/v2 fallback, H200 hub `controlChild` sensitivity preservation, TCP `8800` Digest + AES-128-CBC MPEG-TS framing, backchannel-only talkback slot contention, and `sdvod` download bounds.
 - **Browser E2E:** Verifies Administrator-only Talk/Broadcast gating and User quick-reply/chime permissions in Peek.
 
-Real-world speaker volume, latency, half- vs full-duplex behavior, and firmware quirks still vary by physical camera model, firmware version, account permissions, and network topology—test directly on your hardware before relying on controls. See the [camera control reference](https://github.com/xnorpx/keeppeek/wiki/Engineering-camera-controls) and [TP-Link Tapo integration notes](https://github.com/xnorpx/keeppeek/blob/0c4e5fefeb1373e0a1b900c5cca3b2f0dfb8a25b/docs/tapo.md) for protocol-level vendor mappings.
+Real-world speaker volume, latency, half- vs full-duplex behavior, and firmware quirks still vary by physical camera model, firmware version, account permissions, and network topology—test directly on your hardware before relying on controls. See the [camera control reference](https://github.com/xnorpx/keeppeek/wiki/Engineering-camera-controls) and [TP-Link Tapo integration notes](https://github.com/xnorpx/keeppeek/blob/f531ba46ec232b01bf2cf75e2f81fa255f78724f/docs/tapo.md) for protocol-level vendor mappings.
 
 ## Troubleshooting
 
