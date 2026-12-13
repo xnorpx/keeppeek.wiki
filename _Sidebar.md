@@ -25,6 +25,7 @@
 - [External analysis](https://github.com/xnorpx/keeppeek/wiki/external-analysis)
 - [Notifications and integrations](https://github.com/xnorpx/keeppeek/wiki/notifications-and-integrations)
 - [Home Assistant card](https://github.com/xnorpx/keeppeek/wiki/home-assistant)
+- [Apple HomeKit camera export](https://github.com/xnorpx/keeppeek/wiki/homekit)
 - [MCP server and LLM configuration](https://github.com/xnorpx/keeppeek/wiki/mcp)
 - [Groups and two-way audio: current status](https://github.com/xnorpx/keeppeek/wiki/groups)
 - [How KeepPeek works](https://github.com/xnorpx/keeppeek/wiki/how-it-works)

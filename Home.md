@@ -1,6 +1,6 @@
 # KeepPeek documentation
 
-Edit the [repository Markdown](https://github.com/xnorpx/keeppeek/tree/f784c745d46afda27a182ccea448f6197085fb09/book/src), not this generated Wiki.
+Edit the [repository Markdown](https://github.com/xnorpx/keeppeek/tree/0c4e5fefeb1373e0a1b900c5cca3b2f0dfb8a25b/book/src), not this generated Wiki.
 
 ## Documentation
 
@@ -29,6 +29,7 @@ Edit the [repository Markdown](https://github.com/xnorpx/keeppeek/tree/f784c745d
 - [External analysis](https://github.com/xnorpx/keeppeek/wiki/external-analysis)
 - [Notifications and integrations](https://github.com/xnorpx/keeppeek/wiki/notifications-and-integrations)
 - [Home Assistant card](https://github.com/xnorpx/keeppeek/wiki/home-assistant)
+- [Apple HomeKit camera export](https://github.com/xnorpx/keeppeek/wiki/homekit)
 - [MCP server and LLM configuration](https://github.com/xnorpx/keeppeek/wiki/mcp)
 - [Groups and two-way audio: current status](https://github.com/xnorpx/keeppeek/wiki/groups)
 - [How KeepPeek works](https://github.com/xnorpx/keeppeek/wiki/how-it-works)

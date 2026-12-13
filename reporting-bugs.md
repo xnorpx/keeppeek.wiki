@@ -1,6 +1,6 @@
 # Reporting bugs
 
-This chapter covers inspecting live logs, generating scrubbed diagnostics bundles, using Administrator in-app bug reporting, and filing reproducible defects through [`.github/ISSUE_TEMPLATE/bug.yml`](https://github.com/xnorpx/keeppeek/blob/f784c745d46afda27a182ccea448f6197085fb09/.github/ISSUE_TEMPLATE/bug.yml). GitHub Issues are strictly for reproducible KeepPeek defects; route setup help, feature proposals, and security vulnerabilities to the appropriate channels below.
+This chapter covers inspecting live logs, generating scrubbed diagnostics bundles, using Administrator in-app bug reporting, and filing reproducible defects through [`.github/ISSUE_TEMPLATE/bug.yml`](https://github.com/xnorpx/keeppeek/blob/0c4e5fefeb1373e0a1b900c5cca3b2f0dfb8a25b/.github/ISSUE_TEMPLATE/bug.yml). GitHub Issues are strictly for reproducible KeepPeek defects; route setup help, feature proposals, and security vulnerabilities to the appropriate channels below.
 
 ## Choose the right channel
 
@@ -38,7 +38,7 @@ When `[reporting]` is configured in `config.toml` (canonical HTTPS `origin`, opt
 | `ReportingCommand.issue_grant`  | Accepts `<= 128 KiB` `{ idempotencyKey, manifest }`, validates the v1 manifest (`diagnostics <= 28 MiB` gzip, optional `screen <= 100 MiB` WebM/MP4, combined `<= 128 MiB`, max 4 in-flight grants), resolves `{secret:KEY}` on the recorder, calls `POST {origin}/v1/reports` over verified HTTPS (no redirects, 10s timeout), registers the returned 5-minute single-report grant for log redaction, audits `bug_report_submit`, and returns `{ id, grant, expires }`. |
 | `ReportingCommand.record_audit` | Accepts `<= 512 B` closed-enum lifecycle events (`start`, `cancel`, `local_download`, `complete`, `failed`) with optional `mode` and opaque `report_id`; writes non-sensitive entries to the access audit log.                                                                                                                                                                                                                                                           |
 
-The browser uploads artifacts directly to the reporting service with the issued single-report bearer grant (`PUT /v1/reports/{id}/artifacts/{kind}`, `POST /v1/reports/{id}/finalize`, `GET`/`DELETE /v1/reports/{id}`). Recorder credentials never leave the recorder. See [Configuration reference](https://github.com/xnorpx/keeppeek/wiki/configuration-reference) and [`docs/reporting-service.md`](https://github.com/xnorpx/keeppeek/blob/f784c745d46afda27a182ccea448f6197085fb09/docs/reporting-service.md).
+The browser uploads artifacts directly to the reporting service with the issued single-report bearer grant (`PUT /v1/reports/{id}/artifacts/{kind}`, `POST /v1/reports/{id}/finalize`, `GET`/`DELETE /v1/reports/{id}`). Recorder credentials never leave the recorder. See [Configuration reference](https://github.com/xnorpx/keeppeek/wiki/configuration-reference) and [`docs/reporting-service.md`](https://github.com/xnorpx/keeppeek/blob/0c4e5fefeb1373e0a1b900c5cca3b2f0dfb8a25b/docs/reporting-service.md).
 
 ### Browser capability matrix
 
@@ -75,7 +75,7 @@ KeepPeek also provides optional, Administrator-controlled **Usage reporting** un
 - **Privacy and payload bounds**: Uses a dedicated pseudonymous UUID v4 + server-only proof token (separate from access keys), caps uncompressed payloads at `64 KiB` of strictly allowlisted fields (never camera names, IPs, URLs, credentials, firmware, events, logs, or media), and lets Administrators **Preview exact JSON payload** locally before opting in.
 - **Schedule, retention, and deletion**: Sends over HTTPS at most once every 24 hours after a `>= 15` minute startup delay. Raw rows expire within 60 days, source IPs are not stored, and public aggregates enforce `k >= 10` installations with complementary suppression. Disabling or selecting **Reset installation ID** sends bounded deletion (`DELETE /v1/installations/{installation_id}`), with **Retry deletion** if offline.
 
-See [Configuration reference](https://github.com/xnorpx/keeppeek/wiki/configuration-reference) and [`docs/usage-reporting.md`](https://github.com/xnorpx/keeppeek/blob/f784c745d46afda27a182ccea448f6197085fb09/docs/usage-reporting.md).
+See [Configuration reference](https://github.com/xnorpx/keeppeek/wiki/configuration-reference) and [`docs/usage-reporting.md`](https://github.com/xnorpx/keeppeek/blob/0c4e5fefeb1373e0a1b900c5cca3b2f0dfb8a25b/docs/usage-reporting.md).
 
 ## Redaction rules
 
