@@ -71,7 +71,7 @@ Generating a timelapse MP4 (**Generate Silent MP4**) is a separate Administrator
 | Concurrency & thumbnails  | `1` generating job globally and per requester; `<= 2` thumbnail fetches (`64 MiB` cache)     |
 | Explicit confirmation     | Required at `>= 600` samples or `>= 64 MiB` estimated output; gaps require **Allow partial** |
 
-See [Bounded Timelapse Review and Export](https://github.com/xnorpx/keeppeek/blob/acc681851ec7fbe16443205a7bab60d867119aef/docs/timelapse.md).
+See [Bounded Timelapse Review and Export](https://github.com/xnorpx/keeppeek/blob/ea935f8572ef7fba62ccdcab34e273b27c2d8e54/docs/timelapse.md).
 
 ### UTC rules and explicit gaps
 
@@ -139,7 +139,7 @@ Select **Advanced search** (requires `keeppeek.event-search.advanced.v1`) to bui
 
 - **Review states:** **Reviewed** and **Dismissed** are independent per-identity flags (**Unreviewed** = neither set). Dismissal removes an item from the queue without deleting recordings or attachments, and event updates never reset workflow flags. Counts are server-computed. Bulk actions (**Mark N visible reviewed** / **Mark N selected reviewed**) support up to `128` selected events across pages; undo applies only to acknowledged targets, and stale writes prompt **Reload and retry** while keeping drafts.
 - **Identity:** Named credentials retain review state across credential rotation. Trusted-local browsers use a persistent **Local workspace** identity (clearing site storage starts a new workspace; unavailable storage disables mutations instead of silently using an ephemeral ID).
-- **Saved bookmarks:** Shared with authorized camera viewers; creator or Administrator can edit plain-text notes (up to `1,024` UTF-8 bytes) or delete. The bookmark library has its own source/date/creator filters. Bookmarks and exports do not pin recordings through retention; deleted-event references persist for `90 days` as honest metadata-only entries naming missing events, sources, or media.
+- **Saved bookmarks and retention pins:** Shared with authorized camera viewers; creator or Administrator can edit plain-text notes (up to `1,024` UTF-8 bytes) or delete. The bookmark library has its own source/date/creator filters. Workflow bookmarks and exports do not pin recordings through retention, while explicit retention pins (`keeppeek.bookmarks.v1` / **Pin recording**) protect overlapping finalized recording segments until unpinned; deleted-event references persist for `90 days` as honest metadata-only entries naming missing events, sources, or media.
 - **Canonical preview:** Events, Keep, notifications, MQTT, and exports share the same event revision and canonical preview (producer-named attachment, else snapshot → story frame → retained thumbnail by deterministic ordinal/time/ID order). Missing canonical bytes report unavailable instead of silently substituting another image; bounding boxes render only when their coordinate space matches the canonical image. Event `kind` is authoritative; semantic icons are presentation-only.
 
 ## Activity summary and temporal analytics (`/activity`)
@@ -159,7 +159,7 @@ Open **Activity summary** from Events (or `/activity`, requires `keeppeek.activi
 | Canonical fallback / workflow | `<= 7 days` short-range fallback / `<= 250,000` events workflow scan          |
 | Response payload / export     | `<= 1 MiB` serialized response / `<= 25,000` aggregate export rows            |
 
-See [Event Activity Summaries and Temporal Analytics](https://github.com/xnorpx/keeppeek/blob/acc681851ec7fbe16443205a7bab60d867119aef/docs/activity-analytics.md).
+See [Event Activity Summaries and Temporal Analytics](https://github.com/xnorpx/keeppeek/blob/ea935f8572ef7fba62ccdcab34e273b27c2d8e54/docs/activity-analytics.md).
 
 ## Camera recording policies and pre-recording
 
