@@ -2,7 +2,7 @@
 
 KeepPeek supports TP-Link Tapo cameras, H100/H200 hubs, and doorbells locally on your LAN with no cloud runtime dependency. Wired RTSP-capable Tapo models work out of the box with a **Camera Account** over RTSP (`554`) and ONVIF (`2020`), while `[cameras.<id>.tapo]` adds optional Legacy HTTPS (`443`), KLAP v1/v2 (`80`), TCP `8800` encrypted media/talkback/`sdvod`, hub child routing, dual-lens probing, and TLS leaf certificate pinning.
 
-For wire-level protocol details, hardware quirks, and firmware verification tables, see [TP-Link Tapo integration notes](https://github.com/xnorpx/keeppeek/blob/ea935f8572ef7fba62ccdcab34e273b27c2d8e54/docs/tapo.md).
+For wire-level protocol details, hardware quirks, and firmware verification tables, see [TP-Link Tapo integration notes](https://github.com/xnorpx/keeppeek/wiki/Engineering-tapo).
 
 ## Two separate Tapo credentials
 
@@ -18,7 +18,7 @@ Tapo devices use two independent accounts:
 
 ## TLS pinning for port 443 control
 
-Tapo cameras serve self-signed certificates on port `443`, and some models (including Tapo C225) use TLS 1.2 with X.509 v1 leaf certificates. KeepPeek defaults to `"strict"` when `tls_sha256` is unset and `"pinned_sha256"` when `tls_sha256` is provided (`"insecure_local"` is an explicit LAN-only opt-in). See [the TLS pinning guide](https://github.com/xnorpx/keeppeek/blob/ea935f8572ef7fba62ccdcab34e273b27c2d8e54/docs/tapo.md#tls-pinning-guide) for extracting and pinning the 64-character SHA-256 leaf fingerprint.
+Tapo cameras serve self-signed certificates on port `443`, and some models (including Tapo C225) use TLS 1.2 with X.509 v1 leaf certificates. KeepPeek defaults to `"strict"` when `tls_sha256` is unset and `"pinned_sha256"` when `tls_sha256` is provided (`"insecure_local"` is an explicit LAN-only opt-in). See [the TLS pinning guide](https://github.com/xnorpx/keeppeek/wiki/Engineering-tapo#tls-pinning-guide) for extracting and pinning the 64-character SHA-256 leaf fingerprint.
 
 ## Example configuration (`secrets.toml` + `config.toml`)
 
@@ -50,4 +50,4 @@ tls_mode = "pinned_sha256"
 tls_sha256 = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
 ```
 
-See [Tapo camera settings](https://github.com/xnorpx/keeppeek/wiki/configuration-reference#tapo-camera-settings) for every field (`protocol`, `control_port`, `media_port`, `media_backend`, `child_device_id`, `dual_lens`, `doorbell_listen_udp`, `event_poll_interval_secs`, `ptz_step_ms`, and credential/TLS fields), [Camera controls](https://github.com/xnorpx/keeppeek/wiki/camera-controls), and [Native camera events](https://github.com/xnorpx/keeppeek/wiki/native-camera-events).
+See [Tapo camera settings](https://github.com/xnorpx/keeppeek/wiki/configuration-reference#tapo-camera-settings) for every field (`protocol`, `control_port`, `media_port`, `media_backend`, `child_device_id`, `dual_lens`, `doorbell_listen_udp`, `event_poll_interval_secs`, `ptz_step_ms`, and credential/TLS fields), [Camera controls](https://github.com/xnorpx/keeppeek/wiki/camera-controls), [Native camera events](https://github.com/xnorpx/keeppeek/wiki/native-camera-events), and the mixed-vendor starter config (`examples/configs/02-mixed-vendor-fleet/`) in the [repository examples](https://github.com/xnorpx/keeppeek/tree/d03d28f8d77c83523999eb4a94815918311ff033/examples).

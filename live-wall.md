@@ -1,8 +1,10 @@
 # Live wall and kiosk display
 
-This page covers multi-camera live viewing on Dashboard (`/`), single-camera viewing on Viewer (`/viewer`), saved dashboard management and layout editing, wall display/resource controls, Screen Wake Lock kiosk behavior, and how runtime profiles affect live viewing. Display and streaming settings govern browser presentation only; they never alter camera recording, detection, or exported media.
+Watch your entire camera fleet on custom live walls in **Dashboard** (`/`), focus one camera with stream-quality and zoom controls in **Viewer** (`/viewer`), and keep dedicated monitors awake with Screen Wake Lock kiosk mode. Display and streaming settings govern browser presentation only—they never alter camera recording, detection, or exported media.
 
 ## Dashboard (`/`) and Viewer (`/viewer`)
+
+![KeepPeek nine-camera live WebRTC wall on Dashboard](https://raw.githubusercontent.com/wiki/xnorpx/keeppeek/assets/book/src/images/screens/01-live-wall-dark.png)
 
 KeepPeek separates multi-camera monitoring from focused single-camera inspection:
 
@@ -23,11 +25,9 @@ Select the information control on any tile or Viewer bar to inspect transport, d
 
 Watch nine real-time RTSP cameras populate Dashboard (`/`) and inspect live WebRTC feed evidence:
 
-<video controls crossorigin="anonymous" preload="metadata" playsinline style="width: 100%; height: auto">
-  <source src="https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/peek.desktop.live-wall.mp4" type="video/mp4">
-  <track src="https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/peek.desktop.live-wall.vtt" kind="captions" srclang="en" label="English">
-  <a href="https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/peek.desktop.live-wall.mp4">Download the nine-camera live-wall demo</a>.
-</video>
+[![Watch: nine-camera live-wall demo](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/peek.desktop.live-wall.jpg)](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/peek.desktop.live-wall.mp4)
+
+[Watch narrated video (MP4)](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/peek.desktop.live-wall.mp4) · [English captions (VTT)](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/peek.desktop.live-wall.vtt)
 
 The virtual-camera source is _Big Buck Bunny_, © 2008 Blender Foundation,
 [licensed under CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
@@ -52,13 +52,13 @@ Administrators manage custom dashboards in **Settings → Dashboards** using **N
 
 Watch arranging a custom dashboard layout, adjusting **Wall display settings**, and assigning a dashboard audience:
 
-<video controls crossorigin="anonymous" preload="metadata" playsinline style="width: 100%; height: auto">
-  <source src="https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/peek.desktop.layout-editor.mp4" type="video/mp4">
-  <track src="https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/peek.desktop.layout-editor.vtt" kind="captions" srclang="en" label="English">
-  <a href="https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/peek.desktop.layout-editor.mp4">Download the layout editor and wall display demo</a>.
-</video>
+[![Watch: layout editor and wall display demo](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/peek.desktop.layout-editor.jpg)](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/peek.desktop.layout-editor.mp4)
+
+[Watch narrated video (MP4)](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/peek.desktop.layout-editor.mp4) · [English captions (VTT)](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/peek.desktop.layout-editor.vtt)
 
 ## Wall display settings and persistence
+
+![KeepPeek Dashboard live wall in light theme](https://raw.githubusercontent.com/wiki/xnorpx/keeppeek/assets/book/src/images/screens/02-live-wall-light.png)
 
 Open **Wall display settings** (sliders icon, upper-right of `/`) to adjust presentation and browser streaming policy for the active dashboard. Changes are persisted per dashboard in `[peek_layouts]` in `config.toml` under its versioned `display` object (`version = 1`), following duplication, layout export/import, configuration export/import, and restart. See [Peek layout registry](https://github.com/xnorpx/keeppeek/wiki/configuration-reference#peek-layout-registry).
 

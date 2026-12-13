@@ -2,15 +2,15 @@
 
 This page covers browser-side digital zoom and pan (`1.0x`–`8.0x`) on already-decoded media in Viewer (`/viewer`), Keep recorded playback (`/keep`), and Events detail images (`/events`). Digital zoom enlarges local pixels only—it never moves a camera, switches streams, changes source resolution, or modifies recordings and exports.
 
+![KeepPeek Viewer with browser-side digital zoom and pan controls](https://raw.githubusercontent.com/wiki/xnorpx/keeppeek/assets/book/src/images/screens/03-viewer-digital-zoom.png)
+
 ## Video walkthrough
 
 Watch `1.0x`–`8.0x` browser-side **Digital** zoom, bounded drag and keyboard panning, and instant reset—independent of physical PTZ:
 
-<video controls crossorigin="anonymous" preload="metadata" playsinline style="width: 100%; height: auto">
-  <source src="https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/viewer.desktop.digital-zoom.mp4" type="video/mp4">
-  <track src="https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/viewer.desktop.digital-zoom.vtt" kind="captions" srclang="en" label="English">
-  <a href="https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/viewer.desktop.digital-zoom.mp4">Download the digital zoom and pan demo</a>.
-</video>
+[![Watch: digital zoom and pan demo](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/viewer.desktop.digital-zoom.jpg)](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/viewer.desktop.digital-zoom.mp4)
+
+[Watch narrated video (MP4)](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/viewer.desktop.digital-zoom.mp4) · [English captions (VTT)](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/viewer.desktop.digital-zoom.vtt)
 
 ## Supported surfaces
 
