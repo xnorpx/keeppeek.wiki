@@ -71,7 +71,7 @@ Generating a timelapse MP4 (**Generate Silent MP4**) is a separate Administrator
 | Concurrency & thumbnails  | `1` generating job globally and per requester; `<= 2` thumbnail fetches (`64 MiB` cache)     |
 | Explicit confirmation     | Required at `>= 600` samples or `>= 64 MiB` estimated output; gaps require **Allow partial** |
 
-See [Bounded Timelapse Review and Export](https://github.com/xnorpx/keeppeek/blob/f531ba46ec232b01bf2cf75e2f81fa255f78724f/docs/timelapse.md).
+See [Bounded Timelapse Review and Export](https://github.com/xnorpx/keeppeek/blob/acc681851ec7fbe16443205a7bab60d867119aef/docs/timelapse.md).
 
 ### UTC rules and explicit gaps
 
@@ -159,7 +159,7 @@ Open **Activity summary** from Events (or `/activity`, requires `keeppeek.activi
 | Canonical fallback / workflow | `<= 7 days` short-range fallback / `<= 250,000` events workflow scan          |
 | Response payload / export     | `<= 1 MiB` serialized response / `<= 25,000` aggregate export rows            |
 
-See [Event Activity Summaries and Temporal Analytics](https://github.com/xnorpx/keeppeek/blob/f531ba46ec232b01bf2cf75e2f81fa255f78724f/docs/activity-analytics.md).
+See [Event Activity Summaries and Temporal Analytics](https://github.com/xnorpx/keeppeek/blob/acc681851ec7fbe16443205a7bab60d867119aef/docs/activity-analytics.md).
 
 ## Camera recording policies and pre-recording
 
