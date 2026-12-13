@@ -43,11 +43,11 @@ docker run --rm --name keeppeek -p 8081:8081 \
 
 Use an explicit release tag or digest instead of `latest` for reproducible deployments, and add a restart policy (such as `--restart unless-stopped`) for unattended operation. If the container cannot write configuration or recordings, verify host mount permissions for UID `65532`. For native Linux hosts without Docker, extract `keeppeek-<version>-linux-<arch>.tar.gz`, verify its `.sha256` file, and run `./keeppeek`.
 
-For ready-to-adapt Docker Compose (`examples/deploy/docker-compose.yml`, including the `hostnet` profile for Apple HomeKit mDNS and battery push ingest) and hardened `systemd` units (`examples/deploy/systemd/keeppeek.service`), see the [repository examples](https://github.com/xnorpx/keeppeek/tree/d03d28f8d77c83523999eb4a94815918311ff033/examples).
+For ready-to-adapt Docker Compose (`examples/deploy/docker-compose.yml`, including the `hostnet` profile for Apple HomeKit mDNS and battery push ingest) and hardened `systemd` units (`examples/deploy/systemd/keeppeek.service`), see the [repository examples](https://github.com/xnorpx/keeppeek/tree/e07ac37ac1adb194bc4e3dfd827bc1ea1f3cb51c/examples).
 
 ## macOS
 
-macOS releases target Apple Silicon (`arm64`) only.
+macOS releases require macOS 14.4 (Sonoma)+ on Apple Silicon (`arm64`) only.
 
 1. Download `keeppeek-<version>-macos-aarch64.dmg` and its `.sha256` file, then verify the checksum:
 
@@ -139,7 +139,7 @@ Watch the 60-second **Free public demo cameras** and manual camera wizard walkth
 
 First startup creates `config.toml` and owner-only companion `secrets.toml` in the installation's default directory. Passing `-c <path>` / `--config <path>` selects a custom `config.toml` and looks for `secrets.toml` beside it; omitted storage paths still fall back to the OS default KeepPeek directory.
 
-Never commit `secrets.toml` to source control or attach it to logs, screenshots, or support bundles. See [Passwords and secret references](https://github.com/xnorpx/keeppeek/wiki/configuration-reference#passwords-and-secret-references) for `{secret:KEY}` syntax, precedence, and full configuration schemas, and explore the [repository examples](https://github.com/xnorpx/keeppeek/tree/d03d28f8d77c83523999eb4a94815918311ff033/examples) for starter configuration packs (`examples/configs/01-home-starter/`, `examples/configs/02-mixed-vendor-fleet/`, `examples/configs/03-battery-push-ingest/`, and `examples/configs/04-small-business-rbac/`).
+Never commit `secrets.toml` to source control or attach it to logs, screenshots, or support bundles. See [Passwords and secret references](https://github.com/xnorpx/keeppeek/wiki/configuration-reference#passwords-and-secret-references) for `{secret:KEY}` syntax, precedence, and full configuration schemas, and explore the [repository examples](https://github.com/xnorpx/keeppeek/tree/e07ac37ac1adb194bc4e3dfd827bc1ea1f3cb51c/examples) for starter configuration packs (`examples/configs/01-home-starter/`, `examples/configs/02-mixed-vendor-fleet/`, `examples/configs/03-battery-push-ingest/`, and `examples/configs/04-small-business-rbac/`).
 
 Before relying on the recorder:
 

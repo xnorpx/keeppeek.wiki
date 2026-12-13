@@ -1,6 +1,6 @@
 # Reporting bugs
 
-This chapter covers inspecting live logs, generating scrubbed diagnostics bundles, using Administrator in-app bug reporting, and filing reproducible defects through [`.github/ISSUE_TEMPLATE/bug.yml`](https://github.com/xnorpx/keeppeek/blob/d03d28f8d77c83523999eb4a94815918311ff033/.github/ISSUE_TEMPLATE/bug.yml). GitHub Issues are strictly for reproducible KeepPeek defects; route setup help, feature proposals, and security vulnerabilities to the appropriate channels below.
+This chapter covers inspecting live logs, generating scrubbed diagnostics bundles, using Administrator in-app bug reporting, and filing reproducible defects through [`.github/ISSUE_TEMPLATE/bug.yml`](https://github.com/xnorpx/keeppeek/blob/e07ac37ac1adb194bc4e3dfd827bc1ea1f3cb51c/.github/ISSUE_TEMPLATE/bug.yml). GitHub Issues are strictly for reproducible KeepPeek defects; route setup help, feature proposals, and security vulnerabilities to the appropriate channels below.
 
 ## Choose the right channel
 
@@ -73,7 +73,7 @@ KeepPeek also provides optional, Administrator-controlled **Usage reporting** un
 - **Privacy and payload bounds**: Uses a dedicated pseudonymous UUID v4 + server-only proof token (separate from access keys, stored in `.keeppeek-usage-reporting-state.json` beside `config.toml`), caps uncompressed payloads at `64 KiB` of strictly allowlisted fields (never camera names, IPs, URLs, credentials, firmware, events, logs, or media), and lets Administrators **Preview exact JSON payload** locally before opting in.
 - **Schedule, retention, and deletion**: Sends over HTTPS at most once every 24 hours after a `>= 15` minute startup delay. Raw rows expire within 60 days, source IPs are not stored, and public aggregates enforce `k >= 10` installations with complementary suppression. Disabling or selecting **Reset installation ID** sends bounded deletion (`DELETE /v1/installations/{installation_id}`), with **Retry deletion** if offline.
 
-See [Configuration reference](https://github.com/xnorpx/keeppeek/wiki/configuration-reference), [`docs/usage-reporting.md`](https://github.com/xnorpx/keeppeek/wiki/Engineering-usage-reporting), and the open-source reference receiver in [`examples/usage_reporting_receiver/`](https://github.com/xnorpx/keeppeek/tree/d03d28f8d77c83523999eb4a94815918311ff033/examples/usage_reporting_receiver).
+See [Configuration reference](https://github.com/xnorpx/keeppeek/wiki/configuration-reference), [`docs/usage-reporting.md`](https://github.com/xnorpx/keeppeek/wiki/Engineering-usage-reporting), and the open-source reference receiver in [`examples/usage_reporting_receiver/`](https://github.com/xnorpx/keeppeek/tree/e07ac37ac1adb194bc4e3dfd827bc1ea1f3cb51c/examples/usage_reporting_receiver).
 
 ## Redaction rules
 
