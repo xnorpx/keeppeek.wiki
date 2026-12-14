@@ -57,7 +57,7 @@ External services must publish strictly through the public API—never write Kee
 
 ## Reference Python example
 
-[`examples/object_detection_service/`](https://github.com/xnorpx/keeppeek/tree/4eff0c7deb624f0c0abe0c5783ce0c4bb7776bb9/examples/object_detection_service) is a minimal Python reference service built for interoperability demonstration and CI. It is **not** a production detector product.
+[`examples/object_detection_service/`](https://github.com/xnorpx/keeppeek/tree/17b9eb16a80777e43c6c2c9d3131c6c3abb956e4/examples/object_detection_service) is a minimal Python reference service built for interoperability demonstration and CI. It is **not** a production detector product.
 
 - **Prerequisites**: Python `3.12+` (installed directly into the interpreter—do not use virtual environments), `ffmpeg` on `PATH`, an active H.264 or H.265 source, and a KeepPeek server advertising `keeppeek.event-publication.v1`.
 - **Bindings**: Run `generate_protos.py` to generate MIT-licensed bindings directly from `api/webrtc.proto`. Never copy wire types by hand.
@@ -66,7 +66,7 @@ External services must publish strictly through the public API—never write Kee
 - **Bounded queues**: Caps memory by dropping oldest work first—encoded queue: 4 frames / 8 MiB; decoded queue: 1 frame / 24 MiB; publication queue: 16 events / 16 KiB; single frame: `<= 8 MiB` and 256 fragments.
 - **Model weights**: Loads Ultralytics `yolo11n.pt` only after auth and media subscription succeed (Ultralytics may download missing weights under its own AGPL-3.0 / enterprise license; KeepPeek does not distribute weights). Use `--detector fake` for weight-free CI/local checks.
 - **Opt-in PTZ control over WebRTC**: Defaults to `--ptz-mode off`. Pass `--ptz-mode mimic` to compute and log deadzone-clamped pan/tilt tracking vectors safely without moving hardware, or `--ptz-mode live` on continuous-PTZ cameras to send bounded `PtzCommand` pulses with mandatory `PtzStop` cleanup.
-- **Licensing**: The handwritten Python service is reference example code under `AGPL-3.0-only`, Ultralytics YOLO carries upstream AGPL-3.0 / Enterprise terms, and KeepPeek's public API under [`api/`](https://github.com/xnorpx/keeppeek/tree/4eff0c7deb624f0c0abe0c5783ce0c4bb7776bb9/api) (plus generated bindings) is MIT-licensed.
+- **Licensing**: The handwritten Python service is reference example code under `AGPL-3.0-only`, Ultralytics YOLO carries upstream AGPL-3.0 / Enterprise terms, and KeepPeek's public API under [`api/`](https://github.com/xnorpx/keeppeek/tree/17b9eb16a80777e43c6c2c9d3131c6c3abb956e4/api) (plus generated bindings) is MIT-licensed.
 
 ## Verify results in KeepPeek
 
@@ -87,4 +87,4 @@ Review state and shared bookmarks behave identically for external and native eve
 | Recording continues while detections stop | Inspect the external process and WebRTC session; inference failure never interrupts camera ingest or recording.                         |
 | Reconnect produces duplicates             | Preserve logical `event_id`, increment `revision` strictly, and retry with the original `publication_id` on ambiguous commits.          |
 
-Start client development with the MIT-licensed [public API](https://github.com/xnorpx/keeppeek/tree/4eff0c7deb624f0c0abe0c5783ce0c4bb7776bb9/api) and the [computer-vision scenario](https://github.com/xnorpx/keeppeek/wiki/Engineering-computer-vision) (verify live `ServerCapabilities` before assuming a scenario workload is enabled on a given build).
+Start client development with the MIT-licensed [public API](https://github.com/xnorpx/keeppeek/tree/17b9eb16a80777e43c6c2c9d3131c6c3abb956e4/api) and the [computer-vision scenario](https://github.com/xnorpx/keeppeek/wiki/Engineering-computer-vision) (verify live `ServerCapabilities` before assuming a scenario workload is enabled on a given build).
