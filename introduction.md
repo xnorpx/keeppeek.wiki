@@ -14,7 +14,7 @@ Watch the full KeepPeek tour—from multi-camera live walls, one-click public RT
 
 ## Application screenshots
 
-Explore KeepPeek's core screens (captured reproducibly from the UI with CC-BY-4.0 camera footage):
+Explore KeepPeek's core screens:
 
 |                                                                                                                                     |                                                                                                                                     |                                                                                                                                        |
 | :---------------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------: |
@@ -46,7 +46,7 @@ Explore KeepPeek's core screens (captured reproducibly from the UI with CC-BY-4.
 | **Overview**                     | [Feature guide and navigation](https://github.com/xnorpx/keeppeek/wiki/feature-guide)                      | Map every route, Settings section, workflow, and unavailable control to its owning page.                                                        |
 | **Getting started**              | [Get started](https://github.com/xnorpx/keeppeek/wiki/get-started)                                         | Install on Linux/Docker, macOS, or Windows; review browser H.265 setup; complete `/setup`; try Free public demo cameras; add your first camera. |
 |                                  | [Authentication and access control](https://github.com/xnorpx/keeppeek/wiki/authentication)                | Configure local trust, named credentials, OIDC, roles, camera grants, reverse proxies, and session revocation.                                  |
-|                                  | [Demo videos](https://github.com/xnorpx/keeppeek/wiki/demo-videos)                                         | Watch end-to-end narrated workflows recorded against the live application.                                                                      |
+|                                  | [Demo videos](https://github.com/xnorpx/keeppeek/wiki/demo-videos)                                         | Watch walkthroughs of KeepPeek's core workflows.                                                                                                |
 | **Cameras**                      | [Camera controls](https://github.com/xnorpx/keeppeek/wiki/camera-controls)                                 | Run discovery, catalog matching, Free public demo cameras, stream verification, PTZ, browser **Talk**, and profiles.                            |
 |                                  | [TP-Link Tapo cameras](https://github.com/xnorpx/keeppeek/wiki/tapo)                                       | Configure Tapo Camera Account RTSP/ONVIF, optional HTTPS/KLAP/8800 control, hub children, and TLS leaf pinning.                                 |
 |                                  | [Battery cameras and push ingest](https://github.com/xnorpx/keeppeek/wiki/battery-cameras-and-push-ingest) | Set up sleeping battery/solar cameras with local FTP/SMTP push ingest, `sleep_when_idle`, and firewall rules.                                   |
