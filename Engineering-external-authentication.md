@@ -267,7 +267,7 @@ receipt retrieval, and confirmation must use authenticated protobuf. The existin
 For a lockout-sensitive restore, the server must match the uploaded archive to its
 confirmed authorization before staging any changes. The protobuf flow uploads bounded chunks for inspection,
 reuses replacement-Administrator proof, and confirms the exact ZIP on the original
-control connection. See [the protocol contract](https://github.com/xnorpx/keeppeek/blob/1dc93652c864eebb71f4e6eb8d38bff1e3b65b0c/api/webrtc.md#configuration-archive-verification).
+control connection. See [the protocol contract](https://github.com/xnorpx/keeppeek/blob/4e3a6748d307fb57ef7a4d2baef94679081e0698/api/webrtc.md#configuration-archive-verification).
 Stale or missing proof
 rejects a lockout transition before persistence. No confirmation is required for
 ordinary changes that preserve a usable remote Administrator path.
@@ -302,7 +302,7 @@ Implement the issue's eight slices with tests before behavior changes. Required
 evidence includes a real local TLS OIDC fixture, adversarial token/redirect/CSRF
 tests, proxy trust matrices, role/camera matrices, active-session revocation,
 lockout/failed-write tests, and secret scans. UI changes require the canonical
-root `check.bat` gate and real-browser verification. Do not mark the issue complete
+repository `.\scripts\check.bat` gate and real-browser verification. Do not mark the issue complete
 or open its implementing PR until all acceptance rows have final-build evidence.
 
 Performance measurement uses 30 login runs and matching release-build bearer and
