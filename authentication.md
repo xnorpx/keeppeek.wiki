@@ -123,7 +123,6 @@ Configure opt-in OIDC providers or identity-aware proxies under **Settings → A
 - **Cookies and tokens:** Browser cookies are `Secure`, `HttpOnly`, host-only, and bound to a single allowed origin. Provider tokens never reach the web UI. Restarting KeepPeek invalidates all external browser sessions.
 - **Secrets:** Provider secrets remain `{secret:KEY}` references into `secrets.toml`.
 - **Anti-lockout guard:** Any change or configuration ZIP restore that alters or removes the last usable remote Administrator path requires fresh verification against the exact proposed candidate and explicit confirmation on the original control connection. Unavailable providers, stale proofs, or failed writes leave the active config untouched.
-- **Desktop client note:** Cross-origin OIDC login and popup-based admin proof require a standard browser; see [Desktop application](https://github.com/xnorpx/keeppeek/wiki/desktop-app).
 
 See [External authentication configuration](https://github.com/xnorpx/keeppeek/wiki/configuration-reference#external-authentication-configuration) for TOML fields and [Operate external authentication](https://github.com/xnorpx/keeppeek/wiki/Engineering-external-authentication-operations) for reverse-proxy header sanitation, mixed-mode migration deadlines, and troubleshooting.
 
@@ -176,7 +175,7 @@ trusted_proxies = ["127.0.0.1/32"]
 require_secure_remote = true
 ```
 
-Ready-to-adapt reverse-proxy configs (`examples/deploy/reverse-proxy/Caddyfile`, `examples/deploy/reverse-proxy/nginx.conf`, `examples/deploy/reverse-proxy/traefik.yml`) and a hardened RBAC starter configuration (`examples/configs/04-small-business-rbac/`) are available in the [repository examples](https://github.com/xnorpx/keeppeek/tree/17b9eb16a80777e43c6c2c9d3131c6c3abb956e4/examples).
+Ready-to-adapt reverse-proxy configs (`examples/deploy/reverse-proxy/Caddyfile`, `examples/deploy/reverse-proxy/nginx.conf`, `examples/deploy/reverse-proxy/traefik.yml`) and a hardened RBAC starter configuration (`examples/configs/04-small-business-rbac/`) are available in the [repository examples](https://github.com/xnorpx/keeppeek/tree/57c6079247eb82830505d558ba0787a2e196d600/examples).
 
 ## Troubleshooting
 

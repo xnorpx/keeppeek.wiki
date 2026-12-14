@@ -1,6 +1,6 @@
 # KeepPeek documentation
 
-Edit the [repository Markdown](https://github.com/xnorpx/keeppeek/tree/17b9eb16a80777e43c6c2c9d3131c6c3abb956e4/book/src), not this generated Wiki.
+Edit the [repository Markdown](https://github.com/xnorpx/keeppeek/tree/57c6079247eb82830505d558ba0787a2e196d600/book/src), not this generated Wiki.
 
 - [KeepPeek](https://github.com/xnorpx/keeppeek/wiki/introduction)
 - [Feature guide and navigation](https://github.com/xnorpx/keeppeek/wiki/feature-guide)
@@ -8,7 +8,6 @@ Edit the [repository Markdown](https://github.com/xnorpx/keeppeek/tree/17b9eb16a
 ## Getting started
 
 - [Get started](https://github.com/xnorpx/keeppeek/wiki/get-started)
-- [Desktop application (Windows and macOS)](https://github.com/xnorpx/keeppeek/wiki/desktop-app)
 - [Authentication and access control](https://github.com/xnorpx/keeppeek/wiki/authentication)
 - [Demo videos](https://github.com/xnorpx/keeppeek/wiki/demo-videos)
 
@@ -69,7 +68,6 @@ Edit the [repository Markdown](https://github.com/xnorpx/keeppeek/tree/17b9eb16a
 - [Visual configuration management](https://github.com/xnorpx/keeppeek/wiki/Engineering-configuration-management)
 - [Dahua HTTP CGI integration notes](https://github.com/xnorpx/keeppeek/wiki/Engineering-dahua-cgi)
 - [Demo Video Publishing](https://github.com/xnorpx/keeppeek/wiki/Engineering-demo-video-publishing)
-- [KeepPeek Desktop engineering and verification](https://github.com/xnorpx/keeppeek/wiki/Engineering-desktop-app)
 - [MQTT 5 Event Forwarder](https://github.com/xnorpx/keeppeek/wiki/Engineering-event-forwarder)
 - [Event-Loop Runtime](https://github.com/xnorpx/keeppeek/wiki/Engineering-event-loop-runtime)
 - [Event presentation metadata](https://github.com/xnorpx/keeppeek/wiki/Engineering-event-presentation)

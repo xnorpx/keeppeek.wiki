@@ -77,7 +77,7 @@ Applying a configuration ZIP to an existing named metadata volume preserves its 
 
 ## Automation and private-file hardening
 
-The `keeppeek config` CLI automates `GET /config/export` and `POST /config/apply` (defaulting `--server` to `http://localhost:8081`), emits one JSON object on stdout, requires `KEEPPEEK_ACCESS_KEY` over HTTPS for non-loopback hosts, and enforces explicit exit codes (`1` output failure, `2` usage, `3` server 4xx, `4` transport/protocol/5xx). A ready-to-adapt POSIX shell wrapper (`examples/integrations/backup/export-config.sh`) is available in the [repository examples](https://github.com/xnorpx/keeppeek/tree/17b9eb16a80777e43c6c2c9d3131c6c3abb956e4/examples).
+The `keeppeek config` CLI automates `GET /config/export` and `POST /config/apply` (defaulting `--server` to `http://localhost:8081`), emits one JSON object on stdout, requires `KEEPPEEK_ACCESS_KEY` over HTTPS for non-loopback hosts, and enforces explicit exit codes (`1` output failure, `2` usage, `3` server 4xx, `4` transport/protocol/5xx). A ready-to-adapt POSIX shell wrapper (`examples/integrations/backup/export-config.sh`) is available in the [repository examples](https://github.com/xnorpx/keeppeek/tree/57c6079247eb82830505d558ba0787a2e196d600/examples).
 
 ```sh
 keeppeek config --server http://localhost:8081 export --output keeppeek-config.zip
