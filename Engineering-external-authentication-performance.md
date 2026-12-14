@@ -81,7 +81,7 @@ These deltas include process/runtime effects and are not per-entry allocation co
 
 ### Retained evidence
 
-[Sanitized metric rows](https://github.com/xnorpx/keeppeek/blob/1bd42b8cd34d5892c2821de043b1f6959a70a156/docs/external-authentication-performance.json) preserve all
+[Sanitized metric rows](https://github.com/xnorpx/keeppeek/blob/5b3dd664d9b8390e16bf801f478018f7a6d004c7/docs/external-authentication-performance.json) preserve all
 emitted values and artifact hashes. Raw stdout/stderr for all eleven processes,
 the runner, and the executable copies remain in
 `E:/src/keeppeek-123-performance-20260927`; final logs are in `final-quiet/`.

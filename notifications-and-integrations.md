@@ -96,7 +96,7 @@ Configure, test, and monitor MQTT forwarding under **Settings → Integrations**
 - **Delivery & bounds**: Default QoS `1` (`0`, `1`, `2` supported; QoS `2` does not survive KeepPeek restart), `clean_start = false` with 24-hour session expiry, 1 in-flight publish, 256-command ingestion queue, 100,000-key process-local receipt deduplication set, **64 MiB** default in-memory outbox (`outbox_full` fails visibly while recording/storage continue), and `250 ms` → `30s` reconnect backoff. Restarting KeepPeek discards queued publications and deduplication history (events are not replayed from `recordings.db`).
 - **Observability**: Settings and Prometheus (`/metrics` `keeppeek_mqtt_forwarder_*`) expose state, redacted errors, pending items/bytes, retries, duplicates, last received/delivered times, and oldest unacknowledged work.
 
-For Home Assistant, the [direct camera card](https://github.com/xnorpx/keeppeek/wiki/home-assistant) displays live video only; configure MQTT topics and deduplication independently in Home Assistant automations (see `examples/integrations/home-assistant/mqtt-porch-light-automation.yaml` in the [repository examples](https://github.com/xnorpx/keeppeek/tree/1bd42b8cd34d5892c2821de043b1f6959a70a156/examples)).
+For Home Assistant, the [direct camera card](https://github.com/xnorpx/keeppeek/wiki/home-assistant) displays live video only; configure MQTT topics and deduplication independently in Home Assistant automations (see `examples/integrations/home-assistant/mqtt-porch-light-automation.yaml` in the [repository examples](https://github.com/xnorpx/keeppeek/tree/5b3dd664d9b8390e16bf801f478018f7a6d004c7/examples)).
 
 ## Troubleshooting
 
