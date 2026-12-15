@@ -4,11 +4,7 @@
 
 ### KeepPeek — Own Your Cameras
 
-Watch the full KeepPeek product pitch and real-speed tour: zero-transcode MP4 recording in Rust, a
-9-camera shared WebRTC live wall, 1-click free public demo cameras, instant Viewer with `8.0x`
-browser-side digital zoom, boolean Events search with bounding-box inspection, isolated `/share`
-guest links, Home Assistant, pure-Rust Apple HomeKit, external AI over the MIT-licensed public API,
-and MCP.
+Watch the real-speed KeepPeek tour covering zero-transcode MP4 recording in Rust, a 9-camera shared WebRTC live wall, and 1-click free public demo cameras. It also covers Viewer with `8.0x` browser-side digital zoom, boolean Events search with bounding boxes, and isolated `/share` guest links. The tour finishes with Home Assistant, pure-Rust Apple HomeKit, external AI over the MIT-licensed API, and MCP.
 
 [![Watch: KeepPeek product tour movie](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/overview.desktop.keeppeek-tour.jpg)](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/overview.desktop.keeppeek-tour.mp4)
 
@@ -16,11 +12,7 @@ and MCP.
 
 ### Try KeepPeek in 60 Seconds: Public RTSP Streams & Camera Wizard
 
-Go from an empty KeepPeek server to a live multi-camera WebRTC wall in under a minute with zero
-local hardware. Tour LAN subnet discovery, the embedded CCTV Database catalog, and manual RTSP
-keyframe verification in `/cameras/new`, then add verified global H.264 streams from **Free public
-demo cameras** (`Strbske Pleso`, `UC San Diego`, `Western Cape`, `Vaison-La-Romaine`, and `Wowza
-Demo`) and inspect live WebRTC stream telemetry on the Dashboard.
+Go from an empty KeepPeek server to a live multi-camera WebRTC wall in under a minute with no local hardware. Tour LAN subnet discovery, the embedded CCTV Database catalog, and manual RTSP keyframe testing in `/cameras/new`. Add five H.264 streams from **Free public demo cameras** (`Strbske Pleso`, `UC San Diego`, `Western Cape`, `Vaison-La-Romaine`, and `Wowza Demo`). Inspect live WebRTC telemetry on the Dashboard.
 
 [![Watch: public RTSP streams and camera wizard movie](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/cameras.desktop.public-demo-wizard.jpg)](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/cameras.desktop.public-demo-wizard.mp4)
 
@@ -28,13 +20,7 @@ Demo`) and inspect live WebRTC stream telemetry on the Dashboard.
 
 ### Plug In Your Own AI: Simple Python Detection Service & WebRTC PTZ
 
-See KeepPeek's modular AI architecture live: launch the simple Python reference example
-(`examples/object_detection_service/`, `AGPL-3.0-only` reference example code — not a production
-detector; Ultralytics YOLO carries its own upstream `AGPL-3.0` / `Enterprise` license, while
-KeepPeek's public API under `api/` is `MIT`-licensed) to subscribe to encoded sub-stream video over
-WebRTC, publish bounding-box `person` and `vehicle` detections, emit bounded `ptz_mimic` pulses,
-jump from `/events` straight into `/keep` at the exact UTC moment, and stop the detector with
-`Ctrl+C` while KeepPeek recording never drops a frame (`+0 ms` recording impact).
+Start the Python reference example (`examples/object_detection_service/`) to subscribe to encoded sub-stream video over WebRTC and publish bounding-box `person` and `vehicle` detections. The detector emits bounded `ptz_mimic` pulses and links `/events` detections straight to `/keep` at the exact UTC timestamp. Stop the detector with `Ctrl+C` without dropping a recorded frame (`+0 ms` recording impact). This example is `AGPL-3.0-only` reference code, not a production detector. Ultralytics YOLO carries its own upstream `AGPL-3.0` or `Enterprise` license, while KeepPeek's public API under `api/` uses the `MIT` license.
 
 [![Watch: Python external AI detection and WebRTC PTZ movie](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/events.desktop.python-ai-detection.jpg)](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/events.desktop.python-ai-detection.mp4)
 
@@ -72,8 +58,7 @@ jump from `/events` straight into `/keep` at the exact UTC moment, and stop the 
 
 ## Complete first-run setup
 
-Verify storage write checks, inspect local timezone context, claim the one-time initial remote
-Administrator key, and enter the empty-fleet ready state at `/setup`.
+Validate storage write proofs, inspect local timezone context, claim the one-time initial remote Administrator key, and enter the empty-fleet ready state at `/setup`.
 
 [![Watch: first-run setup demo](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/setup.desktop.first-run.jpg)](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/setup.desktop.first-run.mp4)
 
@@ -81,8 +66,7 @@ Administrator key, and enter the empty-fleet ready state at `/setup`.
 
 ## Add a verified camera
 
-Add and verify an H.264 RTSP camera in `/cameras/new`, confirming live video and keyframes before
-saving.
+Add an H.264 RTSP camera in `/cameras/new` and validate live video and keyframes before saving.
 
 [![Watch: add-camera wizard demo](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/cameras.desktop.add-wizard.jpg)](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/cameras.desktop.add-wizard.mp4)
 
@@ -90,9 +74,7 @@ saving.
 
 ## Set up a camera with catalog context
 
-Discover a model, review embedded CCTV Database catalog facts, open the outbound catalog link for
-deeper research, search a quiet camera manually, and review editable stream suggestions before the
-first configuration write.
+Discover a model, review embedded CCTV Database catalog facts, and open the outbound catalog link for model details. Search a quiet camera manually and review editable stream suggestions before the first configuration write.
 
 [![Watch: catalog-guided camera setup demo](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/cameras.desktop.catalog-guided-setup.jpg)](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/cameras.desktop.catalog-guided-setup.mp4)
 
@@ -100,8 +82,7 @@ first configuration write.
 
 ## Manage credentials, camera grants, and sessions
 
-Create a named User credential in **Settings > Access**, scope its access to selected groups and
-cameras, and revoke an active session.
+Create a named User credential in **Settings → Access**, scope its access to selected groups and cameras, and revoke an active session.
 
 [![Watch: access control demo](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/settings.desktop.access.jpg)](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/settings.desktop.access.mp4)
 
@@ -109,9 +90,7 @@ cameras, and revoke an active session.
 
 ## Operate PTZ, motion detection, and Talk
 
-Drive continuous PTZ with explicit **Stop PTZ**, recall a saved preset, toggle camera motion
-detection with verified read-back, and inspect the Administrator **Talk** speaker boundary on
-`/camera`.
+Drive continuous PTZ with explicit **Stop PTZ** and recall a saved preset. Toggle camera motion detection with verified read-back and inspect the Administrator **Talk** speaker boundary on `/camera`.
 
 [![Watch: camera controls demo](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/camera.desktop.details-ptz.jpg)](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/camera.desktop.details-ptz.mp4)
 
@@ -119,8 +98,7 @@ detection with verified read-back, and inspect the Administrator **Talk** speake
 
 ## Add nine cameras and watch the live wall
 
-Configure nine RTSP cameras, watch all nine feeds join the shared WebRTC live wall, and inspect live
-stream diagnostics.
+Configure nine RTSP cameras, watch all nine feeds join the shared WebRTC live wall, and inspect live stream diagnostics.
 
 [![Watch: nine-camera live-wall demo](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/peek.desktop.live-wall.jpg)](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/peek.desktop.live-wall.mp4)
 
@@ -128,8 +106,7 @@ stream diagnostics.
 
 ## Edit dashboard layouts, wall display, and audience scope
 
-Apply a 12-column dashboard preset, pin a primary tile, place an unplaced camera, adjust wall
-display settings, and inspect dashboard audience scope.
+Apply a 12-column dashboard preset, pin a primary tile, place an unplaced camera, adjust wall display settings, and inspect dashboard audience scope.
 
 [![Watch: live-wall layout editor demo](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/peek.desktop.layout-editor.jpg)](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/peek.desktop.layout-editor.mp4)
 
@@ -145,8 +122,7 @@ Focus a live camera on Peek, then use **History** to open its timeline in Keep.
 
 ## Inspect details with digital zoom and pan
 
-Zoom a live or recorded viewport from `1.0x` to `8.0x`, pan within picture bounds by drag and
-keyboard, and reset to `1.0x` without moving physical PTZ hardware.
+Zoom a live or recorded viewport from `1.0x` to `8.0x`, pan within picture bounds by drag and keyboard, and reset to `1.0x` without moving physical PTZ hardware.
 
 [![Watch: digital zoom and pan demo](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/viewer.desktop.digital-zoom.jpg)](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/viewer.desktop.digital-zoom.mp4)
 
@@ -154,9 +130,7 @@ keyboard, and reset to `1.0x` without moving physical PTZ hardware.
 
 ## Review recorded footage and export evidence in Keep
 
-Inspect recorded spans and gaps on the UTC timeline, browse **Stories & Calendar** and
-**Swimlanes**, create an evidence export with burn-in timestamps and SHA-256 verification, and
-inspect bounded **Timelapse** review and silent MP4 export.
+Inspect recorded spans and gaps on the UTC timeline, and browse **Stories & Calendar** and **Swimlanes**. Create an evidence export with burn-in timestamps and SHA-256 verification. Inspect bounded **Timelapse** review and silent MP4 export.
 
 [![Watch: Keep timeline and export demo](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/keep.desktop.timeline-export.jpg)](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/keep.desktop.timeline-export.mp4)
 
@@ -164,9 +138,7 @@ inspect bounded **Timelapse** review and silent MP4 export.
 
 ## Filter events, inspect detail evidence, and review Activity
 
-Build a structured boolean filter in **Events**, inspect a matched card's canonical thumbnail,
-bounding box, and bookmark actions, then open **Activity** to inspect bucket charts, weekday×hour
-heatmaps, and CSV/JSON export.
+Build a structured boolean filter in **Events** and inspect a matched card's canonical thumbnail, bounding box, and bookmark actions. Open **Activity** to inspect bucket charts, weekday×hour heatmaps, and CSV/JSON export.
 
 [![Watch: events search and activity demo](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/events.desktop.search-review.jpg)](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/events.desktop.search-review.mp4)
 
@@ -174,8 +146,7 @@ heatmaps, and CSV/JSON export.
 
 ## Configure, issue, preview, and revoke a guest review link
 
-Enable canonical HTTPS guest sharing policy, issue a one-time bounded link from a ready export,
-preview the isolated `/share` guest surface, and revoke the grant with an audit reason.
+Enable the canonical HTTPS guest sharing policy and issue a one-time bounded link from a ready export. Preview the isolated `/share` guest page and revoke the grant with an audit reason.
 
 [![Watch: guest review link demo](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/share.desktop.guest-review.jpg)](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/share.desktop.guest-review.mp4)
 
@@ -183,8 +154,7 @@ preview the isolated `/share` guest surface, and revoke the grant with an audit 
 
 ## Triage fleet health and diagnose a camera
 
-Inspect fleet verdicts and evidence dimensions on `/system-health`, drill into an offline camera,
-and apply **Switch to TCP** on a UDP-degraded camera.
+Inspect fleet verdicts and evidence dimensions on `/system-health`, open an offline camera, and select **Test TCP** (**Test TCP transport** on mobile) on a UDP-degraded camera.
 
 [![Watch: camera health diagnosis demo](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/health.desktop.triage-diagnosis.jpg)](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/health.desktop.triage-diagnosis.mp4)
 
@@ -192,8 +162,7 @@ and apply **Switch to TCP** on a UDP-degraded camera.
 
 ## Manage camera templates and bulk fleet changes
 
-Inspect inherited versus overridden camera fields on `/cameras`, review templates preserving
-`{secret:...}` references, preview a server-owned bulk diff, and apply it with per-camera results.
+Inspect inherited versus overridden camera fields on `/cameras`, review templates preserving `{secret:...}` references, preview a server-owned bulk diff, and apply it with per-camera results.
 
 [![Watch: fleet configuration demo](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/cameras.desktop.fleet-config.jpg)](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/cameras.desktop.fleet-config.mp4)
 
@@ -201,8 +170,7 @@ Inspect inherited versus overridden camera fields on `/cameras`, review template
 
 ## Export, stage, and validate a configuration ZIP
 
-Export the two-file `config.toml` + `secrets.toml` ZIP archive, stage a verified upload pending
-explicit server restart, and observe rejection handling for an invalid archive.
+Export the two-file `config.toml` + `secrets.toml` ZIP archive, stage a verified upload pending explicit server restart, and observe rejection handling for an invalid archive.
 
 [![Watch: configuration ZIP demo](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/settings.desktop.config-zip.jpg)](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/settings.desktop.config-zip.mp4)
 
@@ -210,8 +178,7 @@ explicit server restart, and observe rejection handling for an invalid archive.
 
 ## Preview recording deletion and reconcile catalog drift
 
-Preview bounded whole-recording deletion with typed `DELETE N` confirmation and durable ledger
-tracking, then inspect and reconcile catalog drift on `/recordings/maintenance`.
+Preview bounded whole-recording deletion with typed `DELETE N` confirmation and durable ledger tracking, then inspect and reconcile catalog drift on `/recordings/maintenance`.
 
 [![Watch: recording maintenance demo](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/recordings.desktop.maintenance.jpg)](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/recordings.desktop.maintenance.mp4)
 
@@ -219,8 +186,7 @@ tracking, then inspect and reconcile catalog drift on `/recordings/maintenance`.
 
 ## Configure notification rules, mobile push, and MQTT 5
 
-Inspect notification rules, **Inbox**, and **History**, test bounded **Keeppeek Service** mobile
-push signaling, and inspect and test the **MQTT** 5 forwarder.
+Inspect notification rules, **Inbox**, and **History**, test bounded **Keeppeek Service** mobile push signaling, and inspect and test the **MQTT** 5 forwarder.
 
 [![Watch: notifications and MQTT demo](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/settings.desktop.notifications-mqtt.jpg)](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/settings.desktop.notifications-mqtt.mp4)
 
@@ -228,8 +194,7 @@ push signaling, and inspect and test the **MQTT** 5 forwarder.
 
 ## Configure the direct Home Assistant Lovelace card
 
-Load camera sources in the Home Assistant visual card editor, switch grid columns and single-camera
-layout, and focus and unfocus a live tile.
+Load camera sources in the Home Assistant visual card editor, switch grid columns and single-camera layout, and focus and unfocus a live tile.
 
 [![Watch: Home Assistant card demo](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/home-assistant.desktop.card.jpg)](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/home-assistant.desktop.card.mp4)
 
@@ -237,10 +202,7 @@ layout, and focus and unfocus a live tile.
 
 ## Apple HomeKit (HAP) in 3 simple steps
 
-Set up pure-Rust Apple HomeKit (HAP) camera export in three simple steps in **Settings →
-Integrations → Apple HomeKit**: enable HAP and opt in only the cameras you choose, reveal the
-60-second setup QR and 8-digit PIN, and scan in Apple Home for direct LAN H.264 + Opus live view—
-with zero FFmpeg and zero cloud relay. See [Apple HomeKit camera export](https://github.com/xnorpx/keeppeek/wiki/homekit).
+Set up pure-Rust Apple HomeKit (HAP) camera export in three steps in **Settings → Integrations → Apple HomeKit**. Enable HAP, opt in selected cameras, and reveal the 60-second setup QR and 8-digit PIN. Scan the code in Apple Home for direct LAN H.264 and Opus live view without FFmpeg or cloud relays. See [Apple HomeKit camera export](https://github.com/xnorpx/keeppeek/wiki/homekit).
 
 [![Watch: Apple HomeKit export demo](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/integrations.desktop.homekit.jpg)](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/integrations.desktop.homekit.mp4)
 
@@ -248,9 +210,7 @@ with zero FFmpeg and zero cloud relay. See [Apple HomeKit camera export](https:/
 
 ## Enable and manage the MCP server
 
-Enable the embedded Streamable HTTP MCP endpoint (`POST /mcp`) as a human Administrator in
-**Settings → Integrations → MCP server**, inspect read-only and write-approval policy boundaries,
-review the 7-day enabled safety notice, and disable access cleanly without restarting KeepPeek.
+Enable the embedded Streamable HTTP MCP endpoint (`POST /mcp`) as a human Administrator in **Settings → Integrations → MCP server**. Inspect read-only and write-approval policy boundaries, review the 7-day enabled safety notice, and disable access without restarting KeepPeek.
 
 [![Watch: MCP server management demo](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/integrations.desktop.mcp.jpg)](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/integrations.desktop.mcp.mp4)
 
@@ -258,11 +218,7 @@ review the 7-day enabled safety notice, and disable access cleanly without resta
 
 ## Set up KeepPeek with an AI agent and MCP
 
-Set up KeepPeek end to end using Claude, Codex, Cursor, or Gemini over KeepPeek MCP: export the
-bundled `keeppeek-mcp` skill, connect the local `keeppeek mcp` stdio bridge, prompt your agent to
-discover and catalog-match a camera, enter the camera password over the single-use loopback
-`/mcp/secret-entry` handoff (zero passwords in chat), approve the redacted diff, and verify live
-recording. See [MCP server and LLM configuration](https://github.com/xnorpx/keeppeek/wiki/mcp).
+Set up KeepPeek with Claude, Codex, Cursor, or Gemini over KeepPeek MCP. Export the bundled `keeppeek-mcp` skill, connect the local `keeppeek mcp` stdio bridge, and prompt the agent to discover and match a camera. Enter the camera password through the single-use loopback `/mcp/secret-entry` handoff (no passwords in chat), approve the redacted diff, and validate live recording. See [MCP server and LLM configuration](https://github.com/xnorpx/keeppeek/wiki/mcp).
 
 [![Watch: AI agent and MCP setup demo](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/integrations.desktop.agent-mcp-setup.jpg)](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/integrations.desktop.agent-mcp-setup.mp4)
 
@@ -270,8 +226,7 @@ recording. See [MCP server and LLM configuration](https://github.com/xnorpx/keep
 
 ## Inspect appearance, live logs, diagnostics, and bug reports
 
-Switch browser-local appearance themes, filter and pause live logs, download diagnostics, and walk
-through the redacted Administrator **Report a bug** review flow.
+Switch browser-local appearance themes, filter and pause live logs, download diagnostics, and review the redacted Administrator **Report a bug** flow.
 
 [![Watch: logs and bug reporting demo](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/settings.desktop.logs-diagnostics.jpg)](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/settings.desktop.logs-diagnostics.mp4)
 
@@ -279,12 +234,5 @@ through the redacted Administrator **Report a bug** review flow.
 
 ## Media attribution
 
-- **Nine-camera live-wall virtual camera source:** _Big Buck Bunny_, © 2008 Blender Foundation,
-  [licensed under CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
-- **Street, doorway, driveway, and object-detection camera fixtures:** Intel IoT DevKit sample
-  videos from
-  [`intel-iot-devkit/sample-videos`](https://github.com/intel-iot-devkit/sample-videos) (pinned
-  commit `57978890822836f2b4743852f04f62fc511757e4`),
-  [licensed under CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/). See
-  [Open source and licensing](https://github.com/xnorpx/keeppeek/wiki/open-source-and-licensing) for complete fixture hashes and
-  license boundaries.
+- **Nine-camera live-wall virtual camera source:** _Big Buck Bunny_, © 2008 Blender Foundation, [licensed under CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+- **Street, doorway, driveway, and object-detection camera fixtures:** Intel IoT DevKit sample videos from [`intel-iot-devkit/sample-videos`](https://github.com/intel-iot-devkit/sample-videos) (pinned commit `57978890822836f2b4743852f04f62fc511757e4`), [licensed under CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/). See [Open source and licensing](https://github.com/xnorpx/keeppeek/wiki/open-source-and-licensing) for complete fixture hashes and license boundaries.
