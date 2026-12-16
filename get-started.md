@@ -1,6 +1,6 @@
 # Get started
 
-Install KeepPeek on Linux, macOS, or Windows, verify local recording storage, and open a live camera wall. Connect local IP cameras right away, or try five built-in free public demo cameras in 60 seconds with no camera hardware. First-run setup requires **Administrator** access, which trusted local networks grant by default.
+Install KeepPeek on Linux, macOS, or Windows, verify local recording storage, and open a live camera wall. Connect local IP cameras right away, or try four built-in free public demo cameras in 60 seconds with no camera hardware. First-run setup requires **Administrator** access, which trusted local networks grant by default.
 
 > **Pre-1.0.0:** KeepPeek is pre-`1.0.0`, so the API and configuration can introduce breaking changes in minor releases. Review [Release readiness and known limitations](https://github.com/xnorpx/keeppeek/wiki/release-readiness) before deploying.
 
@@ -52,7 +52,7 @@ docker run --rm --name keeppeek -p 8081:8081 \
 
 Use an explicit release tag or digest instead of `latest` for reproducible deployments. Add a restart policy such as `--restart unless-stopped` for unattended operation. If the container cannot write configuration or recordings, verify host mount permissions for UID `65532`. For native Linux hosts without Docker, extract `keeppeek-<version>-linux-<arch>.tar.gz`, verify its `.sha256` file, and run `./keeppeek`.
 
-See the [repository examples](https://github.com/xnorpx/keeppeek/tree/73913f976ddd26131a648a0ead604ef1c4b9b6a6/examples) for Docker Compose (`examples/deploy/docker-compose.yml`, including the `hostnet` profile for Apple HomeKit mDNS and battery push ingest) and hardened `systemd` units (`examples/deploy/systemd/keeppeek.service`).
+See the [repository examples](https://github.com/xnorpx/keeppeek/tree/8b742a161c06b1650f1df69faaeace2567bae94e/examples) for Docker Compose (`examples/deploy/docker-compose.yml`, including the `hostnet` profile for Apple HomeKit mDNS and battery push ingest) and hardened `systemd` units (`examples/deploy/systemd/keeppeek.service`).
 
 ## macOS
 
@@ -118,7 +118,7 @@ This walkthrough verifies first-run storage proof, browser time zone, and the on
 
 ![KeepPeek Add Camera wizard and Free public demo cameras](https://raw.githubusercontent.com/wiki/xnorpx/keeppeek/assets/book/src/images/screens/06-camera-wizard-catalog.png)
 
-Test live WebRTC playback, multi-camera walls, and digital zoom before connecting physical IP cameras. **Add camera** (`/cameras/new`) includes five curated, unauthenticated public H.264 RTSP demo streams:
+Test live WebRTC playback, multi-camera walls, and digital zoom before connecting physical IP cameras. **Add camera** (`/cameras/new`) includes four curated, unauthenticated public H.264 RTSP demo streams:
 
 | Demo camera           | Region       | Transport & recording preset                                                          |
 | --------------------- | ------------ | ------------------------------------------------------------------------------------- |
@@ -126,10 +126,9 @@ Test live WebRTC playback, multi-camera walls, and digital zoom before connectin
 | **UC San Diego**      | USA          | Retina RTSP over TCP, `main`-only (`sub_rtsp_url` unset), `event-only` (`30 s` clips) |
 | **Western Cape**      | South Africa | Retina RTSP over TCP, `main`-only (`sub_rtsp_url` unset), `event-only` (`30 s` clips) |
 | **Vaison-La-Romaine** | France       | Retina RTSP over TCP, `main`-only (`sub_rtsp_url` unset), `event-only` (`30 s` clips) |
-| **Wowza Demo**        | Cloud        | Retina RTSP over TCP, `main`-only (`sub_rtsp_url` unset), `event-only` (`30 s` clips) |
 
 1. Open **Cameras → Add camera** (`/cameras/new`).
-2. Select **Add 5 free demo cameras** in the header bar. Alternatively, scroll to **Free public demo cameras**, toggle individual streams (**Select all** / **Clear**), and select **Add selected (N)**.
+2. Select **Add 4 free demo cameras** in the header bar. Alternatively, scroll to **Free public demo cameras**, toggle individual streams (**Select all** / **Clear**), and select **Add selected (N)**.
 3. KeepPeek saves each camera as `main`-only (`sub_rtsp_url` unset) with `recording_mode = "event-only"`, `event_recording_duration_secs = 30`, and `record_generic_motion_events = false`. Each camera opens one RTSP session. KeepPeek skips already configured IPs and opens `/cameras`. Switch to **Dashboard** (`/`) to watch the live multi-camera WebRTC wall.
 
 > **Public stream caveat:** External internet RTSP feeds can occasionally go offline or throttle clients. Remove demo cameras from `/cameras` once you are ready to onboard your own hardware.
@@ -144,7 +143,7 @@ Watch the 60-second **Free public demo cameras** and manual camera wizard walkth
 
 First startup creates `config.toml` and owner-only companion `secrets.toml` in the installation's default directory. Passing `-c <path>` or `--config <path>` selects a custom `config.toml` and looks for `secrets.toml` beside it. Omitted storage paths still fall back to the OS default KeepPeek directory.
 
-Never commit `secrets.toml` to source control or attach it to logs, screenshots, or support bundles. See [Passwords and secret references](https://github.com/xnorpx/keeppeek/wiki/configuration-reference#passwords-and-secret-references) for `{secret:KEY}` syntax, precedence, and configuration schemas. Explore the [repository examples](https://github.com/xnorpx/keeppeek/tree/73913f976ddd26131a648a0ead604ef1c4b9b6a6/examples) for starter packs (`01-home-starter`, `02-mixed-vendor-fleet`, `03-battery-push-ingest`, and `04-small-business-rbac`).
+Never commit `secrets.toml` to source control or attach it to logs, screenshots, or support bundles. See [Passwords and secret references](https://github.com/xnorpx/keeppeek/wiki/configuration-reference#passwords-and-secret-references) for `{secret:KEY}` syntax, precedence, and configuration schemas. Explore the [repository examples](https://github.com/xnorpx/keeppeek/tree/8b742a161c06b1650f1df69faaeace2567bae94e/examples) for starter packs (`01-home-starter`, `02-mixed-vendor-fleet`, `03-battery-push-ingest`, and `04-small-business-rbac`).
 
 Before relying on the recorder:
 
