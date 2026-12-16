@@ -56,4 +56,4 @@ tls_sha256 = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
 
 For every `[cameras.<id>.tapo]` field (`protocol`, `control_port`, `media_port`, `media_backend`, `child_device_id`, `dual_lens`, `doorbell_listen_udp`, `event_poll_interval_secs`, `ptz_step_ms`, and credential/TLS fields), see [Tapo camera settings](https://github.com/xnorpx/keeppeek/wiki/configuration-reference#tapo-camera-settings).
 
-Also see [Camera controls](https://github.com/xnorpx/keeppeek/wiki/camera-controls), [Native camera events](https://github.com/xnorpx/keeppeek/wiki/native-camera-events), and the mixed-vendor starter config (`examples/configs/02-mixed-vendor-fleet/`) in the [repository examples](https://github.com/xnorpx/keeppeek/tree/97078e11197c1ce5f302ed368bf5571c88931c34/examples).
+Also see [Camera controls](https://github.com/xnorpx/keeppeek/wiki/camera-controls), [Native camera events](https://github.com/xnorpx/keeppeek/wiki/native-camera-events), and the mixed-vendor starter config (`examples/configs/02-mixed-vendor-fleet/`) in the [repository examples](https://github.com/xnorpx/keeppeek/tree/73913f976ddd26131a648a0ead604ef1c4b9b6a6/examples).

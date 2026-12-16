@@ -116,7 +116,7 @@ See [Configuration reference](https://github.com/xnorpx/keeppeek/wiki/configurat
 
 Create a dedicated named credential in **Settings → Access** for each MCP client so audit logs track it separately. Separate credentials also let you rotate or revoke each client independently. Use **User** for camera-scoped read-only monitoring, or **Administrator** for diagnostics, onboarding, hardware tuning, and configuration management. See [Authentication and access control](https://github.com/xnorpx/keeppeek/wiki/authentication).
 
-Ready-to-adapt client templates (`examples/integrations/mcp/claude_desktop_config.json`, `examples/integrations/mcp/cursor-mcp.json`, and `examples/integrations/mcp/README.md`) live in the [repository examples](https://github.com/xnorpx/keeppeek/tree/97078e11197c1ce5f302ed368bf5571c88931c34/examples).
+Ready-to-adapt client templates (`examples/integrations/mcp/claude_desktop_config.json`, `examples/integrations/mcp/cursor-mcp.json`, and `examples/integrations/mcp/README.md`) live in the [repository examples](https://github.com/xnorpx/keeppeek/tree/73913f976ddd26131a648a0ead604ef1c4b9b6a6/examples).
 
 ### Local `stdio` bridge
 
