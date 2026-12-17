@@ -265,7 +265,7 @@ smtp_wake_snapshot = true
 smtp_wake_record_secs = 0
 ```
 
-Restart KeepPeek after editing `config.toml` and `secrets.toml`. A complete starter pack (`examples/configs/03-battery-push-ingest/`) lives in the [repository examples](https://github.com/xnorpx/keeppeek/tree/c4f53496ccd96cdf5d232c9f29faba3dc7025691/examples).
+Restart KeepPeek after editing `config.toml` and `secrets.toml`. A complete starter pack (`examples/configs/03-battery-push-ingest/`) lives in the [repository examples](https://github.com/xnorpx/keeppeek/tree/386572476a21f5840b163d8ab4fa17084744b59b/examples).
 
 ### 3. Configure the Reolink app
 
