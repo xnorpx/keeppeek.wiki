@@ -28,6 +28,7 @@
 
 - [Native camera events](https://github.com/xnorpx/keeppeek/wiki/native-camera-events)
 - [External analysis](https://github.com/xnorpx/keeppeek/wiki/external-analysis)
+- [CodeProject.AI and Blue Onyx adapter](https://github.com/xnorpx/keeppeek/wiki/cpai-blue-onyx-adapter)
 - [Notifications and integrations](https://github.com/xnorpx/keeppeek/wiki/notifications-and-integrations)
 - [Home Assistant card](https://github.com/xnorpx/keeppeek/wiki/home-assistant)
 - [Apple HomeKit camera export](https://github.com/xnorpx/keeppeek/wiki/homekit)

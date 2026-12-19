@@ -1,6 +1,6 @@
 # KeepPeek documentation
 
-Edit the [repository Markdown](https://github.com/xnorpx/keeppeek/tree/427541acb56d6e3ea857667eb42fcf944e847c14/book/src), not this generated Wiki.
+Edit the [repository Markdown](https://github.com/xnorpx/keeppeek/tree/806a6283098bb74cb677d8c2c2235cd5bca14aa9/book/src), not this generated Wiki.
 
 - [KeepPeek](https://github.com/xnorpx/keeppeek/wiki/introduction)
 - [Feature guide and navigation](https://github.com/xnorpx/keeppeek/wiki/feature-guide)
@@ -30,6 +30,7 @@ Edit the [repository Markdown](https://github.com/xnorpx/keeppeek/tree/427541acb
 
 - [Native camera events](https://github.com/xnorpx/keeppeek/wiki/native-camera-events)
 - [External analysis](https://github.com/xnorpx/keeppeek/wiki/external-analysis)
+- [CodeProject.AI and Blue Onyx adapter](https://github.com/xnorpx/keeppeek/wiki/cpai-blue-onyx-adapter)
 - [Notifications and integrations](https://github.com/xnorpx/keeppeek/wiki/notifications-and-integrations)
 - [Home Assistant card](https://github.com/xnorpx/keeppeek/wiki/home-assistant)
 - [Apple HomeKit camera export](https://github.com/xnorpx/keeppeek/wiki/homekit)
