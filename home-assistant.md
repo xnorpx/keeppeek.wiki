@@ -96,7 +96,7 @@ In the visual editor, enter the endpoint and key, then select **Load sources** t
 | `show_name`           | `true`            | Renders camera names below video.                                                                             |
 | `view`                | `live`            | Supports `live` only.                                                                                         |
 
-The editor preserves source titles, quality choices, and unrelated Home Assistant layout metadata (such as `grid_options`). Ready-to-adapt Lovelace card and MQTT 5 automation examples (`examples/integrations/home-assistant/lovelace-card.yaml` and `examples/integrations/home-assistant/mqtt-porch-light-automation.yaml`) live in the [repository examples](https://github.com/xnorpx/keeppeek/tree/aa000bb66c83434a0d66953f638543b14735013d/examples).
+The editor preserves source titles, quality choices, and unrelated Home Assistant layout metadata (such as `grid_options`). Ready-to-adapt Lovelace card and MQTT 5 automation examples (`examples/integrations/home-assistant/lovelace-card.yaml` and `examples/integrations/home-assistant/mqtt-porch-light-automation.yaml`) live in the [repository examples](https://github.com/xnorpx/keeppeek/tree/24d216a4517f22e6e4d47c4959210c8aaf8abeed/examples).
 
 ## Video walkthrough
 

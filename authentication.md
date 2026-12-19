@@ -175,7 +175,7 @@ trusted_proxies = ["127.0.0.1/32"]
 require_secure_remote = true
 ```
 
-See the [repository examples](https://github.com/xnorpx/keeppeek/tree/aa000bb66c83434a0d66953f638543b14735013d/examples) for reverse-proxy configs (`examples/deploy/reverse-proxy/Caddyfile`, `nginx.conf`, `traefik.yml`) and a hardened RBAC starter (`examples/configs/04-small-business-rbac/`).
+See the [repository examples](https://github.com/xnorpx/keeppeek/tree/24d216a4517f22e6e4d47c4959210c8aaf8abeed/examples) for reverse-proxy configs (`examples/deploy/reverse-proxy/Caddyfile`, `nginx.conf`, `traefik.yml`) and a hardened RBAC starter (`examples/configs/04-small-business-rbac/`).
 
 ## Troubleshooting
 
