@@ -40,7 +40,7 @@ Inference frameworks, models, accelerators, and licenses change faster than a re
 ![A crow assembling KeepPeek from reusable open protocol and software components.](https://raw.githubusercontent.com/wiki/xnorpx/keeppeek/assets/book/src/images/users/open-source-enthusiast.svg)
 
 - **Workflow:** Deploy KeepPeek alongside existing self-hosted software and inspect the wire contract and generated bindings. Attach or swap independent detectors, transcoders, forwarders, or viewers.
-- **Product implication:** The [licensing model](https://github.com/xnorpx/keeppeek/wiki/open-source-and-licensing#licensing-model) (AGPL server, MIT API) protects server improvements while letting external clients and services pick their own licenses and business models.
+- **Product implication:** The [licensing model](https://github.com/xnorpx/keeppeek/wiki/open-source-and-licensing#licensing-model) (AGPL server, MIT API and skills) protects server improvements while letting external clients, plugins, and services pick their own licenses.
 
 ### Home Automation Enthusiast
 
@@ -115,7 +115,7 @@ KeepPeek does not bundle object detection, face recognition, license-plate recog
 - **Camera-native analytics:** Device alarms stored alongside media.
 - **External analytics:** A separate service subscribes over WebRTC and publishes normalized events.
 
-The repository's [Python object-detection example](https://github.com/xnorpx/keeppeek/tree/00c223c1e40b8f83c0b20258ef2992c488f5dbfb/examples/object_detection_service) demonstrates the external path with `aiortc` and a host-installed FFmpeg binary as a CI reference, not a supported detector product.
+The repository's [Python object-detection example](https://github.com/xnorpx/keeppeek/tree/aa000bb66c83434a0d66953f638543b14735013d/examples/object_detection_service) demonstrates the external path with `aiortc` and a host-installed FFmpeg binary as a CI reference, not a supported detector product.
 
 KeepPeek forwards **encoded streams rather than per-frame inference JPEGs**:
 

@@ -55,6 +55,8 @@ Release artifacts and container images also ship both `SKILL.md` files directly:
 
 Copy the exported skill folder into your assistant's skills directory, or point the assistant at the exported `SKILL.md` file.
 
+Both canonical skills live in [`.agents/skills/`](https://github.com/xnorpx/keeppeek/tree/aa000bb66c83434a0d66953f638543b14735013d/.agents/skills) under the MIT License (`LICENSE` in each skill directory). For multi-client installs (Antigravity, Claude Code, Codex, Cursor, VS Code, and Gemini CLI), use [`xnorpx/keeppeek-agent-plugin`](https://github.com/xnorpx/keeppeek-agent-plugin). That repository syncs both skills from `xnorpx/keeppeek` daily.
+
 ## Enable and configure `[mcp]`
 
 All MCP server settings live in `config.toml` under `[mcp]`. Every flag that opens network access, writes config, writes camera hardware settings, captures snapshots, or captures raw traffic defaults to `false`.
@@ -116,7 +118,7 @@ See [Configuration reference](https://github.com/xnorpx/keeppeek/wiki/configurat
 
 Create a dedicated named credential in **Settings → Access** for each MCP client so audit logs track it separately. Separate credentials also let you rotate or revoke each client independently. Use **User** for camera-scoped read-only monitoring, or **Administrator** for diagnostics, onboarding, hardware tuning, and configuration management. See [Authentication and access control](https://github.com/xnorpx/keeppeek/wiki/authentication).
 
-Ready-to-adapt client templates (`examples/integrations/mcp/claude_desktop_config.json`, `examples/integrations/mcp/cursor-mcp.json`, and `examples/integrations/mcp/README.md`) live in the [repository examples](https://github.com/xnorpx/keeppeek/tree/00c223c1e40b8f83c0b20258ef2992c488f5dbfb/examples).
+Ready-to-adapt client templates (`examples/integrations/mcp/claude_desktop_config.json`, `examples/integrations/mcp/cursor-mcp.json`, and `examples/integrations/mcp/README.md`) live in the [repository examples](https://github.com/xnorpx/keeppeek/tree/aa000bb66c83434a0d66953f638543b14735013d/examples).
 
 ### Local `stdio` bridge
 
