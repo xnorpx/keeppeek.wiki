@@ -111,9 +111,14 @@ New-NetFirewallRule -DisplayName "KeepPeek Argus BCUDP (UDP)" `
   -RemoteAddress 192.168.6.0/24 -Profile Private -Action Allow -Enabled True
 
 # Optional: if accessing the KeepPeek Web UI from another device on the LAN (not only 127.0.0.1),
-# add one Program: Any TCP rule for your configured HTTP port (default 8081) scoped to your LAN CIDR:
+# add Program: Any rules for TCP 8081 (HTTP) and inbound UDP (ephemeral ports bound by live
+# WebRTC sessions) scoped to your viewing LAN CIDR(s):
 # New-NetFirewallRule -DisplayName "KeepPeek Web UI (TCP)" `
 #   -Direction Inbound -Protocol TCP -LocalPort 8081 `
+#   -RemoteAddress 192.168.137.0/24 -Profile Private -Action Allow -Enabled True
+#
+# New-NetFirewallRule -DisplayName "KeepPeek WebRTC Media (UDP)" `
+#   -Direction Inbound -Protocol UDP `
 #   -RemoteAddress 192.168.137.0/24 -Profile Private -Action Allow -Enabled True
 ```
 
@@ -133,7 +138,7 @@ New-NetFirewallRule -DisplayName "KeepPeek Inbound (Battery Push & BCUDP)" `
   -Direction Inbound -Program $exe -Action Allow -Profile Any -Enabled True
 ```
 
-> **Port-scoped TCP rules:** Even with port-scoped TCP rules (`2121`, `2122–2150`, `2525`), delete any auto-created `Inbound` `Block` rules on `keeppeek.exe`. You must also allow inbound UDP from your camera subnet whenever `transport = "udp"` (BCUDP) is active, because BCUDP replies use OS-assigned ephemeral UDP ports.
+> **Port-scoped TCP rules:** Even with port-scoped TCP rules (`2121`, `2122–2150`, `2525`, `8081`), delete any auto-created `Inbound` `Block` rules on `keeppeek.exe`. Allow inbound UDP from your camera subnet when `transport = "udp"` (BCUDP) is active for ephemeral reply ports. Also allow inbound UDP from your viewing LAN CIDR(s) because live WebRTC sessions bind ephemeral UDP ports.
 
 ### Linux (`ufw`, `firewalld`, and Docker)
 
@@ -265,7 +270,7 @@ smtp_wake_snapshot = true
 smtp_wake_record_secs = 0
 ```
 
-Restart KeepPeek after editing `config.toml` and `secrets.toml`. A complete starter pack (`examples/configs/03-battery-push-ingest/`) lives in the [repository examples](https://github.com/xnorpx/keeppeek/tree/f2364ba7eaaee4c0cfaa5e4a2ceb54e3f4ff14ee/examples).
+Restart KeepPeek after editing `config.toml` and `secrets.toml`. A complete starter pack (`examples/configs/03-battery-push-ingest/`) lives in the [repository examples](https://github.com/xnorpx/keeppeek/tree/427541acb56d6e3ea857667eb42fcf944e847c14/examples).
 
 ### 3. Configure the Reolink app
 
@@ -287,6 +292,8 @@ In the Reolink mobile or desktop app for your battery camera:
   - **Sender / Recipient:** Enter any valid local address such as `argus@keeppeek.local`. KeepPeek ingests the alert locally and never relays outbound mail.
   - **Attachment:** Choose Pictures (for instant thumbnails without waking the camera) or Text only.
   - **Email Test:** KeepPeek acknowledges Reolink's `"Test Email"` probe (`250 OK`) without logging a false motion alarm.
+
+After moving KeepPeek to a new host IP, check **FTP Server** and **SMTP Server** in the Reolink app. Update both target addresses to the new KeepPeek LAN IP.
 
 ## Notes on waking sleeping cameras
 

@@ -52,7 +52,7 @@ docker run --rm --name keeppeek -p 8081:8081 \
 
 Use an explicit release tag or digest instead of `latest` for reproducible deployments. Add a restart policy such as `--restart unless-stopped` for unattended operation. If the container cannot write configuration or recordings, verify host mount permissions for UID `65532`. For native Linux hosts without Docker, extract `keeppeek-<version>-linux-<arch>.tar.gz`, verify its `.sha256` file, and run `./keeppeek`.
 
-See the [repository examples](https://github.com/xnorpx/keeppeek/tree/f2364ba7eaaee4c0cfaa5e4a2ceb54e3f4ff14ee/examples) for Docker Compose (`examples/deploy/docker-compose.yml`, including the `hostnet` profile for Apple HomeKit mDNS and battery push ingest) and hardened `systemd` units (`examples/deploy/systemd/keeppeek.service`).
+See the [repository examples](https://github.com/xnorpx/keeppeek/tree/427541acb56d6e3ea857667eb42fcf944e847c14/examples) for Docker Compose (`examples/deploy/docker-compose.yml`, including the `hostnet` profile for Apple HomeKit mDNS and battery push ingest) and hardened `systemd` units (`examples/deploy/systemd/keeppeek.service`).
 
 ## macOS
 
@@ -87,7 +87,9 @@ sc.exe query KeepPeekService
 sc.exe qc KeepPeekService
 ```
 
-`KeepPeekService` reads configuration from its service account profile, which may differ from your interactive `%APPDATA%`. Verify the service identity and active data paths before migrating between standalone and service runs. See [Upgrades and migrations](https://github.com/xnorpx/keeppeek/wiki/upgrades-and-migrations#windows) and the [Windows service guide](https://github.com/xnorpx/keeppeek/wiki/Engineering-windows-service) for lifecycle and logging details.
+`KeepPeekService` runs under `LocalSystem` by default and reads configuration from `C:\Windows\System32\config\systemprofile\AppData\Roaming\keeppeek\`. That path differs from your interactive `%APPDATA%\keeppeek\`. Verify the service identity and active data paths before migrating between standalone and service runs.
+
+To open KeepPeek from another LAN device, browse to `http://<LAN-IP>:8081` or `http://<hostname>.local:8081` (when your LAN resolves OS mDNS). Other custom hostnames require `[direct_card].allowed_origins`. First configure [Windows Defender Firewall](https://github.com/xnorpx/keeppeek/wiki/battery-cameras-and-push-ingest#windows-defender-firewall-including-supervised-upgrades-and-routed-vlans). Set the LAN interface to the `Private` profile with `NotifyOnListen False`. Add `Program: Any` inbound TCP `8081` and UDP rules for LAN WebRTC media and supervised upgrades. See [Upgrades and migrations](https://github.com/xnorpx/keeppeek/wiki/upgrades-and-migrations#windows) and the [Windows service guide](https://github.com/xnorpx/keeppeek/wiki/Engineering-windows-service) for lifecycle and logging details.
 
 ## Foreground terminal dashboard (TUI)
 
@@ -143,7 +145,7 @@ Watch the 60-second **Free public demo cameras** and manual camera wizard walkth
 
 First startup creates `config.toml` and owner-only companion `secrets.toml` in the installation's default directory. Passing `-c <path>` or `--config <path>` selects a custom `config.toml` and looks for `secrets.toml` beside it. Omitted storage paths still fall back to the OS default KeepPeek directory.
 
-Never commit `secrets.toml` to source control or attach it to logs, screenshots, or support bundles. See [Passwords and secret references](https://github.com/xnorpx/keeppeek/wiki/configuration-reference#passwords-and-secret-references) for `{secret:KEY}` syntax, precedence, and configuration schemas. Explore the [repository examples](https://github.com/xnorpx/keeppeek/tree/f2364ba7eaaee4c0cfaa5e4a2ceb54e3f4ff14ee/examples) for starter packs (`01-home-starter`, `02-mixed-vendor-fleet`, `03-battery-push-ingest`, and `04-small-business-rbac`).
+Never commit `secrets.toml` to source control or attach it to logs, screenshots, or support bundles. See [Passwords and secret references](https://github.com/xnorpx/keeppeek/wiki/configuration-reference#passwords-and-secret-references) for `{secret:KEY}` syntax, precedence, and configuration schemas. Explore the [repository examples](https://github.com/xnorpx/keeppeek/tree/427541acb56d6e3ea857667eb42fcf944e847c14/examples) for starter packs (`01-home-starter`, `02-mixed-vendor-fleet`, `03-battery-push-ingest`, and `04-small-business-rbac`).
 
 Before relying on the recorder:
 
