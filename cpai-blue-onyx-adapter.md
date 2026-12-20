@@ -22,7 +22,7 @@ When the detector host falls behind the camera frame rate, the adapter drops the
 
 ## 1. Install dependencies and generate bindings
 
-Run these commands from [`examples/object_detection_service`](https://github.com/xnorpx/keeppeek/tree/383f69e46b0b5540a415afd1a4c04f36981f8647/examples/object_detection_service). The adapter uses `requirements-conformance.txt` and does not need Ultralytics or PyTorch. Add `--break-system-packages` on externally managed Homebrew or Debian Python interpreters.
+Run these commands from [`examples/object_detection_service`](https://github.com/xnorpx/keeppeek/tree/9a147e6d5879e15c0a0c8d7d717df2fdfa70e6bd/examples/object_detection_service). The adapter uses `requirements-conformance.txt` and does not need Ultralytics or PyTorch. Add `--break-system-packages` on externally managed Homebrew or Debian Python interpreters.
 
 macOS or Linux:
 

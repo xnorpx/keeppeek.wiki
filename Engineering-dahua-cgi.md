@@ -2,7 +2,7 @@
 
 ## Status and scope
 
-KeepPeek provides a [plain-Rust Dahua HTTP CGI crate](https://github.com/xnorpx/keeppeek/blob/383f69e46b0b5540a415afd1a4c04f36981f8647/crates/dahua/README.md),
+KeepPeek provides a [plain-Rust Dahua HTTP CGI crate](https://github.com/xnorpx/keeppeek/blob/9a147e6d5879e15c0a0c8d7d717df2fdfa70e6bd/crates/dahua/README.md),
 a continuous camera event worker, read-only capability discovery, PTZ and motion
 controls, capability-gated two-way audio talkback, and MCP snapshot and
 device-settings support. Request construction, Digest and opt-in Basic
