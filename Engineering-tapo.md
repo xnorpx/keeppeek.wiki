@@ -3,7 +3,7 @@
 ## Status and scope
 
 KeepPeek provides first-class local support for TP-Link Tapo cameras, hubs, and
-doorbells through a [plain-Rust Tapo crate](https://github.com/xnorpx/keeppeek/blob/ba72a63772abf2d076b29dc48961c8941ef27b45/crates/tapo/src/lib.rs)
+doorbells through a [plain-Rust Tapo crate](https://github.com/xnorpx/keeppeek/blob/9416bea49a66081f16695ebfe7e13c6272f81688/crates/tapo/src/lib.rs)
 (`crates/tapo`), configuration and read-only enrichment under
 `[cameras.<id>.tapo]`, ONVIF PTZ/PullPoint alignment, and Retina RTSP support
 for Tapo's mixed-case SDP quirk (`s=Session streamed by "TP-Link RTSP Server"`
