@@ -115,7 +115,7 @@ KeepPeek does not bundle object detection, face recognition, license-plate recog
 - **Camera-native analytics:** Device alarms stored alongside media.
 - **External analytics:** A separate service subscribes over WebRTC and publishes normalized events.
 
-The repository's [Python object-detection example](https://github.com/xnorpx/keeppeek/tree/7dc8b3b76b5fd5fee03b3c8e4fa9b8ab666e7f90/examples/object_detection_service) demonstrates the external path with `aiortc` and a host-installed FFmpeg binary as a CI reference, not a supported detector product.
+The repository's [Python object-detection example](https://github.com/xnorpx/keeppeek/tree/4f95aceb11d848a4230420618c4c7e3c9c19ac79/examples/object_detection_service) demonstrates the external path with `aiortc` and a host-installed FFmpeg binary as a CI reference, not a supported detector product.
 
 KeepPeek forwards **encoded streams rather than per-frame inference JPEGs**:
 
