@@ -123,7 +123,7 @@ logical notification outcomes, pending work, delivery attempts, retries, success
 
 ## Control API
 
-`NotificationRuleCommand` in [`api/webrtc.proto`](https://github.com/xnorpx/keeppeek/blob/4f95aceb11d848a4230420618c4c7e3c9c19ac79/api/webrtc.proto) provides:
+`NotificationRuleCommand` in [`api/webrtc.proto`](https://github.com/xnorpx/keeppeek/blob/ba72a63772abf2d076b29dc48961c8941ef27b45/api/webrtc.proto) provides:
 
 - list, save draft, activate, delete, and test rule operations;
 - inbox and grouped history queries;
