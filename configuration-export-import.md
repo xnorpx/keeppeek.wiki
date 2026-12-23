@@ -67,7 +67,7 @@ keeppeek config --server http://localhost:8081 apply keeppeek-config.zip --confi
 | Apply confirmation              | Requires `--confirm`. Returns `RESTORE_STATE_AWAITING_RESTART` on success without restarting. Restart through your service manager or **Restart to apply**. |
 | Exit codes                      | `0` success, `1` output failure, `2` invalid CLI usage, `3` server 4xx rejection, `4` transport, protocol, or 5xx error.                                    |
 
-For a POSIX shell backup wrapper (`examples/integrations/backup/export-config.sh`), see the [repository examples](https://github.com/xnorpx/keeppeek/tree/9416bea49a66081f16695ebfe7e13c6272f81688/examples).
+For a POSIX shell backup wrapper (`examples/integrations/backup/export-config.sh`), see the [repository examples](https://github.com/xnorpx/keeppeek/tree/5435cc052e82893b25565cccf70e933ef8ca1e93/examples).
 
 ## Use HTTP directly
 
