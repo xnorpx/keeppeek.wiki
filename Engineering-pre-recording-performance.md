@@ -11,7 +11,7 @@ The final controlled 90-run aggregate meets the 5% admission budget in all 16 wo
 | Disabled history                 | Zero constructed history instances and retained bytes                                                                             |
 | Actual writer                    | All 8 workloads pass; every source has finalized media/catalog fragments, zero recorded health failures, zero pending queue bytes |
 
-Disabled distributions are not claimed identical: five single-camera workloads improve. The final executable is `ec67771afe5532c5f4abe027b0a50b420c416fcad9c29dd33d6532a30af6330b`, equivalent to implementation commit `8a6525394ce3261ad54ea5a63b2cdcf179f6b9a3`. All 1,802 production/build/harness source-file hashes were captured before compilation and matched when rechecked immediately after timings. Later changes comprise the CI prerequisites in commit `2e9dd84` and canonical regeneration of `ui/src/lib/proto/webrtc_pb.ts`, which updates only the generator-version comment from `protoc-gen-es v2.14.1` to `v2.15.0`, plus CRLF-to-LF normalization of `api/webrtc.md` with identical text. Generated binding code, schemas, Rust runtime, and benchmark logic are unchanged. The original measurement hashes remain intact; the manifest records both new file hashes as narrow post-measurement exceptions. The other 1,800 captured source-file hashes still match. The [full build manifest](https://github.com/xnorpx/keeppeek/blob/b258beffc66464ce6c37c37e736d8eea518a8b85/docs/verification/event-preroll/optimization-5/build.json) maps this equivalent build to the source.
+Disabled distributions are not claimed identical: five single-camera workloads improve. The final executable is `ec67771afe5532c5f4abe027b0a50b420c416fcad9c29dd33d6532a30af6330b`, equivalent to implementation commit `8a6525394ce3261ad54ea5a63b2cdcf179f6b9a3`. All 1,802 production/build/harness source-file hashes were captured before compilation and matched when rechecked immediately after timings. Later changes comprise the CI prerequisites in commit `2e9dd84` and canonical regeneration of `ui/src/lib/proto/webrtc_pb.ts`, which updates only the generator-version comment from `protoc-gen-es v2.14.1` to `v2.15.0`, plus CRLF-to-LF normalization of `api/webrtc.md` with identical text. Generated binding code, schemas, Rust runtime, and benchmark logic are unchanged. The original measurement hashes remain intact; the manifest records both new file hashes as narrow post-measurement exceptions. The other 1,800 captured source-file hashes still match. The [full build manifest](https://github.com/xnorpx/keeppeek/blob/2058a4ae0d898b63d620d175f5e2ba757e260d0f/docs/verification/event-preroll/optimization-5/build.json) maps this equivalent build to the source.
 
 | Fixture              | Cameras | Disabled median/p95 change | Enabled median/p95 change |
 | -------------------- | ------: | -------------------------: | ------------------------: |
@@ -32,7 +32,7 @@ Disabled distributions are not claimed identical: five single-camera workloads i
 | 2160p-h265-gop10.mp4 |       1 |             -50.0% / +0.0% |           -50.0% / -50.0% |
 | 2160p-h265-gop10.mp4 |     127 |              +0.0% / +0.0% |            -33.3% / +0.0% |
 
-The predeclared enabled pair 1 misses for 4K H.265/GOP10 with 127 cameras: its median of run p95s is 0.45 us versus 0.40 us (+12.5%). Pairs 2 and 3 pass all 16 workloads. The reported aggregate includes every one of the 90 measured runs, including that pair; no run or block was removed. [Disabled blocks and A/A controls](https://github.com/xnorpx/keeppeek/blob/b258beffc66464ce6c37c37e736d8eea518a8b85/docs/verification/event-preroll/optimization-5/affinity/summary.json) and [enabled blocks, aggregate, and spread](https://github.com/xnorpx/keeppeek/blob/b258beffc66464ce6c37c37e736d8eea518a8b85/docs/verification/event-preroll/optimization-5/affinity/enabled-summary.json) link the complete evidence.
+The predeclared enabled pair 1 misses for 4K H.265/GOP10 with 127 cameras: its median of run p95s is 0.45 us versus 0.40 us (+12.5%). Pairs 2 and 3 pass all 16 workloads. The reported aggregate includes every one of the 90 measured runs, including that pair; no run or block was removed. [Disabled blocks and A/A controls](https://github.com/xnorpx/keeppeek/blob/2058a4ae0d898b63d620d175f5e2ba757e260d0f/docs/verification/event-preroll/optimization-5/affinity/summary.json) and [enabled blocks, aggregate, and spread](https://github.com/xnorpx/keeppeek/blob/2058a4ae0d898b63d620d175f5e2ba757e260d0f/docs/verification/event-preroll/optimization-5/affinity/enabled-summary.json) link the complete evidence.
 
 ## Actual writer
 
@@ -49,7 +49,7 @@ The final sink uses normal full processor affinity, preserving producer/writer c
 | 2160p-h265-gop1.mp4  |     127 |                 95.57/116.58 |          3.811/3.893 |        346.4 |
 | 2160p-h265-gop10.mp4 |       1 |                    8.00/9.54 |          0.021/0.024 |        738.9 |
 
-Both 127-camera workloads flush the submitted 6-second live-media span in less than 4.65 seconds in every measured run. Bounded producer waits are included in the [raw sink results](https://github.com/xnorpx/keeppeek/blob/b258beffc66464ce6c37c37e736d8eea518a8b85/docs/verification/event-preroll/optimization-5/sink.json); [sink summaries](https://github.com/xnorpx/keeppeek/blob/b258beffc66464ce6c37c37e736d8eea518a8b85/docs/verification/event-preroll/optimization-5/sink-summary.json) include ranges. This demonstrates the tested burst workload keeping up, not arbitrary camera or disk throughput.
+Both 127-camera workloads flush the submitted 6-second live-media span in less than 4.65 seconds in every measured run. Bounded producer waits are included in the [raw sink results](https://github.com/xnorpx/keeppeek/blob/2058a4ae0d898b63d620d175f5e2ba757e260d0f/docs/verification/event-preroll/optimization-5/sink.json); [sink summaries](https://github.com/xnorpx/keeppeek/blob/2058a4ae0d898b63d620d175f5e2ba757e260d0f/docs/verification/event-preroll/optimization-5/sink-summary.json) include ranges. This demonstrates the tested burst workload keeping up, not arbitrary camera or disk throughput.
 
 The largest retained encoded history across final enabled blocks was 268,435,420 bytes against the 268,435,456-byte global cap; the largest stream was 16,752,406 bytes against 67,108,864. No pending input remained after any measured run.
 
@@ -148,14 +148,14 @@ The current qualification host has an AMD Ryzen 5 5600G (6 cores, 12 logical
 processors), 16,473,337,856 bytes of physical memory, and Windows 11 Pro x86-64 (10.0.26200, build 26200). Rust is 1.98.1
 (48a229cea, 2026-09-01), and Cargo is 1.98.1 (797e8a9bc, 2026-08-05). The build
 and fixture cache is on E: ReFS. Actual sink qualification uses an explicitly
-selected C: NTFS directory. Exact OS/toolchain versions, fixture hashes, filesystem details, raw results, and build identities are retained under [verification/event-preroll](https://github.com/xnorpx/keeppeek/blob/b258beffc66464ce6c37c37e736d8eea518a8b85/docs/verification/event-preroll/host.json).
+selected C: NTFS directory. Exact OS/toolchain versions, fixture hashes, filesystem details, raw results, and build identities are retained under [verification/event-preroll](https://github.com/xnorpx/keeppeek/blob/2058a4ae0d898b63d620d175f5e2ba757e260d0f/docs/verification/event-preroll/host.json).
 
 ## Initial measured result
 
-The [baseline](https://github.com/xnorpx/keeppeek/blob/b258beffc66464ce6c37c37e736d8eea518a8b85/docs/verification/event-preroll/baseline.json) and
-[initial candidate raw runs](https://github.com/xnorpx/keeppeek/blob/b258beffc66464ce6c37c37e736d8eea518a8b85/docs/verification/event-preroll/before-optimization/enabled.json)
+The [baseline](https://github.com/xnorpx/keeppeek/blob/2058a4ae0d898b63d620d175f5e2ba757e260d0f/docs/verification/event-preroll/baseline.json) and
+[initial candidate raw runs](https://github.com/xnorpx/keeppeek/blob/2058a4ae0d898b63d620d175f5e2ba757e260d0f/docs/verification/event-preroll/before-optimization/enabled.json)
 use matching fixture hashes and 30 runs per workload after three warmups.
-[Full comparisons](https://github.com/xnorpx/keeppeek/blob/b258beffc66464ce6c37c37e736d8eea518a8b85/docs/verification/event-preroll/before-optimization/comparison.json)
+[Full comparisons](https://github.com/xnorpx/keeppeek/blob/2058a4ae0d898b63d620d175f5e2ba757e260d0f/docs/verification/event-preroll/before-optimization/comparison.json)
 include deterministic bootstrap intervals and minimum, quartiles, and maximum.
 
 Disabled mode passed all 16 workloads: median and p95 changes were 0%, both
@@ -195,10 +195,10 @@ a finalized MP4 and committed catalog fragments. The validator now derives the
 key through `RecordingStreamIdentity`; no sink throughput result is claimed from
 that failed warmup.
 
-[Host metadata](https://github.com/xnorpx/keeppeek/blob/b258beffc66464ce6c37c37e736d8eea518a8b85/docs/verification/event-preroll/host.json),
-[fixture commands and hashes](https://github.com/xnorpx/keeppeek/blob/b258beffc66464ce6c37c37e736d8eea518a8b85/docs/verification/event-preroll/fixtures.json),
-[baseline build hashes](https://github.com/xnorpx/keeppeek/blob/b258beffc66464ce6c37c37e736d8eea518a8b85/docs/verification/event-preroll/baseline-build.json), and
-[initial candidate build hashes](https://github.com/xnorpx/keeppeek/blob/b258beffc66464ce6c37c37e736d8eea518a8b85/docs/verification/event-preroll/before-optimization/build.json)
+[Host metadata](https://github.com/xnorpx/keeppeek/blob/2058a4ae0d898b63d620d175f5e2ba757e260d0f/docs/verification/event-preroll/host.json),
+[fixture commands and hashes](https://github.com/xnorpx/keeppeek/blob/2058a4ae0d898b63d620d175f5e2ba757e260d0f/docs/verification/event-preroll/fixtures.json),
+[baseline build hashes](https://github.com/xnorpx/keeppeek/blob/2058a4ae0d898b63d620d175f5e2ba757e260d0f/docs/verification/event-preroll/baseline-build.json), and
+[initial candidate build hashes](https://github.com/xnorpx/keeppeek/blob/2058a4ae0d898b63d620d175f5e2ba757e260d0f/docs/verification/event-preroll/before-optimization/build.json)
 preserve the measured setup. No binaries or media are checked in.
 
 ## First admission optimization
@@ -208,7 +208,7 @@ improved every enabled median. The 127-camera median fell from 0.3 to 0.2 us,
 and the one-camera median fell to 0.1 us. One-camera p95 fell to 0.2 us.
 However, every 127-camera p95 remained 0.5 us against the 0.4 us baseline (+25%),
 so the candidate still fails the unchanged 5% gate. Disabled mode remained
-unchanged in all 16 workloads. [Raw runs and comparisons](https://github.com/xnorpx/keeppeek/blob/b258beffc66464ce6c37c37e736d8eea518a8b85/docs/verification/event-preroll/optimization-1/comparison.json)
+unchanged in all 16 workloads. [Raw runs and comparisons](https://github.com/xnorpx/keeppeek/blob/2058a4ae0d898b63d620d175f5e2ba757e260d0f/docs/verification/event-preroll/optimization-1/comparison.json)
 are preserved with the candidate build identity.
 
 The corrected actual-writer harness then detected a writer/queue failure during

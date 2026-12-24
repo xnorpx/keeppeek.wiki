@@ -52,7 +52,7 @@ docker run --rm --name keeppeek -p 8081:8081 \
 
 Use an explicit release tag or digest instead of `latest` for reproducible deployments. Add a restart policy such as `--restart unless-stopped` for unattended operation. If the container cannot write configuration or recordings, verify host mount permissions for UID `65532`. For native Linux hosts without Docker, extract `keeppeek-<version>-linux-<arch>.tar.gz`, verify its `.sha256` file, and run `./keeppeek`.
 
-See the [repository examples](https://github.com/xnorpx/keeppeek/tree/b258beffc66464ce6c37c37e736d8eea518a8b85/examples) for Docker Compose (`examples/deploy/docker-compose.yml`, including the `hostnet` profile for Apple HomeKit mDNS and battery push ingest) and hardened `systemd` units (`examples/deploy/systemd/keeppeek.service`).
+See the [repository examples](https://github.com/xnorpx/keeppeek/tree/2058a4ae0d898b63d620d175f5e2ba757e260d0f/examples) for Docker Compose (`examples/deploy/docker-compose.yml`, including the `hostnet` profile for Apple HomeKit mDNS and battery push ingest) and hardened `systemd` units (`examples/deploy/systemd/keeppeek.service`).
 
 ## macOS
 
@@ -139,11 +139,27 @@ Watch the 60-second **Free public demo cameras** and manual camera wizard walkth
 
 [Watch narrated video (MP4)](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/cameras.desktop.public-demo-wizard.mp4) · [English captions (VTT)](https://keeppeekdemos.blob.core.windows.net/demo-videos/demos/assets/cameras.desktop.public-demo-wizard.vtt)
 
+## Run the local five-camera Docker sandbox
+
+Test mixed camera protocols, native `person` and `vehicle` events, and optional AI inference locally with zero camera hardware. The prebuilt `ghcr.io/xnorpx/keeppeek-fake-cameras` container emulates Dahua CGI, Hikvision ISAPI, Reolink Baichuan (`reo-proto`), Generic RTSP/ONVIF, and TP-Link Tapo cameras using pinned Intel CC-BY-4.0 H.264 clips.
+
+1. Change to `examples/fake-cameras` and start the Docker Compose stack:
+
+```sh
+cd examples/fake-cameras
+docker compose up
+```
+
+2. Open `http://localhost:8081` to view all five live streams and native events.
+3. Add a KeepPeek+ GPU profile (for example `--profile keeppeek-plus-nvidia`) or `--profile python-detector` to test external object detection end to end.
+
+See [`examples/fake-cameras/README.md`](https://github.com/xnorpx/keeppeek/blob/2058a4ae0d898b63d620d175f5e2ba757e260d0f/examples/fake-cameras/README.md) for credentials, ports, GPU profiles, and single-process `--protocol fleet` mode.
+
 ## Configuration, secrets, and recovery backup
 
 First startup creates `config.toml` and owner-only companion `secrets.toml` in the installation's default directory. Passing `-c <path>` or `--config <path>` selects a custom `config.toml` and looks for `secrets.toml` beside it. Omitted storage paths still fall back to the OS default KeepPeek directory.
 
-Never commit `secrets.toml` to source control or attach it to logs, screenshots, or support bundles. See [Passwords and secret references](https://github.com/xnorpx/keeppeek/wiki/configuration-reference#passwords-and-secret-references) for `{secret:KEY}` syntax, precedence, and configuration schemas. Explore the [repository examples](https://github.com/xnorpx/keeppeek/tree/b258beffc66464ce6c37c37e736d8eea518a8b85/examples) for starter packs (`01-home-starter`, `02-mixed-vendor-fleet`, `03-battery-push-ingest`, and `04-small-business-rbac`).
+Never commit `secrets.toml` to source control or attach it to logs, screenshots, or support bundles. See [Passwords and secret references](https://github.com/xnorpx/keeppeek/wiki/configuration-reference#passwords-and-secret-references) for `{secret:KEY}` syntax, precedence, and configuration schemas. Explore the [repository examples](https://github.com/xnorpx/keeppeek/tree/2058a4ae0d898b63d620d175f5e2ba757e260d0f/examples) for starter packs (`01-home-starter`, `02-mixed-vendor-fleet`, `03-battery-push-ingest`, and `04-small-business-rbac`).
 
 Before relying on the recorder:
 
