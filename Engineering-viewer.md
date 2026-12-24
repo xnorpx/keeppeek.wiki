@@ -6,8 +6,8 @@ lower video quality, and observes limited connection health. It can also stream 
 the HTTP API when needed for diagnostics and retrieve all server metrics through the HTTP API.
 
 The viewer uses the HTTP API for session creation and the pre-negotiated WebRTC channels for all
-subsequent state, subscription, and media behavior. [webrtc.proto](https://github.com/xnorpx/keeppeek/blob/9546f55615daa71f24c338e5a4ccf7e4cbb948d0/api/webrtc.proto) and
-[webrtc.md](https://github.com/xnorpx/keeppeek/blob/9546f55615daa71f24c338e5a4ccf7e4cbb948d0/api/webrtc.md) define the messages referenced here.
+subsequent state, subscription, and media behavior. [webrtc.proto](https://github.com/xnorpx/keeppeek/blob/b258beffc66464ce6c37c37e736d8eea518a8b85/api/webrtc.proto) and
+[webrtc.md](https://github.com/xnorpx/keeppeek/blob/b258beffc66464ce6c37c37e736d8eea518a8b85/api/webrtc.md) define the messages referenced here.
 
 ## Connect and receive current state
 
@@ -225,7 +225,7 @@ While the user drags the timeline, the viewer opens a paused `SCRUB` cursor with
 on `unreliable-data`. Initialization bytes still arrive on `reliable-data`. Each seek increments
 the cursor generation, allowing the viewer to discard delayed fragments from superseded seeks.
 For readability, the `StoredMediaState` labels below show only fields relevant to each transition;
-every wire response is the complete state described in [webrtc.md](https://github.com/xnorpx/keeppeek/blob/9546f55615daa71f24c338e5a4ccf7e4cbb948d0/api/webrtc.md).
+every wire response is the complete state described in [webrtc.md](https://github.com/xnorpx/keeppeek/blob/b258beffc66464ce6c37c37e736d8eea518a8b85/api/webrtc.md).
 
 ```mermaid
 sequenceDiagram
