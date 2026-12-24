@@ -12,9 +12,9 @@ Public outputs are **aggregate only**. No raw row, `installation_id`, or source 
 
 ## Published artifacts
 
-- **Wire schema (outside protected `api/`)**: [`schemas/usage-reporting/v1.schema.json`](https://github.com/xnorpx/keeppeek/blob/5435cc052e82893b25565cccf70e933ef8ca1e93/schemas/usage-reporting/v1.schema.json)
-- **Receiver reference source**: [`examples/usage_reporting_receiver/`](https://github.com/xnorpx/keeppeek/blob/5435cc052e82893b25565cccf70e933ef8ca1e93/examples/usage_reporting_receiver/README.md)
-- **Representative public aggregate dataset**: [`examples/usage_reporting_receiver/public/aggregate-example.json`](https://github.com/xnorpx/keeppeek/blob/5435cc052e82893b25565cccf70e933ef8ca1e93/examples/usage_reporting_receiver/public/aggregate-example.json)
+- **Wire schema (outside protected `api/`)**: [`schemas/usage-reporting/v1.schema.json`](https://github.com/xnorpx/keeppeek/blob/5e81d3479afe055b0e60ed9f444b952574fc19aa/schemas/usage-reporting/v1.schema.json)
+- **Receiver reference source**: [`examples/usage_reporting_receiver/`](https://github.com/xnorpx/keeppeek/blob/5e81d3479afe055b0e60ed9f444b952574fc19aa/examples/usage_reporting_receiver/README.md)
+- **Representative public aggregate dataset**: [`examples/usage_reporting_receiver/public/aggregate-example.json`](https://github.com/xnorpx/keeppeek/blob/5e81d3479afe055b0e60ed9f444b952574fc19aa/examples/usage_reporting_receiver/public/aggregate-example.json)
 
 ## Consent categories and dependencies
 
@@ -73,7 +73,7 @@ KeepPeek never collects or transmits:
 
 ## Normalization guarantees
 
-CPU brand strings and camera manufacturer/model metadata are mapped through finite reviewed tables in [`src/usage_reporting/normalize.rs`](https://github.com/xnorpx/keeppeek/blob/5435cc052e82893b25565cccf70e933ef8ca1e93/src/usage_reporting/normalize.rs) and verified identically by both sender and receiver against [`schemas/usage-reporting/v1.schema.json`](https://github.com/xnorpx/keeppeek/blob/5435cc052e82893b25565cccf70e933ef8ca1e93/schemas/usage-reporting/v1.schema.json). Any unmatched, ambiguous, or user-controlled string maps to `unknown`.
+CPU brand strings and camera manufacturer/model metadata are mapped through finite reviewed tables in [`src/usage_reporting/normalize.rs`](https://github.com/xnorpx/keeppeek/blob/5e81d3479afe055b0e60ed9f444b952574fc19aa/src/usage_reporting/normalize.rs) and verified identically by both sender and receiver against [`schemas/usage-reporting/v1.schema.json`](https://github.com/xnorpx/keeppeek/blob/5e81d3479afe055b0e60ed9f444b952574fc19aa/schemas/usage-reporting/v1.schema.json). Any unmatched, ambiguous, or user-controlled string maps to `unknown`.
 
 ## Schedule, payload bounds, and failure isolation
 
