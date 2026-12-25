@@ -168,4 +168,4 @@ Candidate intervals start immediately on evidence loss and track hold-downs and 
 | `keeppeek_camera_health_dimension` / `_known` (+ per-stream equivalents)                      | Explicit dimension values paired with availability (`_known`) gauges.              |
 | `keeppeek_operational_event_active`                                                           | Active operational outage intervals labeled by camera, stream, kind, and severity. |
 
-For a Prometheus scrape and alert rules template (`examples/deploy/monitoring/prometheus-alerts.yml`), see the [repository examples](https://github.com/xnorpx/keeppeek/tree/2058a4ae0d898b63d620d175f5e2ba757e260d0f/examples).
+For a Prometheus scrape and alert rules template (`examples/deploy/monitoring/prometheus-alerts.yml`), see the [repository examples](https://github.com/xnorpx/keeppeek/tree/e5a75d288076c291c081373fe16d324dcc2b2efa/examples).
