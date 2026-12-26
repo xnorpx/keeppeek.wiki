@@ -52,7 +52,7 @@ docker run --rm --name keeppeek -p 8081:8081 \
 
 Use an explicit release tag or digest instead of `latest` for reproducible deployments. Add a restart policy such as `--restart unless-stopped` for unattended operation. If the container cannot write configuration or recordings, verify host mount permissions for UID `65532`. For native Linux hosts without Docker, extract `keeppeek-<version>-linux-<arch>.tar.gz`, verify its `.sha256` file, and run `./keeppeek`.
 
-See the [repository examples](https://github.com/xnorpx/keeppeek/tree/e5a75d288076c291c081373fe16d324dcc2b2efa/examples) for Docker Compose (`examples/deploy/docker-compose.yml`, including the `hostnet` profile for Apple HomeKit mDNS and battery push ingest) and hardened `systemd` units (`examples/deploy/systemd/keeppeek.service`).
+See the [repository examples](https://github.com/xnorpx/keeppeek/tree/d92d102fa0d620bf6628455a6a6614950a69cdfd/examples) for Docker Compose (`examples/deploy/docker-compose.yml`, including the `hostnet` profile for Apple HomeKit mDNS and battery push ingest) and hardened `systemd` units (`examples/deploy/systemd/keeppeek.service`).
 
 ## macOS
 
@@ -153,13 +153,13 @@ docker compose up
 2. Open `http://localhost:8081` to view all five live streams and native events.
 3. Add a KeepPeek+ GPU profile (for example `--profile keeppeek-plus-nvidia`) or `--profile python-detector` to test external object detection end to end.
 
-See [`examples/fake-cameras/README.md`](https://github.com/xnorpx/keeppeek/blob/e5a75d288076c291c081373fe16d324dcc2b2efa/examples/fake-cameras/README.md) for credentials, ports, GPU profiles, and single-process `--protocol fleet` mode.
+See [`examples/fake-cameras/README.md`](https://github.com/xnorpx/keeppeek/blob/d92d102fa0d620bf6628455a6a6614950a69cdfd/examples/fake-cameras/README.md) for credentials, ports, GPU profiles, and single-process `--protocol fleet` mode.
 
 ## Configuration, secrets, and recovery backup
 
 First startup creates `config.toml` and owner-only companion `secrets.toml` in the installation's default directory. Passing `-c <path>` or `--config <path>` selects a custom `config.toml` and looks for `secrets.toml` beside it. Omitted storage paths still fall back to the OS default KeepPeek directory.
 
-Never commit `secrets.toml` to source control or attach it to logs, screenshots, or support bundles. See [Passwords and secret references](https://github.com/xnorpx/keeppeek/wiki/configuration-reference#passwords-and-secret-references) for `{secret:KEY}` syntax, precedence, and configuration schemas. Explore the [repository examples](https://github.com/xnorpx/keeppeek/tree/e5a75d288076c291c081373fe16d324dcc2b2efa/examples) for starter packs (`01-home-starter`, `02-mixed-vendor-fleet`, `03-battery-push-ingest`, and `04-small-business-rbac`).
+Never commit `secrets.toml` to source control or attach it to logs, screenshots, or support bundles. See [Passwords and secret references](https://github.com/xnorpx/keeppeek/wiki/configuration-reference#passwords-and-secret-references) for `{secret:KEY}` syntax, precedence, and configuration schemas. Explore the [repository examples](https://github.com/xnorpx/keeppeek/tree/d92d102fa0d620bf6628455a6a6614950a69cdfd/examples) for starter packs (`01-home-starter`, `02-mixed-vendor-fleet`, `03-battery-push-ingest`, and `04-small-business-rbac`).
 
 Before relying on the recorder:
 
